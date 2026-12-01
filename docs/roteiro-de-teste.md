@@ -1,49 +1,47 @@
-# Jarvis: roteiro de teste antes da apresentação (cerca de 10 minutos)
+# Jarvis: teste final com a conta real (cerca de 15 minutos)
 
-**Onde:** no computador do Sanderson, logado em **https://jarvis-agenda-7k3q.lovable.app**.
-Deixe o **Outlook aberto em outra aba** para conferir.
+**Onde:** no computador do Sanderson, em **https://jarvis-agenda-7k3q.lovable.app**, logado com a conta Microsoft dele.
+Deixe o **Outlook aberto em outra aba** para conferir. Antes de começar, aperte **Ctrl + Shift + R** para carregar a versão nova.
 
-Em cada passo, marque ✅ se deu certo ou ❌ se deu errado. Se der ❌, tire um print e mande para o Claude.
+Marque ✅ ou ❌. Se der ❌, tire um print e mande para o Claude.
+
+> Use só compromissos chamados **"reunião de teste"**. E-mail e WhatsApp: só para **você mesmo**, nunca para cliente.
 
 ---
 
-## 1. Entrada
-- [ ] Abrir o link: aparece a esfera e depois a agenda, **sem voltar para o login**.
-- [ ] Aparecem **só os compromissos reais** dele (nada de "apto 302" ou "Carlos" de exemplo).
+## 1. Entrada e agenda
+- [ ] Abre direto na agenda, sem voltar para o login.
+- [ ] Só aparecem os compromissos reais dele.
+- [ ] A Agenda mostra a semana na horizontal e bate com o Outlook.
 
-## 2. Agenda no computador
-- [ ] A aba **Agenda** mostra a **semana na horizontal** (segunda a sexta), como no Outlook.
-- [ ] Os compromissos batem com os do Outlook (mesmo dia e horário).
-- [ ] As setas trocam de semana, e o botão "Hoje" volta para a semana atual.
-- [ ] Clicar num compromisso abre os detalhes ao lado.
+## 2. Assistente (falar devagar, com pausas)
+| Diga | O que deve acontecer | ✅/❌ |
+|---|---|---|
+| "O que eu tenho hoje?" | Lista os compromissos de hoje, falando. | |
+| "Marca uma reunião de teste amanhã às 7" | **Pergunta quanto tempo** reservar. Diga "meia hora". Aparece no Outlook. | |
+| "Passa a reunião de teste para as 8" | Faz **direto**, sem perguntar, com o botão Desfazer. No Outlook passa para as 8h. | |
+| Toque em **Desfazer** | Volta para as 7h no Outlook. | |
+| "Me avisa 10 minutos antes da reunião de teste" | Confirma o aviso. | |
+| "Copia a reunião de teste para depois de amanhã" | Cria a cópia no outro dia. | |
+| "Confirma a reunião de teste com [seu nome] por e-mail" | **Envia direto**. Confira se o e-mail chegou para você e se está nos Enviados dele. | |
+| "Confirma a reunião de teste com [seu nome] por WhatsApp" | Abre o WhatsApp com a mensagem pronta. **Não envie.** | |
+| "Cancela as reuniões de teste" | Cancela direto e somem do Outlook. | |
 
-## 3. Assistente (microfone)
-Na primeira vez, o navegador pede permissão para usar o microfone: clique em **Permitir**.
-Fale **devagar e com pausas**, do jeito normal dele.
+- [ ] O texto aparece **enquanto** você fala, e as pausas não cortam a fala.
+- [ ] Ele **fala** todas as respostas. Se demorar, teste Ajustes › Voz › "Do aparelho".
+- [ ] "Ouvir meu dia" fala só o dia de hoje.
 
-| Diga | O que deve acontecer |
-|---|---|
-| "Amigo, tudo bem?" | Responde de forma educada e curta, sem erro. |
-| "O que eu tenho amanhã?" | Lista os compromissos de amanhã, falando. |
-| "Marca uma reunião de teste amanhã às 7 da manhã" | Pergunta quanto tempo reservar (diga "meia hora"), e **aparece no Outlook** amanhã às 7h. |
-| "Muda a reunião de teste para as 8" | Ajusta, e no Outlook passa para as 8h. |
-| "Me avisa 10 minutos antes da reunião de teste" | Confirma o aviso de 10 minutos. |
-| "Passa tudo de amanhã para o dia 29" | Se o dia 29 cair num domingo, ele **pergunta** se não é segunda, dia 30. Responda **"não, deixa"**. |
-| "Confirma com o Matheus Fernandes a reunião de teste por WhatsApp" | Abre direto a conversa com a mensagem pronta. **Não envie.** |
-| "Confirma com o Matheus Fernandes a reunião de teste por e-mail" | **Envia direto** e diz "E-mail de confirmação enviado". Confira na caixa de Enviados do Outlook. |
-| "Passa tudo de amanhã para depois de amanhã" | **Move direto**, sem perguntar, e diz quantos moveu. Use **Desfazer** em seguida. |
-| "Cancela a reunião de teste" | **Cancela direto** e some do Outlook (dá para desfazer). |
+## 3. Aviso no computador
+- [ ] Clique em **Ativar avisos** e permita.
+- [ ] Clique em **Enviar aviso de teste**: chega a notificação do Windows.
+- [ ] Marque "reunião de teste daqui a 20 minutos, me avisa 15 minutos antes": o aviso chega e repete com "Daqui a 10" e "Daqui a 5" se você não clicar em "Vi". Depois cancele.
 
-- [ ] Durante as pausas na fala, ele **não corta** antes de terminar.
-- [ ] O botão **"Pronto"** envia na hora.
-- [ ] O botão **"Desfazer"** desfaz a última ação.
-- [ ] A voz é masculina e natural. No iPhone, se sair a voz do aparelho, também está ok.
-
-## 4. Celular (iPhone)
-- [ ] Abrir o link no Safari, tocar em **Compartilhar › Adicionar à Tela de Início** e abrir pelo ícone.
+## 4. iPhone do Sanderson
+- [ ] Safari › link oficial › **Compartilhar › Adicionar à Tela de Início** › abrir pelo ícone (deve ser a esfera verde).
 - [ ] Entrar com a Microsoft e ver a mesma agenda.
-- [ ] Testar uma frase no microfone.
+- [ ] **Ativar avisos** e **Enviar aviso de teste** (com o celular bloqueado).
+- [ ] O iPhone **fora do silencioso**, senão a voz não sai.
 
 ---
 
-**Atenção:** apague a "reunião de teste" no fim, se ela não tiver sido cancelada no passo 3.
+**No fim:** apague qualquer "reunião de teste" que tenha sobrado no Outlook.
