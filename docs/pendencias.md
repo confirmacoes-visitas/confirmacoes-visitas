@@ -2,12 +2,15 @@
 
 ## Perguntar ao Sanderson
 - [ ] **Duração dos compromissos:** quer que o Jarvis **pergunte a duração** toda vez, ou que use **1 hora padrão** quando ele não disser o fim?
-  - Lembrar que muitos itens dele são só **lembretes** ("às 9h tenho que fazer X"), sem início nem fim de verdade. Opção: tratar como lembrete de 15 min (ou só um aviso), sem perguntar nada.
 
 - [ ] **Resumo das 8h:** quer que o Jarvis **fale sozinho** às 8h, ou **só a notificação** (como está hoje)?
 - [ ] **Voz:** a voz atual (masculina, Charon) está boa para ele?
 
 - [ ] **Agenda:** mostrar até 6 meses à frente está bom, ou ele quer ver mais longe?
+
+## A fazer (decidido)
+- [ ] **Lembretes:** "às 9h tenho que fazer X" vira lembrete (sem perguntar duração, sem início/fim de reunião).
+- Resumo diário: padrão 8h, ajustável (já está assim).
 
 ## Itens que ainda não funcionam (decidir: fazer funcionar ou tirar)
 1. "Falar o aviso em voz alta" (Ajustes): não tem efeito na conta real. **Decisão: não falar do nada; manter só notificação.**
@@ -20,7 +23,6 @@
 ## Atalho "Amigo" (celular do pai)
 - [ ] Terminar o "Se": Valor do Dicionário (Texto) **é** `nao` → Parar Este Atalho.
 - [ ] Pai regravar "E aí Amigo" com a voz dele.
-- [ ] Ativar avisos no computador dele (resumo das 8h).
 
 ## Depois
 - Importar contatos do iPhone para o Outlook (vCard → CSV).
