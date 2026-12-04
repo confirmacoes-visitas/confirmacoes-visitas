@@ -1188,3 +1188,27 @@ body.no-scroll{ overflow:hidden; }
   html{ scroll-behavior: auto !important; }
   .js [data-reveal]{ opacity:1; transform:none; }
 }
+
+/* Computador: 6 abas no topo (inclui "Quem somos") sem espremer o logo */
+@media (min-width: 1181px){
+  .header__in{ grid-template-columns: auto minmax(0,1fr) auto; }
+  .tabs{ justify-self:center; }
+  .tabs a{ white-space:nowrap; }
+  .logo__txt{ overflow: visible; }
+}
+@media (min-width: 1181px) and (max-width: 1440px){
+  .tabs{ gap: 2px; }
+  .tabs a{ padding: 10px 11px; font-size: .94rem; }
+  .tabs a[aria-current="true"]::after{ left: 11px; right: 11px; }
+  .acct{ padding: 0 5px; }
+  .acct__l{ display:none; }
+}
+@media (min-width: 1181px) and (max-width: 1400px){
+  .tabs{ gap: 0; }
+  .tabs a{ padding: 10px 8px; font-size: .88rem; }
+  .tabs a[aria-current="true"]::after{ left: 8px; right: 8px; }
+  .logo__txt{ font-size: 1.12rem; }
+  .header__cta{ padding: 0; width: 42px; justify-content:center; }
+  .header__cta span{ display:none; }
+}
+@media (min-width: 1181px) and (max-width: 1240px){ .tabs a{ padding: 10px 6px; font-size: .86rem; } .tabs a[aria-current="true"]::after{ left: 6px; right: 6px; } }
