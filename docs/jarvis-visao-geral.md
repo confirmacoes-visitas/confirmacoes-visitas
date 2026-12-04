@@ -55,3 +55,20 @@
 - **Onde vender:**
   - **Pelo site (recomendado no começo):** o cliente instala na tela de início como hoje; pagamento por Pix/cartão (taxa ~3–5%). **Sem taxa da Apple.**
   - **Pela App Store:** US$ 99 **por ano** (conta de desenvolvedor) + a Apple fica com **15%** da assinatura (programa para quem fatura menos de US$ 1 milhão/ano; senão 30%). Ex.: assinatura de R$ 30 → R$ 4,50 para a Apple. Precisa transformar em app nativo e passar pela revisão da Apple.
+
+## 7. App Store: como ter chance de ser aprovado
+**Plano:** começar com o Sanderson cobrando **pelo site** (Pix/cartão). Se der certo, fazer a versão para a App Store e vender para mais pessoas.
+
+**Por que a Apple recusa:** app que é **só um site dentro de uma "casca"**, sem funções de app de verdade. Mandar o Jarvis como está hoje = risco alto de recusa. Não dá para garantir aprovação; a Apple decide caso a caso.
+
+**O que deixa o Jarvis aprovável (e melhor):**
+- **Notificações nativas** do iPhone (mais confiáveis que as de site).
+- **Siri de verdade:** "E aí Siri, Jarvis" sem montar atalho na mão.
+- **Widget** na tela do iPhone com o próximo compromisso.
+- **Voz e microfone nativos** (sem as limitações do Safari).
+
+**Regras da Apple:**
+- Assinatura vendida **dentro do app tem que ser pela Apple** (taxa de 15%); não pode cobrar Pix dentro do app.
+- Precisa de **política de privacidade** e opção de **excluir a conta**.
+- A Apple precisa de uma **conta de teste** para entrar e testar (com login Microsoft, isso tem que ser preparado).
+- Conta de desenvolvedor: **US$ 99 por ano**.
