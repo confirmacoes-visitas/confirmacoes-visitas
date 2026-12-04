@@ -5,6 +5,10 @@
 2. **Resumo das 8h:** prefere que o celular **fale em voz alta** ou **só a notificação**?
 3. **Voz:** a voz do Jarvis está boa?
 4. **Agenda:** ver até **6 meses à frente** está bom?
+5. **Segurança:** como prefere?
+   - **(a) Como está:** você pede, o Jarvis faz, explica o que fez e mostra **Desfazer** (volta exatamente como estava, no Jarvis e no Outlook).
+   - **(b) Com confirmação:** antes de fazer, aparece "Vou fazer X. Confirma?" com o botão **Confirmar** (é só tocar, não precisa falar). Depois de feito, continua tendo o **Desfazer**.
+   - Pode ser só para ações perigosas (cancelar, mover/copiar vários de uma vez) ou para tudo.
 
 ## 2. Regravar o "E aí Amigo" com a voz dele
 1. **Ajustes › Acessibilidade › Atalhos Vocais**.
