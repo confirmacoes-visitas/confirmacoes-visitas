@@ -23,6 +23,9 @@
 - [ ] Terminar o "Se": Valor do Dicionário (Texto) **é** `nao` → Parar Este Atalho.
 - [ ] Pai regravar "E aí Amigo" com a voz dele.
 
+## Quando tiver crédito no Lovable
+- [ ] **Histórico** (barra lateral no computador, Ajustes no celular; lista do que o Jarvis fez, com Desfazer; 90 dias). O pedido já está pronto, só reenviar.
+
 ## Depois
 - Importar contatos do iPhone para o Outlook (vCard → CSV).
 - Agendar e-mail para enviar depois + ler respostas de confirmação (precisa permissão Mail.Read da TI).
