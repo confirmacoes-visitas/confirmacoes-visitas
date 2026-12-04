@@ -40,3 +40,6 @@ Se o Jarvis perguntar algo, o atalho **volta a ouvir sozinho**: responda (ex.: "
 ## Lembretes
 - A **chave** do atalho é como uma senha: não mande para ninguém e **não revogue** (o atalho para de funcionar).
 - Se o celular for perdido: Jarvis › Ajustes › **Revogar chave**.
+
+## Ideias
+- **Histórico:** uma tela com tudo o que o Jarvis fez (por dia, com hora, resumo e botão **Desfazer**). No computador fica na barra da esquerda; no celular, em Ajustes. *Fica para quando tiver crédito no Lovable.*
