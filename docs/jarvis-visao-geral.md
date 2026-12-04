@@ -19,6 +19,14 @@
 4. **Agenda:** ver até **6 meses à frente** está bom?
 5. **Segurança:** (a) como está (faz, explica e mostra **Desfazer**) ou (b) **botão Confirmar** antes de ações perigosas (cancelar, mover vários)?
 
+## 2b. Respostas do Sanderson (04/12)
+- **Segurança:** opção **A** (faz direto, explica e mostra Desfazer).
+- **Voz:** não quer ouvir; prefere **falar e ver escrito**. Plano dele: **sem voz**.
+- **Histórico:** gostou. 7 dias no econômico, 90 no Pro+.
+- **Agenda:** mostrar só o **título** do compromisso; horário só ao passar o mouse.
+- **Resumo de reuniões:** ele já usa outra ferramenta; fica para o futuro.
+- Ainda em aberto: **duração** (1h padrão ou perguntar) e **agenda até 6 meses**.
+
 ## 3. O que vem a seguir (ideias)
 | Ideia | O que é | Precisa de |
 |---|---|---|
@@ -56,13 +64,13 @@
 | Resumo do dia | ✅ | ✅ |
 | Conversas com o Jarvis | **10 por dia** (ajustar após medir) | **ilimitado** (uso justo ~100/dia) |
 | "Cérebro" | econômico | completo |
-| Voz | do aparelho | **natural** (Google) |
+| Voz | **sem voz** (só escrito) | **Google** nos pedidos difíceis, **do aparelho** nos fáceis |
 | Confirmar por WhatsApp e e-mail | ✅ | ✅ |
 | Atalho "E aí Amigo" | ✅ | ✅ com diálogo |
 | Histórico com Desfazer | 7 dias | 90 dias |
 | Agendar mensagem | ❌ | ✅ |
 | Saber se o cliente confirmou | ❌ | ✅ |
-| Resumo de reuniões | ❌ | ✅ |
+| Resumo de reuniões | ❌ | ✅ *(só na versão app: no site a gravação exige o app aberto)* |
 | **Preço sugerido** | **R$ 25–35/mês** | **R$ 59–89/mês** |
 
 *Quando acabarem as conversas do dia no Pro: "O senhor usou as 10 conversas de hoje. Amanhã renova." O resto (agenda, avisos, editar na mão) continua funcionando.*

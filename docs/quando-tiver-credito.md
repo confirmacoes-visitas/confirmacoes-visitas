@@ -24,6 +24,13 @@ Pedir ao Claude para mandar o Lovable:
 - [ ] Depois de **1 semana** de uso, ver em **Project usage and costs** quanto gastou e multiplicar por 4 = custo/mês.
 - [ ] Ideia: versão econômica (IA mais barata, voz do aparelho, chave de IA própria da empresa) para baixar o custo e não depender do saldo do Lovable.
 
+## 3b. Decisões do Sanderson (04/12) — fazer
+- [ ] **Agenda:** nos blocos da agenda, mostrar **só o título** (sem o horário embaixo). O horário continua aparecendo no cartão ao passar o mouse.
+- [ ] **Voz desligada (padrão dele):** nova opção em Ajustes › Voz: **"Desligada"** — o Jarvis só escreve a resposta, não fala. Usar como padrão para o Sanderson.
+- [ ] **Histórico:** fazer (7 dias no plano econômico, 90 no Pro+).
+- Segurança: ele escolheu a **opção A** (faz direto + Desfazer). **Nada a mudar.**
+- Resumo de reuniões: ele **já usa outra ferramenta**. Não fazer agora (fica para a versão app/Pro+).
+
 ## 4. Ideias que já estão prontas para pedir
 - [ ] **Histórico** do que o Jarvis fez (com Desfazer).
 - [ ] **Importar e-mails** de quem ele já trocou mensagem para os contatos (precisa da TI liberar 2 permissões).
