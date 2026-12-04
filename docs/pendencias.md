@@ -1,7 +1,7 @@
 # Jarvis: pendências
 
 ## Perguntar ao Sanderson
-- [ ] **Duração dos compromissos:** quer que o Jarvis **pergunte a duração** toda vez, ou que use **1 hora padrão** quando ele não disser o fim?
+- [ ] **Duração:** quando marcar um compromisso por voz, quer que o Jarvis deixe **1 hora como padrão** ou que **pergunte quanto tempo dura**?
 
 - [ ] **Resumo das 8h:** quer que o Jarvis **fale sozinho** às 8h, ou **só a notificação** (como está hoje)?
 - [ ] **Voz:** a voz atual (masculina, Charon) está boa para ele?
@@ -9,7 +9,6 @@
 - [ ] **Agenda:** mostrar até 6 meses à frente está bom, ou ele quer ver mais longe?
 
 ## A fazer (decidido)
-- [ ] **Lembretes:** "às 9h tenho que fazer X" vira lembrete (sem perguntar duração, sem início/fim de reunião).
 - Resumo diário: padrão 8h, ajustável (já está assim).
 
 ## Itens que ainda não funcionam (decidir: fazer funcionar ou tirar)
