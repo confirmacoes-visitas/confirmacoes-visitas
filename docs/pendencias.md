@@ -7,6 +7,8 @@
 - [ ] **Resumo das 8h:** quer que o Jarvis **fale sozinho** às 8h, ou **só a notificação** (como está hoje)?
 - [ ] **Voz:** a voz atual (masculina, Charon) está boa para ele?
 
+- [ ] **Agenda:** mostrar até 6 meses à frente está bom, ou ele quer ver mais longe?
+
 ## Itens que ainda não funcionam (decidir: fazer funcionar ou tirar)
 1. "Falar o aviso em voz alta" (Ajustes): não tem efeito na conta real. **Decisão: não falar do nada; manter só notificação.**
 2. "Ouvir voz oficial do Jarvis · Faber": não toca (áudio vazio).
