@@ -29,18 +29,33 @@
 | **Resumo de reuniões** | Toca em "Gravar reunião"; no fim recebe resumo, decisões e tarefas | Crédito (no iPhone, tela ligada durante a gravação; avisar os participantes) |
 | **Diálogo no atalho** | O "E aí Amigo" volta a ouvir quando o Jarvis pergunta algo | Terminar a configuração no celular |
 
-## 4. Custo
-- O Jarvis usa **IA paga por uso** (entender o pedido, transcrever, voz natural).
-- **Estimativa:** R$ 0,10–0,30 por comando hoje; **R$ 0,01–0,03** numa versão econômica.
-- **Plano de medição:** 1 semana de uso real (seg a dom) → ver em *Project usage and costs* no Lovable → ×4 = custo/mês.
-- **Nunca pode faltar crédito:** deixar **recarga automática** ligada no Lovable.
+## 4. Custo (em palavras simples)
+**O que gasta:** cada vez que ele **fala com o Jarvis** (até um "boa noite"), porque a IA precisa ler e responder.
+**O que NÃO gasta:** "Ouvir meu dia", olhar/editar a agenda na mão, avisos e o resumo das 8h.
+
+**Números reais (últimos 30 dias, só o uso do assistente):** 27 créditos para 465 pedidos à IA.
+- ≈ **R$ 0,25–0,30 por conversa** na versão de hoje.
+- 30 conversas/dia ≈ **R$ 220–250/mês**.
+
+**Versão econômica (a fazer):**
+- **"Cérebro" mais barato** no dia a dia (como trocar carro de luxo por carro popular para ir à padaria).
+- O **cérebro caro só entra nos pedidos perigosos** (cancelar, mover/copiar vários de uma vez) ou se o barato se confundir.
+- **Voz do aparelho** (grátis) em vez da voz do Google.
+- Custo estimado: **R$ 30–60/mês** com 30 conversas/dia.
+
+**Medição:** 1 semana de uso real (seg a dom) → ver no Lovable quanto gastou → ×4 = custo/mês.
+
+**Nunca pode faltar crédito:** deixar a **recarga automática** ligada no Lovable. (Os outros projetos do João usam o mesmo saldo; no futuro, separar o Jarvis.)
+
+**Custos fixos (não entram na mensalidade dele):** Claude R$ 500 (para construir) + Lovable Pro R$ 129. A mensalidade dele cobre só **o que ele gasta usando**.
 
 ## 5. Planos (proposta, preços a confirmar após medir)
 | | **Pro** | **Pro+** |
 |---|---|---|
 | Agenda Outlook + avisos (celular e computador) | ✅ | ✅ |
 | Resumo do dia | ✅ | ✅ |
-| Comandos por voz | até **20/dia** | **ilimitado** (uso justo ~100/dia) |
+| Conversas com o Jarvis | **10 por dia** (ajustar após medir) | **ilimitado** (uso justo ~100/dia) |
+| "Cérebro" | econômico | completo |
 | Voz | do aparelho | **natural** (Google) |
 | Confirmar por WhatsApp e e-mail | ✅ | ✅ |
 | Atalho "E aí Amigo" | ✅ | ✅ com diálogo |
@@ -49,6 +64,16 @@
 | Saber se o cliente confirmou | ❌ | ✅ |
 | Resumo de reuniões | ❌ | ✅ |
 | **Preço sugerido** | **R$ 25–35/mês** | **R$ 59–89/mês** |
+
+*Quando acabarem as conversas do dia no Pro: "O senhor usou as 10 conversas de hoje. Amanhã renova." O resto (agenda, avisos, editar na mão) continua funcionando.*
+*O Pro+ só fecha a conta com a versão econômica; com o cérebro e a voz de hoje, o uso dele custaria R$ 220–250/mês.*
+
+## 5b. Próximos passos (ordem)
+1. **Segunda (créditos renovam dia 7/12):** João liga a **recarga automática**.
+2. Corrigir o erro do assistente, se ainda existir.
+3. Fazer a **versão econômica** + o **contador de conversas**.
+4. **Semana de medição** com o Sanderson usando.
+5. Fechar os **preços** com o custo real.
 
 ## 6. Para vender para outras pessoas
 - **Construir:** contador de comandos (limite do Pro), cadastro de clientes com plano e pagamento, login para qualquer empresa (hoje só o e-mail do Sanderson).
