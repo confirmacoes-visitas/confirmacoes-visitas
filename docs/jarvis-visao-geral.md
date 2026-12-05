@@ -63,8 +63,8 @@
 | Agenda Outlook + avisos (celular e computador) | ✅ | ✅ |
 | Resumo do dia | ✅ | ✅ |
 | Conversas com o Jarvis | **10 por dia** (ajustar após medir) | **ilimitado** (uso justo ~100/dia) |
-| "Cérebro" | econômico | completo |
-| Voz | **sem voz** (só escrito) | **Google** nos pedidos difíceis, **do aparelho** nos fáceis |
+| "Cérebro" (IA) | econômico | barato nos pedidos fáceis, completo nos difíceis |
+| Voz | **sem voz** (só escrito) | **voz natural do Google** |
 | Confirmar por WhatsApp e e-mail | ✅ | ✅ |
 | Atalho "E aí Amigo" | ✅ | ✅ com diálogo |
 | Histórico com Desfazer | 7 dias | 90 dias |
