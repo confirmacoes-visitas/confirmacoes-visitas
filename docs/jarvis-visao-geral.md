@@ -25,7 +25,9 @@
 - **Histórico:** gostou. 7 dias no econômico, 90 no Pro+.
 - **Agenda:** mostrar só o **título** do compromisso; horário só ao passar o mouse.
 - **Resumo de reuniões:** ele já usa outra ferramenta; fica para o futuro.
-- Ainda em aberto: **duração** (1h padrão ou perguntar) e **agenda até 6 meses**.
+- **Resumo das 8h:** só notificação.
+- **Agenda:** mostrar até **1 ano à frente**.
+- Ainda em aberto: **duração** (1h padrão ou perguntar).
 
 ## 3. O que vem a seguir (ideias)
 | Ideia | O que é | Precisa de |

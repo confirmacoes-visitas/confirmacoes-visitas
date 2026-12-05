@@ -28,6 +28,9 @@ Pedir ao Claude para mandar o Lovable:
 - [ ] **Agenda:** nos blocos da agenda, mostrar **só o título** (sem o horário embaixo). O horário continua aparecendo no cartão ao passar o mouse.
 - [ ] **Voz desligada (padrão dele):** nova opção em Ajustes › Voz: **"Desligada"** — o Jarvis só escreve a resposta, não fala. Usar como padrão para o Sanderson.
 - [ ] **Histórico:** fazer (7 dias no plano econômico, 90 no Pro+).
+- [ ] **Agenda até 1 ano à frente** (hoje vai até 6 meses).
+- Resumo das 8h: só notificação (já está assim). Nada a mudar.
+- Em aberto: duração (1h padrão ou perguntar) — Matheus confirma.
 - Segurança: ele escolheu a **opção A** (faz direto + Desfazer). **Nada a mudar.**
 - Resumo de reuniões: ele **já usa outra ferramenta**. Não fazer agora (fica para a versão app/Pro+).
 
