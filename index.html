@@ -237,8 +237,9 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .tec-item.ativo::before{transform:scaleX(1)}
 .tec-item.ativo .seta{opacity:1;transform:none}
 @media(hover:hover){.tec-item:hover{color:var(--branco)}}
-.tec-palco{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:stretch}
-.tec-midia{aspect-ratio:4/4.4;border-radius:var(--raio);background:#3b372b}
+.tec-palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:stretch}
+.tec-midia{aspect-ratio:auto;min-height:clamp(440px,42vw,600px);border-radius:var(--raio);background:#3b372b;min-width:0}
+.tec-midia img{image-rendering:auto}
 .tec-midia>*{transition:opacity .6s var(--ease-out),transform 1.2s var(--ease-out)}
 .tec-midia .sai{opacity:0;transform:scale(1.06)}
 .tec-info{display:flex;flex-direction:column;justify-content:center;gap:1rem}
@@ -255,7 +256,7 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .tec-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:var(--branco);cursor:pointer;font-size:1.1rem;transition:background .25s}
 @media(hover:hover){.tec-nav button:hover{background:rgba(255,255,255,.12)}}
 @media(max-width:1000px){.explorar{grid-template-columns:1fr}.tec-lista{display:flex;overflow-x:auto;gap:.5rem;border:0;scrollbar-width:none;padding-bottom:.4rem;scroll-snap-type:x mandatory}.tec-lista::-webkit-scrollbar{display:none}.tec-item{grid-template-columns:auto auto;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:.55rem 1rem;white-space:nowrap;scroll-snap-align:start}.tec-item b{font-size:1.05rem;font-family:var(--sans);font-weight:400}.tec-item .seta,.tec-item::before{display:none}.tec-item.ativo{background:var(--creme);color:var(--oliva);border-color:var(--creme)}}
-@media(max-width:700px){.tec-palco{grid-template-columns:1fr}.tec-midia{aspect-ratio:4/4.2}}
+@media(max-width:700px){.tec-palco{grid-template-columns:1fr}.tec-midia{min-height:0;aspect-ratio:4/5}}
 /* processo / linha do tempo */
 .processo{margin-top:clamp(4rem,8vw,6.5rem)}
 .processo h3{font-size:clamp(1.9rem,3.4vw,2.8rem);margin-bottom:2rem}
@@ -791,7 +792,6 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
   .pilar{grid-template-columns:34px 1fr;padding:.8rem 0;gap:.6rem}
   .pilar span{font-size:1.2rem}.pilar h3{font-size:1.2rem}.pilar p{font-size:.86rem;line-height:1.45}
   /* técnicas */
-  .tec-midia{aspect-ratio:16/10}
   /* simulador */
   .sim-lado{gap:.9rem;padding:1rem}
   .sim-extra{display:none!important}
@@ -1621,8 +1621,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-aula]');if
 const T=[
  {nome:'Modelagem manual',nivel:'Primeiros passos',img:'img/processo/modelagem-bancada.jpg',txt:'A base de tudo: sentir o barro, abrir, levantar paredes e dar forma só com as mãos.',faz:['Preparar e amassar o barro','Técnica do beliscão (pinch)','Rolinhos: o acordelado','Tigelas, potes e copos']},
  {nome:'Placas de barro',nivel:'Primeiros passos',img:'img/processo/placas-de-barro.jpg',txt:'Abrir o barro em placas para construir pratos, travessas e peças de formas retas.',faz:['Abrir placas com rolo e guias','Cortar a partir de moldes','Unir partes com barbotina','Curvar sobre formas']},
- {nome:'Craterado',nivel:'Textura',video:'video/craterado.mp4',poster:'video/craterado-capa-800.jpg',txt:'Uma das marcas do estúdio: a textura de pequenas crateras e relevos que transforma a superfície da peça.',faz:['Preparar a superfície','Criar crateras e relevos','Combinar textura e esmalte','Ler o resultado depois da queima']},
- {nome:'Torno',nivel:'Técnica',img:'img/tecnicas/torno.jpg',txt:'O barro girando e a peça subindo entre as mãos: centralizar, abrir e levantar paredes no torno elétrico.',faz:['Centralizar o barro','Abrir e levantar paredes','Dar forma a copos, tigelas e vasos','Tornear o pé da peça']},
+ {nome:'Craterado',nivel:'Textura',video:'video/craterado.mp4',poster:'video/craterado-capa.jpg',txt:'Uma das marcas do estúdio: a textura de pequenas crateras e relevos que transforma a superfície da peça.',faz:['Preparar a superfície','Criar crateras e relevos','Combinar textura e esmalte','Ler o resultado depois da queima']},
+ {nome:'Torno',nivel:'Técnica',img:'img/antes-depois/2-garrafa-no-torno/antes.jpg',txt:'O barro girando e a peça subindo entre as mãos: centralizar, abrir e levantar paredes no torno elétrico.',faz:['Centralizar o barro','Abrir e levantar paredes','Dar forma a copos, tigelas e vasos','Tornear o pé da peça']},
  {nome:'Peças grandes',nivel:'Avançando',img:'img/processo/peca-grande-modelagem.jpg',txt:'Estrutura, paciência e controle da umidade para peças de volume, como vasos e travessas.',faz:['Construir em etapas','Controlar a umidade','Reforçar paredes e bases','Evitar rachaduras na secagem']},
  {nome:'Acabamento',nivel:'Todos os níveis',img:'img/aulas/aula-bancada-2.jpg',txt:'O cuidado que faz a peça parecer pronta: alisar, refinar bordas e corrigir detalhes.',faz:['Alisar com esponja','Refinar bordas','Lixar a peça seca','Assinar a sua peça']},
  {nome:'Pintura à mão',nivel:'Todos os níveis',img:'img/processo/pintura-caneca.jpg',txt:'Desenhos, faixas e ilustrações feitos a pincel, como nos pratos em azul e branco.',faz:['Engobes e pigmentos','Transferir um desenho','Pincelada e camadas','Combinar cores']},
