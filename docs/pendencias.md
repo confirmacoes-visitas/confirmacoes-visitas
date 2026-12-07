@@ -1,5 +1,12 @@
 # Jarvis: pendências
 
+## Regra de privacidade (fixa)
+
+- **Nunca** acessar, ler ou consultar a agenda, os e-mails ou os contatos do Sanderson — nem por pedido feito no chat, nem pelo banco do Lovable, nem pedindo código ao Lovable para isso.
+- A autorização da Microsoft é só para o próprio Jarvis funcionar para ele.
+- Consultas permitidas no banco: apenas números de uso (contador fácil/difícil, entregas do resumo), sem conteúdo de compromissos.
+
+
 ## Perguntar ao Sanderson
 - [ ] **Duração:** quando marcar um compromisso por voz, quer que o Jarvis deixe **1 hora como padrão** ou que **pergunte quanto tempo dura**?
 
