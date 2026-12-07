@@ -500,7 +500,10 @@
   var spec = function (v) { return v ? esc(v) : '<i>a confirmar</i>'; };
   $('#boat-fleet').innerHTML = B.frota.map(function (l, k) {
     var media = l.fotos.length
-      ? '<img src="' + l.fotos[0].src + '" alt="' + esc(l.fotos[0].alt) + '" loading="lazy">'
+      ? '<div class="fleet__slides">' + l.fotos.map(function (f) { return '<img src="' + f.src + '" alt="' + esc(f.alt) + '" loading="lazy">'; }).join('') + '</div>' +
+        (l.fotos.length > 1 ? '<button class="gals__nav gals__nav--prev" type="button" data-fl-go="-1" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>' +
+          '<button class="gals__nav gals__nav--next" type="button" data-fl-go="1" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>' +
+          '<span class="gals__count"><span data-fl-n>1</span> / ' + l.fotos.length + '</span>' : '')
       : '<span class="fleet__ph" aria-hidden="true"><svg><use href="#i-boat"/></svg><small>Fotos em breve</small></span>';
     return '<article class="fleet__card"><div class="fleet__media">' + media + '<span class="fleet__n">0' + (k + 1) + '</span></div>' +
       '<div class="fleet__body"><h3>' + esc(l.nome) + '</h3>' +
@@ -524,6 +527,16 @@
     return '<figure style="--k:' + k + '"><img src="' + g.src + '" alt="' + esc(g.alt) + '" loading="lazy"></figure>';
   }).join('');
   bindWa($('#boat-fleet'));
+  $$('#boat-fleet .fleet__media').forEach(function (m) {
+    var sl = $('.fleet__slides', m), n = $('[data-fl-n]', m);
+    if (!sl) return;
+    swipeX(sl, m);
+    $$('[data-fl-go]', m).forEach(function (b) { b.addEventListener('click', function () {
+      var w = sl.clientWidth, i = Math.round(sl.scrollLeft / w) + Number(b.dataset.flGo), t = sl.children.length;
+      sl.scrollTo({ left: ((i + t) % t) * w, behavior: 'smooth' });
+    }); });
+    sl.addEventListener('scroll', function () { if (n) n.textContent = Math.round(sl.scrollLeft / sl.clientWidth) + 1; }, { passive: true });
+  });
   var bform = $('#boat-form');
   bform.data.min = todayISO(0);
   bform.addEventListener('submit', function (e) {

@@ -445,7 +445,16 @@
         { nome: 'Real 36', fotos: [], pessoas: 12, duracao: '7 horas', preco: 'A partir de R$ 3.500',
           precoNota: 'O valor varia com a data e a quantidade de locações.',
           inclui: ['Marinheiro', 'Som', 'Churrasqueira', 'Tapete'] },
-        { nome: 'Segunda lancha', fotos: [], pessoas: null, duracao: null, preco: null, inclui: [] }
+        { nome: 'Ferretti 50', pessoas: null, duracao: null, preco: null, inclui: [],
+          fotos: [
+            { src: 'assets/img/lancha/ferretti-1-960.webp', alt: 'Lancha Ferretti 50 navegando no mar de Angra dos Reis' },
+            { src: 'assets/img/lancha/ferretti-2-960.webp', alt: 'Flybridge da Ferretti 50 com mesa de madeira e estofados' },
+            { src: 'assets/img/lancha/ferretti-3-960.webp', alt: 'Proa com sofá e almofadas, de frente para a serra de Angra' },
+            { src: 'assets/img/lancha/ferretti-4-960.webp', alt: 'Mesa de refeições no deck de popa da Ferretti 50' },
+            { src: 'assets/img/lancha/ferretti-5-960.webp', alt: 'Salão interno com sofá, almofadas e piso de madeira' },
+            { src: 'assets/img/lancha/ferretti-6-960.webp', alt: 'Posto de comando interno com vista para o mar' },
+            { src: 'assets/img/lancha/ferretti-7-960.webp', alt: 'Suíte com cama de casal e roupa de cama azul' }
+          ] }
       ],
       galeria: [
         { src: 'assets/img/lancha/angra-1-700.webp', alt: 'Praia de pedras com coqueiro e mar calmo em Angra dos Reis' },
