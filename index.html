@@ -453,7 +453,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .gal-item .play{position:absolute;top:.7rem;right:.7rem;width:40px;height:40px;border-radius:50%;background:rgba(46,42,34,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 .gal-item .play::before{content:"";border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 @media(hover:hover) and (pointer:fine){.gal-item:hover img{transform:scale(1.05)}.gal-item:hover figcaption{opacity:1;transform:none}}
-@media(hover:none){.gal-item figcaption{display:none}}
+@media(hover:none){.gal-item figcaption{opacity:1;transform:none;font-size:.72rem;line-height:1.25;padding:1.8rem .6rem .55rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}}
 @media(max-width:600px){.galeria{columns:2;column-gap:.6rem}.gal-item{margin-bottom:.6rem}}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:95;background:rgba(28,26,22,.95);display:none;align-items:center;justify-content:center;padding:4rem 4.5rem 5rem}
