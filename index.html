@@ -119,7 +119,8 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .hero-slides{position:absolute;inset:0}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .hero-slide.on{opacity:1}
-.hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 8s linear}
+.hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 8s linear;backface-visibility:hidden}
+.hero-slide.on img{will-change:transform}
 .hero-slide.on img{transform:scale(1.02)}
 .hero-pontos{position:absolute;z-index:3;left:clamp(1.4rem,4vw,3.5rem);top:clamp(1.4rem,3vw,2.4rem);display:flex;gap:.4rem}
 .hero-pontos button{width:34px;height:3px;border:0;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;position:relative;overflow:hidden;padding:0}
@@ -153,13 +154,16 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .selo-giro svg{width:100%;height:100%;animation:gira 22s linear infinite}
 .selo-giro i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.4vw,2rem);color:#f0b48f}
 @keyframes gira{to{transform:rotate(360deg)}}
-.peca-voa{position:absolute;z-index:2;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));pointer-events:none;will-change:transform}
-.peca-voa img{width:100%;animation:boia 7s ease-in-out infinite}
+.peca-voa{position:absolute;z-index:2;pointer-events:none;will-change:transform,opacity}
+.peca-voa img{position:relative;display:block;width:100%;animation:boia 7s cubic-bezier(.45,.05,.55,.95) infinite;will-change:transform;backface-visibility:hidden}
+.peca-voa .sombra{position:absolute;left:8%;right:-4%;top:58%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,.18) 55%,transparent);animation:sombra 7s cubic-bezier(.45,.05,.55,.95) infinite;will-change:transform,opacity}
+.pv2 .sombra{animation-delay:-3s;animation-duration:8.5s}
+@keyframes sombra{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:1}50%{transform:translate3d(-4px,6px,0) scale(.88);opacity:.75}}
 .pv1{width:clamp(130px,15vw,230px);right:clamp(18%,24vw,30%);top:16%}
 .pv2{width:clamp(110px,12vw,190px);right:6%;top:40%}
 .pv2 img{animation-delay:-3s;animation-duration:8.5s}
-@keyframes boia{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(3deg)}}
-.peca-voa{opacity:0;transform:translateY(40px) scale(.9);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out)}
+@keyframes boia{0%,100%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(0,-14px,0) rotate(2.5deg)}}
+.peca-voa{opacity:0;transform:translate3d(0,40px,0) scale(.9);transition:opacity 1.2s var(--ease-out),transform 1.4s var(--ease-out)}
 .pronto .peca-voa{opacity:1;transform:none}
 .rolar-ind{position:absolute;z-index:3;left:50%;bottom:1.2rem;translate:-50% 0;width:24px;height:38px;border:1px solid rgba(255,255,255,.5);border-radius:99px}
 .rolar-ind::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:rola 1.8s var(--ease-out) infinite}
@@ -943,8 +947,8 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
         <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-family="Jost" font-size="9.4" letter-spacing="3.6" fill="currentColor"><textPath href="#circ">CERÂMICA AUTORAL · FEITO À MÃO · BARRA ·</textPath></text></svg>
         <i>A</i>
       </div>
-      <div class="peca-voa pv1" data-par="-30" style="transition-delay:500ms"><img src="img/simulador/azul.webp" alt=""></div>
-      <div class="peca-voa pv2" data-par="-55" style="transition-delay:700ms"><img src="img/simulador/arvore.webp" alt=""></div>
+      <div class="peca-voa pv1" data-par="-30" style="transition-delay:500ms"><span class="sombra"></span><img src="img/simulador/azul.webp" alt=""></div>
+      <div class="peca-voa pv2" data-par="-55" style="transition-delay:700ms"><span class="sombra"></span><img src="img/simulador/arvore.webp" alt=""></div>
       <div class="hero-conteudo">
         <div>
           <p class="eyebrow surge" style="transition-delay:150ms">Estúdio de cerâmica · Barra da Tijuca</p>
@@ -1508,11 +1512,17 @@ function zap(msg){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURICompon
 
 /* ===== Parallax do hero ===== */
 if(!REDUZ){
-  const pecas=$$('.peca-voa'),card=$('#hero-card');let mx=0,my=0,sy=0,pend=false;
-  const upd=()=>{pend=false;pecas.forEach(p=>{const k=+p.dataset.par;p.style.translate=`${mx*k*.6}px ${my*k*.6+sy*k/-120}px`})};
-  const req=()=>{if(!pend){pend=true;requestAnimationFrame(upd)}};
-  if(FINO)card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;req()});
-  addEventListener('scroll',()=>{sy=Math.min(scrollY,innerHeight);req()},{passive:true});
+  /* segue o alvo suavemente (lerp) em vez de pular a cada evento */
+  const pecas=$$('.peca-voa').map(p=>({el:p,k:+p.dataset.par,x:0,y:0})),card=$('#hero-card');
+  let tx=0,ty=0,sy=0,rodando=false;
+  const passo=()=>{let mexe=false;
+    pecas.forEach(p=>{const ax=tx*p.k*.6,ay=ty*p.k*.6+sy*p.k/-120;p.x+=(ax-p.x)*.09;p.y+=(ay-p.y)*.09;
+      if(Math.abs(ax-p.x)>.05||Math.abs(ay-p.y)>.05)mexe=true;p.el.style.translate=`${p.x.toFixed(2)}px ${p.y.toFixed(2)}px`});
+    if(mexe)requestAnimationFrame(passo);else rodando=false};
+  const req=()=>{if(!rodando){rodando=true;requestAnimationFrame(passo)}};
+  if(FINO){card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;req()});
+    card.addEventListener('pointerleave',()=>{tx=ty=0;req()})}
+  addEventListener('scroll',()=>{const v=Math.min(scrollY,innerHeight);if(v!==sy){sy=v;req()}},{passive:true});
 }
 
 /* ===== Leve inclinação nos cartões de plano ===== */
