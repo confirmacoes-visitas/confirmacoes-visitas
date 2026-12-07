@@ -24,7 +24,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:var(--sans);font-weight:300;color:var(--tinta);background:var(--creme);line-height:1.6;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip}
+body{font-family:var(--sans);font-weight:300;color:var(--tinta);background:var(--creme);line-height:1.6;font-size:17px;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -86,21 +87,31 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .topo-acoes{display:flex;gap:.5rem;align-items:center}
 .ic-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--linha);display:inline-flex;align-items:center;justify-content:center;color:var(--oliva);background:rgba(255,255,255,.5);text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease-out)}
 .ic-btn svg{width:18px;height:18px}
+@media(max-width:760px){.ic-topo{display:none}}
 @media(hover:hover){.ic-btn:hover{background:var(--oliva);color:var(--creme)}}
 .ic-btn:active{transform:scale(.94)}
 .menu-btn{display:none}
 .agendar-topo{padding:.85em 1.4em}
 @media(max-width:1100px){nav.menu{display:none}.menu-btn{display:inline-flex}}
 @media(max-width:560px){.agendar-topo{display:none}}
-/* gaveta mobile */
-.gaveta{position:fixed;inset:0;z-index:80;background:var(--oliva);color:var(--creme);display:flex;flex-direction:column;padding:6rem 8vw 3rem;transform:translateY(-100%);transition:transform .6s var(--ease-drawer);visibility:hidden}
+/* gaveta lateral (direita) */
+.gaveta-fundo{position:fixed;inset:0;z-index:79;background:rgba(46,42,34,.42);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.gaveta-fundo.on{opacity:1;visibility:visible}
+.gaveta{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(330px,86vw);background:var(--creme);color:var(--tinta);display:flex;flex-direction:column;padding:1.1rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom));transform:translateX(102%);transition:transform .5s var(--ease-drawer),visibility .5s;visibility:hidden;box-shadow:-30px 0 60px -30px rgba(46,42,34,.5);border-radius:22px 0 0 22px;overflow-y:auto}
 .gaveta.aberta{transform:none;visibility:visible}
-.gaveta ul{list-style:none;display:grid;gap:.3rem}
-.gaveta a{font-family:var(--serif);font-size:clamp(2rem,8vw,3rem);text-decoration:none;display:flex;gap:1rem;align-items:baseline;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s var(--ease-out)}
-.gaveta a small{font-family:var(--sans);font-size:.75rem;letter-spacing:.2em;color:#e3a47f}
-.gaveta.aberta a{opacity:1;transform:none}
-.gaveta .fechar-g{position:absolute;top:1.2rem;right:6vw;background:none;border:1px solid rgba(255,255,255,.3);color:var(--creme);width:46px;height:46px;border-radius:50%;font-size:1.4rem;cursor:pointer}
-.gaveta .rodape-g{margin-top:auto;display:flex;gap:.8rem;flex-wrap:wrap;font-size:.9rem}
+.gaveta-topo{display:flex;align-items:center;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--linha);margin-bottom:.6rem}
+.gaveta-topo span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cinza)}
+.gaveta .fechar-g{background:var(--branco);border:1px solid var(--linha);color:var(--tinta);width:40px;height:40px;border-radius:50%;font-size:1.25rem;line-height:1;cursor:pointer}
+.gaveta ul{list-style:none}
+.gaveta li a{display:flex;align-items:center;justify-content:space-between;padding:.85rem .2rem;border-bottom:1px solid var(--creme-2);text-decoration:none;font-size:1.02rem;font-weight:400;color:var(--tinta);opacity:0;transform:translateX(16px);transition:opacity .4s,transform .45s var(--ease-out),color .2s}
+.gaveta li a::after{content:"→";color:var(--barro);font-size:.9rem;transition:transform .25s var(--ease-out)}
+@media(hover:hover){.gaveta li a:hover{color:var(--terracota)}.gaveta li a:hover::after{transform:translateX(3px)}}
+.gaveta.aberta li a{opacity:1;transform:none}
+.gaveta .agendar-g{margin-top:1.3rem;width:100%;justify-content:center}
+.gaveta .rodape-g{margin-top:auto;padding-top:1.4rem;display:grid;gap:.5rem;font-size:.88rem}
+.gaveta .rodape-g a{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:14px;background:var(--branco);border:1px solid var(--linha);text-decoration:none;color:var(--tinta)}
+.gaveta .rodape-g svg{width:18px;height:18px;color:var(--terracota);flex:none}
+.gaveta .rodape-g small{display:block;font-size:.72rem;color:var(--cinza)}
 /* ===== HERO ===== */
 .hero{padding:0 0 0;margin-top:-78px}
 .hero-palco{position:relative;height:max(600px,92svh);padding:90px clamp(10px,1.4vw,18px) clamp(10px,1.4vw,18px)}
@@ -159,7 +170,7 @@ nav.menu a.ativo::after{transform:scaleX(1)}
   .pv1{right:8%;top:14%;width:120px}.pv2{display:none}
   .rolar-ind{display:none}
 }
-@media(max-width:600px){.selo-giro{display:none}.pv1{top:9%;right:7%;width:112px}.hero-lado .cartao-vidro:nth-child(2){display:none}}
+@media(max-width:600px){.selo-giro{display:none}.pv1{top:.9rem;right:.9rem;width:78px}.hero .eyebrow{font-size:.64rem;letter-spacing:.2em;gap:.6rem}.hero .eyebrow::before{width:22px}.hero-lado .cartao-vidro:nth-child(2){display:none}}
 /* faixa corrida */
 .corrida{background:var(--terracota);color:var(--branco);overflow:hidden;padding:1.05rem 0;transform:rotate(-1.2deg);margin:2.2rem -2vw 0;position:relative;z-index:2}
 .corrida-trilho{display:flex;width:max-content;animation:corre 38s linear infinite}
@@ -367,8 +378,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .plano h3{font-size:1.75rem}
 .plano .preco{font-family:var(--serif);font-size:2.4rem;color:var(--oliva);line-height:1}
 .plano ul{list-style:none;color:var(--cinza);font-size:.95rem;flex:1;margin:.4rem 0 1rem}
-.plano li{padding:.45rem 0;border-bottom:1px solid var(--creme-2);display:flex;gap:.6rem}
-.plano li::before{content:"✦";color:var(--barro);font-size:.7rem;margin-top:.35em}
+.plano li{padding:.45rem 0 .45rem 1.3rem;border-bottom:1px solid var(--creme-2);position:relative}
+.plano li::before{content:"✦";color:var(--barro);font-size:.7rem;position:absolute;left:0;top:.75em}
+.plano li .conf{margin-left:.3rem;vertical-align:1px}
 .plano .tag{align-self:flex-start;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;padding:.35em .9em;border-radius:99px;background:var(--creme-2);color:var(--oliva)}
 .plano.destaque{background:var(--terracota);color:var(--branco);border-color:var(--terracota)}
 .plano.destaque h3,.plano.destaque .preco{color:var(--branco)}
@@ -437,7 +449,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .gal-item .play{position:absolute;top:.7rem;right:.7rem;width:40px;height:40px;border-radius:50%;background:rgba(46,42,34,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 .gal-item .play::before{content:"";border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 @media(hover:hover) and (pointer:fine){.gal-item:hover img{transform:scale(1.05)}.gal-item:hover figcaption{opacity:1;transform:none}}
-@media(hover:none){.gal-item figcaption{opacity:1;transform:none;font-size:.74rem;padding:1.6rem .6rem .5rem}}
+@media(hover:none){.gal-item figcaption{display:none}}
 @media(max-width:600px){.galeria{columns:2;column-gap:.6rem}.gal-item{margin-bottom:.6rem}}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:95;background:rgba(28,26,22,.95);display:none;align-items:center;justify-content:center;padding:4rem 4.5rem 5rem}
@@ -498,13 +510,45 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oliva);b
 .mapa-bloco{position:relative;height:clamp(540px,70vh,680px);border-radius:calc(var(--raio) + 8px) calc(var(--raio) + 8px) 0 0;overflow:hidden;background:#ece4d8;isolation:isolate}
 #mapa-bloco{scroll-margin-top:90px}
 .mapa-area{position:absolute;inset:0}
-#mapa-leaflet{position:absolute;inset:0;background:transparent;font-family:var(--sans,Jost),sans-serif;z-index:1}
-.sem-tiles #mapa-leaflet,.sem-leaflet #mapa-leaflet{display:none}
-.mapa-ok .mapa-fundo{visibility:hidden}
+#mapa-leaflet{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;background:#ece4d8}
+.modo-real #mapa-leaflet{opacity:1;visibility:visible}
 #mapa-leaflet .leaflet-tile-pane{filter:sepia(.32) saturate(.78) hue-rotate(-8deg) brightness(1.02) contrast(.96)}
 .satelite #mapa-leaflet .leaflet-tile-pane{filter:saturate(.85) contrast(1.02)}
 #mapa-leaflet .leaflet-control-attribution{background:rgba(251,248,244,.75);font-size:9px;color:var(--cinza);border-radius:6px 0 0 0}
 #mapa-leaflet .leaflet-control-attribution a{color:var(--cinza)}
+.ilus{position:absolute;inset:0;z-index:1;cursor:grab;touch-action:pan-y;background:#efe6d8}
+.ilus.arrasta{cursor:grabbing}
+.ilus svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ilus text{font-family:var(--sans);pointer-events:none}
+.ilus .rot{font-size:11px;letter-spacing:.32em;fill:#8a7f70}
+.ilus .rot-agua{font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:.02em;fill:#4f7470}
+.ilus .rot-dir{font-size:12px;letter-spacing:.12em;fill:#6b6254}
+.ilus .fluxo{stroke-dasharray:3 22;animation:fluxo 1.6s linear infinite}
+.ilus .fluxo.v{animation-duration:2.2s;animation-direction:reverse}
+@keyframes fluxo{to{stroke-dashoffset:-25}}
+.ilus .onda-mar{animation:mar 6s ease-in-out infinite alternate}
+@keyframes mar{to{transform:translateX(-40px)}}
+.ilus .brilho{animation:brilho 4s ease-in-out infinite alternate}
+@keyframes brilho{from{opacity:.15}to{opacity:.55}}
+.ilus .nuvem{animation:nuvem 60s linear infinite}
+@keyframes nuvem{from{transform:translateX(-300px)}to{transform:translateX(1700px)}}
+.ilus .pulso{transform-origin:center;transform-box:fill-box;animation:pulso 2.4s ease-out infinite}
+.ilus .pulso.p2{animation-delay:1.2s}
+@keyframes pulso{0%{opacity:.7;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+.ilus .destaque{opacity:0;transition:opacity .6s}
+.ilus.v-entrada .d-entrada,.ilus.v-estac .d-estac,.ilus.v-sala .d-sala{opacity:1}
+.ilus .seta-ent{stroke-dasharray:6 8;animation:fluxo 1s linear infinite}
+.ilus .voce-svg{opacity:0;transition:opacity .5s}
+.ilus.com-voce .voce-svg{opacity:1}
+.corte{position:absolute;z-index:4;right:clamp(4.6rem,7vw,6rem);bottom:clamp(1rem,3vw,2rem);width:190px;background:rgba(251,248,244,.96);backdrop-filter:blur(10px);border-radius:18px;padding:.8rem .8rem .9rem;box-shadow:0 30px 50px -24px rgba(46,42,34,.55);opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .45s,transform .6s var(--ease-out)}
+.corte.on{opacity:1;transform:none}
+.corte svg{width:100%;height:auto;display:block}
+.corte p{font-size:.78rem;color:var(--cinza);line-height:1.35;margin-top:.4rem}
+.corte p b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--tinta)}
+.corte .corte-andar{animation:brilho 1.4s ease-in-out infinite alternate}
+.corte .corte-elev{animation:elev 2.6s var(--ease-out) infinite}
+@keyframes elev{0%{transform:translateY(0)}55%,100%{transform:translateY(-82px)}}
+.modo-real .corte{display:none}
 /* pino */
 .pino{position:relative;width:64px;height:78px}
 .pino-gota{position:absolute;left:50%;bottom:10px;width:52px;height:52px;margin-left:-26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--terracota);box-shadow:0 14px 24px -8px rgba(120,40,10,.65);display:flex;align-items:center;justify-content:center;animation:pino-cai .9s var(--ease-out) both}
@@ -529,12 +573,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oliva);b
 .mapa-zoom{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(251,248,244,.96);box-shadow:0 10px 24px -14px rgba(46,42,34,.6)}
 .mapa-zoom .mapa-redondo{border-radius:0;box-shadow:none;background:none}
 .mapa-zoom .mapa-redondo+.mapa-redondo{border-top:1px solid var(--linha)}
-.sem-tiles .mapa-ctl,.sem-leaflet .mapa-ctl{display:none}
 .mapa-aviso{position:absolute;z-index:5;left:50%;bottom:1.2rem;transform:translate(-50%,10px);background:rgba(46,42,34,.86);color:#fff;font-size:.8rem;padding:.65em 1.2em;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s var(--ease-out);white-space:nowrap;max-width:calc(100% - 2rem);overflow:hidden;text-overflow:ellipsis}
 .mapa-aviso.on{opacity:1;transform:translate(-50%,0)}
 .mapa-ativar{position:absolute;inset:0;z-index:4;background:transparent;border:0;cursor:pointer;display:none;align-items:flex-end;justify-content:center;padding-bottom:1.2rem}
 .mapa-ativar span{background:rgba(46,42,34,.78);color:#fff;font-size:.78rem;padding:.6em 1.2em;border-radius:99px;backdrop-filter:blur(6px)}
-.mapa-ok.toque .mapa-ativar{display:flex}
+.modo-real.toque .mapa-ativar{display:flex}
 /* cartão */
 .mapa-card{position:absolute;z-index:6;left:clamp(1rem,3vw,2.2rem);top:clamp(1rem,3vw,2.2rem);bottom:clamp(1rem,3vw,2.2rem);width:min(380px,calc(100% - 2rem));background:rgba(251,248,244,.95);backdrop-filter:blur(14px);border-radius:var(--raio);box-shadow:0 30px 60px -30px rgba(46,42,34,.6);display:flex;flex-direction:column;overflow:hidden}
 .mc-topo{padding:1.4rem 1.4rem 1rem}
@@ -559,7 +602,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oliva);b
 .voce-info.on{display:block;animation:fade .35s ease}
 .voce-info b{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--terracota)}
 .passo-a-passo{list-style:none;display:grid;gap:.2rem;counter-reset:p}
-.passo-a-passo li{display:grid;grid-template-columns:34px 1fr;gap:.8rem;padding:.6rem;border-radius:14px;cursor:pointer;transition:background .3s}
+.passo-a-passo li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:.8rem;padding:.6rem;border-radius:14px;cursor:pointer;transition:background .3s}
 @media(hover:hover){.passo-a-passo li:hover{background:var(--creme-2)}}
 .passo-a-passo li.ativo{background:var(--creme-2)}
 .passo-a-passo li::before{counter-increment:p;content:counter(p);width:34px;height:34px;border-radius:50%;background:var(--branco);border:1px solid var(--areia);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;color:var(--terracota)}
@@ -575,7 +618,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oliva);b
 .horarios-func tr.fechado td{color:var(--cinza)}
 .horarios-func tr.hoje-l td{font-weight:500;color:var(--terracota)}
 @media(max-width:900px){.visite-topo{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .turma .hora{font-size:1.12rem;white-space:nowrap}
+  .turma .quem{font-size:.72rem}
+  .turma{padding:.85rem .5rem}
+  #filtros,#gal-filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-4vw;padding-right:4vw}
+  #filtros::-webkit-scrollbar,#gal-filtros::-webkit-scrollbar{display:none}
+  #filtros>*,#gal-filtros>*{flex:none}
+}
 @media(max-width:760px){
+  .corte{right:.7rem;bottom:.7rem;width:128px;padding:.6rem}
+  .corte p{font-size:.7rem}.corte p b{font-size:1.1rem}
+  .mapa-card,.mapa-card *{min-width:0}
+  .mapa-card{width:100%}
+  .mc-linha .btn{white-space:normal;line-height:1.2}
+  .mc-topo,.mc-corpo{padding-left:1.1rem;padding-right:1.1rem}.mc-abas{padding:0 1.1rem}
   .contato-rapido{grid-template-columns:1fr 1fr;gap:.5rem}
   .contato-card{flex-direction:column;align-items:flex-start;gap:.55rem;padding:.85rem}
   .contato-card .ic{width:36px;height:36px}
@@ -594,6 +651,7 @@ footer{background:var(--tinta);color:#bfb6a8;padding:clamp(3.5rem,7vw,5rem) 0 2r
 .rodape-grid a{color:#e0d6c8;text-decoration:none;display:block;padding:.15rem 0}
 @media(hover:hover){.rodape-grid a:hover{color:#fff}}
 footer .logo b{color:var(--areia)}
+footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.2rem}
 .rodape-fim{margin-top:3rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem}
 @media(max-width:800px){.rodape-grid{grid-template-columns:1fr 1fr}}
 /* flutuantes */
@@ -778,30 +836,33 @@ footer .logo b{color:var(--areia)}
       </ul>
     </nav>
     <div class="topo-acoes">
-      <a class="ic-btn" href="tel:+5521998249841" aria-label="Ligar para o estúdio: (21) 99824-9841" title="(21) 99824-9841"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
-      <a class="ic-btn" href="#visite" data-rotas aria-label="Como chegar" title="Como chegar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
+      <a class="ic-btn ic-topo" href="tel:+5521998249841" aria-label="Ligar para o estúdio: (21) 99824-9841" title="(21) 99824-9841"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+      <a class="ic-btn ic-topo" href="#visite" data-rotas aria-label="Como chegar" title="Como chegar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
       <button class="btn terra agendar-topo" onclick="abrirAgendamento(null,'experimental')">Agendar aula</button>
       <button class="ic-btn menu-btn" aria-label="Abrir menu" aria-expanded="false" id="abrir-gaveta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
 </header>
 
-<div class="gaveta" id="gaveta" aria-hidden="true">
-  <button class="fechar-g" id="fechar-gaveta" aria-label="Fechar menu">×</button>
+<div class="gaveta-fundo" id="gaveta-fundo"></div>
+<aside class="gaveta" id="gaveta" aria-hidden="true" aria-label="Menu">
+  <div class="gaveta-topo"><span>Menu</span><button class="fechar-g" id="fechar-gaveta" aria-label="Fechar menu">×</button></div>
   <ul>
-    <li><a href="#estudio" style="transition-delay:80ms"><small>01</small>O estúdio</a></li>
-    <li><a href="#tecnicas" style="transition-delay:130ms"><small>02</small>O que se aprende</a></li>
-    <li><a href="#na-sua-casa" style="transition-delay:180ms"><small>03</small>Na sua casa</a></li>
-    <li><a href="#aulas" style="transition-delay:230ms"><small>04</small>Aulas e horários</a></li>
-    <li><a href="#galeria" style="transition-delay:280ms"><small>05</small>Galeria</a></li>
-    <li><a href="#encomendas" style="transition-delay:330ms"><small>06</small>Encomendas</a></li>
-    <li><a href="#visite" style="transition-delay:380ms"><small>07</small>Visite</a></li>
+    <li><a href="#estudio" style="transition-delay:60ms">O estúdio</a></li>
+    <li><a href="#tecnicas" style="transition-delay:90ms">O que se aprende</a></li>
+    <li><a href="#na-sua-casa" style="transition-delay:120ms">Na sua casa</a></li>
+    <li><a href="#aulas" style="transition-delay:150ms">Aulas e horários</a></li>
+    <li><a href="#galeria" style="transition-delay:180ms">Galeria</a></li>
+    <li><a href="#encomendas" style="transition-delay:210ms">Encomendas</a></li>
+    <li><a href="#visite" style="transition-delay:240ms">Como chegar</a></li>
   </ul>
+  <button class="btn terra agendar-g" type="button" onclick="document.getElementById('fechar-gaveta').click();abrirAgendamento(null,'experimental')">Agendar aula experimental</button>
   <div class="rodape-g">
-    <a class="btn terra" href="#" onclick="return zap('Olá! Vim pelo site do Estúdio Areia.')">WhatsApp</a>
-    <a class="btn vidro" href="tel:+5521998249841">(21) 99824-9841</a>
+    <a href="#" onclick="return zap('Olá! Vim pelo site do Estúdio Areia.')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp<small>Resposta rápida</small></span></a>
+    <a href="tel:+5521998249841"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>(21) 99824-9841<small>Ligar para o estúdio</small></span></a>
+    <a href="#visite" data-rotas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Sala 303 · Midtown<small>Av. das Américas, 5001</small></span></a>
   </div>
-</div>
+</aside>
 
 <main id="inicio">
 
@@ -1171,14 +1232,28 @@ footer .logo b{color:var(--areia)}
   </div>
   <div class="wrap" style="width:min(1400px,96vw)">
     <div class="mapa-bloco rv" id="mapa-bloco">
-      <div class="mapa-area">
-        <svg class="mapa-fundo" viewBox="0 0 1400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1400" height="720" fill="#ece4d8"/><path d="M0 470C300 440 520 500 760 470S1200 420 1400 440" stroke="#fff" stroke-width="34" fill="none"/><path d="M0 470C300 440 520 500 760 470S1200 420 1400 440" stroke="#e0cfb6" stroke-width="2" fill="none"/><g stroke="#fff" stroke-width="14" fill="none"><path d="M900 0v720M620 0l60 720M1150 0l-40 720M0 220h1400M0 640h1400"/></g><rect x="930" y="300" width="160" height="120" rx="10" fill="#dcd0bf"/><path d="M0 0h420v160C300 200 120 170 0 210z" fill="#cfdcc4"/><circle cx="1010" cy="360" r="40" fill="#c0532a" opacity=".18"/><path d="M1010 372s-20-18-20-33a20 20 0 0 1 40 0c0 15-20 33-20 33z" fill="#c0532a"/><circle cx="1010" cy="339" r="7" fill="#fff"/><text x="1010" y="410" text-anchor="middle" font-family="Jost,sans-serif" font-size="16" fill="#4b4636">Estúdio Areia · Midtown</text><text x="420" y="500" font-family="Jost,sans-serif" font-size="15" fill="#9a8f80" letter-spacing="3">AV. DAS AMÉRICAS</text></svg>
-        <div id="mapa-leaflet" role="region" aria-label="Mapa interativo do Estúdio Areia"></div>
+      <div class="mapa-area" id="mapa-area">
+        <div class="ilus" id="ilus" aria-label="Mapa ilustrado: Estúdio Areia no Shopping Midtown, Av. das Américas 5001" role="img"></div>
+        <div class="corte" id="corte" aria-hidden="true">
+          <svg viewBox="0 0 220 230"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7f1"/><stop offset="1" stop-color="#efe5d7"/></linearGradient></defs>
+            <path d="M30 40h140v170H30z" fill="url(#cg)" stroke="#2e2a22" stroke-width="1.4"/>
+            <path d="M170 40l26-18v170l-26 18z" fill="#e3d6c3" stroke="#2e2a22" stroke-width="1.4"/><path d="M30 40l26-18h140l-26 18z" fill="#f4ece1" stroke="#2e2a22" stroke-width="1.4"/>
+            <g stroke="#2e2a22" stroke-width="1" opacity=".5"><path d="M30 82h140M30 124h140M30 166h140"/></g>
+            <rect class="corte-andar" x="31" y="83" width="138" height="40" fill="#c0532a"/>
+            <g fill="#2e2a22" font-family="Jost,sans-serif" font-size="10" letter-spacing="1"><text x="38" y="66" opacity=".55">4º</text><text x="38" y="150" opacity=".55">2º</text><text x="38" y="192" opacity=".55">TÉRREO</text></g>
+            <text x="38" y="108" fill="#fff" font-family="Jost,sans-serif" font-size="11" letter-spacing="1">3º ANDAR</text>
+            <text x="118" y="108" fill="#fff" font-family="Cormorant Garamond,serif" font-size="17" font-weight="600">303</text>
+            <rect x="146" y="44" width="16" height="164" fill="none" stroke="#2e2a22" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+            <rect class="corte-elev" x="148" y="168" width="12" height="16" rx="2" fill="#2e2a22"/>
+          </svg>
+          <p><b>Sala 303</b>Elevador até o 3º andar <span class="conf">a confirmar</span></p>
+        </div>
+        <div id="mapa-leaflet" role="region" aria-label="Mapa de ruas do Estúdio Areia"></div>
         <button class="mapa-ativar" id="mapa-ativar" aria-label="Ativar o mapa para mover e dar zoom"><span>Toque para mexer no mapa</span></button>
         <div class="mapa-ctl">
-          <div class="mapa-seg" role="group" aria-label="Tipo de mapa"><button type="button" data-camada="mapa" aria-pressed="true">Mapa</button><button type="button" data-camada="sat" aria-pressed="false">Satélite</button></div>
+          <div class="mapa-seg" role="group" aria-label="Tipo de mapa"><button type="button" data-camada="ilus" aria-pressed="true">Ilustrado</button><button type="button" data-camada="mapa" aria-pressed="false" hidden>Ruas</button><button type="button" data-camada="sat" aria-pressed="false" hidden>Satélite</button></div>
           <button type="button" class="mapa-redondo" id="mapa-eu" aria-label="Mostrar onde eu estou" title="Onde estou?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-          <button type="button" class="mapa-redondo" id="mapa-centro" aria-label="Voltar para o estúdio" title="Centralizar no estúdio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button>
+          <button type="button" class="mapa-redondo" id="mapa-centro" aria-label="Voltar para a visão geral" title="Visão geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <div class="mapa-zoom"><button type="button" class="mapa-redondo" id="mapa-mais" aria-label="Aproximar">+</button><button type="button" class="mapa-redondo" id="mapa-menos" aria-label="Afastar">−</button></div>
         </div>
         <div class="mapa-aviso" id="mapa-aviso" role="status"></div>
@@ -1208,9 +1283,9 @@ footer .logo b{color:var(--areia)}
           </div>
           <div class="mc-painel" data-mc-p="chegar" hidden>
             <ol class="passo-a-passo">
-              <li data-z="16"><span><b>Shopping Midtown Nova Ipanema</b><span>Av. das Américas, 5001, Barra da Tijuca. Toque no passo pra ver no mapa.</span></span></li>
-              <li data-z="18"><span><b>Estacionamento do shopping</b><span>Quem vem de carro deixa no estacionamento do Midtown. <span class="conf">a confirmar</span></span></span></li>
-              <li data-z="19"><span><b>3º andar · sala 303</b><span>Suba pelo elevador até o 3º andar e procure a sala 303. <span class="conf">a confirmar</span></span></span></li>
+              <li data-z="16" data-v="entrada"><span><b>Shopping Midtown Nova Ipanema</b><span>Av. das Américas, 5001, Barra da Tijuca. Toque no passo pra ver no mapa.</span></span></li>
+              <li data-z="18" data-v="estac"><span><b>Estacionamento do shopping</b><span>Quem vem de carro deixa no estacionamento do Midtown. <span class="conf">a confirmar</span></span></span></li>
+              <li data-z="19" data-v="sala"><span><b>3º andar · sala 303</b><span>Suba pelo elevador até o 3º andar e procure a sala 303. <span class="conf">a confirmar</span></span></span></li>
             </ol>
           </div>
           <div class="mc-painel" data-mc-p="horas" hidden>
@@ -1339,7 +1414,8 @@ function zap(msg){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURICompon
     h.classList.toggle('rolou',y>30);pr.style.transform=`scaleX(${max>0?y/max:0})`;fl.classList.toggle('on',y>innerHeight*.6)};
   addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(tick)}},{passive:true});tick();
   const g=$('#gaveta'),ab=$('#abrir-gaveta');
-  const set=v=>{g.classList.toggle('aberta',v);g.setAttribute('aria-hidden',!v);ab.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':''};
+  const gf=$('#gaveta-fundo');gf.onclick=()=>set(false);
+  const set=v=>{g.classList.toggle('aberta',v);gf.classList.toggle('on',v);g.setAttribute('aria-hidden',!v);ab.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':''};
   ab.onclick=()=>set(true);$('#fechar-gaveta').onclick=()=>set(false);
   g.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('aberta'))set(false)});
@@ -1710,76 +1786,214 @@ $('#form-encomenda').addEventListener('submit',e=>{e.preventDefault();const f=ne
     try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado ✓'}catch(_){e.target.textContent='Sala 303 · Midtown'}setTimeout(()=>e.target.textContent='Copiar endereço',2200)};
 }
 
-/* ===== Mapa interativo ===== */
+/* ===== Mapa interativo (ilustrado + ruas reais quando disponíveis) ===== */
 {
   const EST=[-23.0007728,-43.3621552];
-  const bloco=$('#mapa-bloco'),aviso=$('#mapa-aviso');let tAv;
+  const bloco=$('#mapa-bloco'),area=$('#mapa-area'),ilus=$('#ilus'),aviso=$('#mapa-aviso'),corte=$('#corte');let tAv;
   const avisa=(t,ms=3200)=>{aviso.textContent=t;aviso.classList.add('on');clearTimeout(tAv);tAv=setTimeout(()=>aviso.classList.remove('on'),ms)};
-  // abas do cartão
   $$('.mc-abas button').forEach(b=>b.onclick=()=>{
     $$('.mc-abas button').forEach(x=>x.setAttribute('aria-selected',x===b));
     $$('.mc-painel').forEach(p=>p.hidden=p.dataset.mcP!==b.dataset.mc);
   });
-  let mapa,camadas,eu,linha,iniciado=false;
-  function iniciar(){
-    if(iniciado)return;iniciado=true;
+
+  /* ---- cena ilustrada (norte para cima; oeste = Recreio, leste = Jardim Oceânico) ---- */
+  let sem=7;const rnd=()=>(sem=(sem*9301+49297)%233280)/233280;
+  const avY=x=>322-30*(x+60)/1520;            // eixo da Av. das Américas
+  function predio(x,y,w,d,h,c,janelas){        // prédio em 2,5D: base no ponto (x,y)
+    const dx=d*.55,dy=d*.38;
+    const [f,l,t]=c;
+    let g=`<polygon points="${x+w},${y-h} ${x+w+dx},${y-h-dy} ${x+w+dx},${y-dy} ${x+w},${y}" fill="${l}"/>`+
+      `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${f}"/>`+
+      `<polygon points="${x},${y-h} ${x+dx},${y-h-dy} ${x+w+dx},${y-h-dy} ${x+w},${y-h}" fill="${t}"/>`;
+    if(janelas&&h>26)g+=`<rect x="${x+4}" y="${y-h+6}" width="${w-8}" height="${h-12}" fill="url(#jan)"/>`;
+    return g;
+  }
+  const CORES=[['#e9dfcf','#d6c8b3','#f6f0e6'],['#e4d7c3','#cdbca4','#f3ebde'],['#ede5d8','#dacdb9','#faf6ef'],['#dfd3c1','#c8b69d','#efe6d8']];
+  function cidade(x0,x1,yb0,yb1,n,hmin,hmax){
+    const a=[];for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),y=(yb0==='av'?avY(x)-40-rnd()*34:yb0+rnd()*(yb1-yb0)),w=18+rnd()*26,h=hmin+rnd()*(hmax-hmin);a.push([x,y,w,14+rnd()*14,h,CORES[i%4]])}
+    return a.sort((p,q)=>p[1]-q[1]).map(b=>predio(b[0],b[1],b[2],b[3],b[4],b[5],true)).join('');
+  }
+  function arvores(x0,x1,y0,y1,n){let g='';for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0),r=4+rnd()*5;g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${rnd()>.5?'#a9b58f':'#b9c49f'}"/>`}return g}
+  const av=`M-600 ${avY(-600)} L2000 ${avY(2000)}`;
+  const PX=880,PB=452,PIN=[PX+38,PB-114];       // torre do estúdio e topo do pino
+  const svg=`<svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="jan" width="7" height="9" patternUnits="userSpaceOnUse"><rect width="4" height="5" x="1.5" y="2" fill="#b9a88f" opacity=".45"/></pattern>
+    <pattern id="papel" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#d9ccb8" opacity=".5"/></pattern>
+    <linearGradient id="g-lagoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7cdc6"/><stop offset="1" stop-color="#93b3ac"/></linearGradient>
+    <linearGradient id="g-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3b2"/><stop offset="1" stop-color="#5d8a8e"/></linearGradient>
+    <linearGradient id="g-serra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7b08f"/><stop offset="1" stop-color="#c8cbb0"/></linearGradient>
+    <linearGradient id="g-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e3cf"/><stop offset="1" stop-color="#efe6d8"/></linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5a3a20" flood-opacity=".28"/></filter>
+  </defs>
+  <rect x="-600" y="-400" width="2600" height="1600" fill="#efe6d8"/>
+  <rect x="-600" y="-400" width="2600" height="1600" fill="url(#papel)"/>
+  <!-- serra ao norte -->
+  <rect x="-600" y="-400" width="2600" height="520" fill="url(#g-ceu)"/>
+  <path d="M-600 150 C-300 40 -120 90 40 60 S300 -10 470 50 S760 20 900 70 S1180 0 1350 60 S1700 30 2000 90 V200 H-600Z" fill="#cfd1b8"/>
+  <path d="M-600 190 C-250 120 0 160 220 120 S560 90 720 140 S1050 100 1240 150 S1700 120 2000 160 V240 H-600Z" fill="url(#g-serra)"/>
+  ${arvores(-200,1700,150,215,90)}
+  <!-- quadras ao norte da avenida -->
+  <path d="M-600 220 H2000 V${avY(2000)-34} L-600 ${avY(-600)-34}Z" fill="#ebe2d4"/>
+  ${cidade(-100,1550,'av',0,46,20,70)}
+  <!-- Av. das Américas com o BRT no meio -->
+  <path d="${av}" stroke="#dccdb8" stroke-width="64" fill="none"/>
+  <path d="${av}" stroke="#fbf7f1" stroke-width="58" fill="none"/>
+  <path d="${av}" stroke="#e8d3c2" stroke-width="10" fill="none"/>
+  <path d="${av}" transform="translate(0,-17)" stroke="#c0532a" stroke-width="3" fill="none" class="fluxo" opacity=".55"/>
+  <path d="${av}" transform="translate(0,17)" stroke="#4b4636" stroke-width="3" fill="none" class="fluxo v" opacity=".35"/>
+  <text class="rot" transform="translate(300 ${avY(300)+4}) rotate(-1.13)" text-anchor="middle">AV. DAS AMÉRICAS</text>
+  <text class="rot" transform="translate(1250 ${avY(1250)+4}) rotate(-1.13)" text-anchor="middle">AV. DAS AMÉRICAS</text>
+  <text class="rot-dir" x="40" y="${avY(40)-44}">← Recreio</text>
+  <text class="rot-dir" x="1360" y="${avY(1360)-44}" text-anchor="end">Jardim Oceânico · Zona Sul →</text>
+  <!-- lado sul: condomínios -->
+  ${arvores(-100,1500,360,500,70)}
+  ${cidade(-80,660,432,505,16,30,72)}
+  ${cidade(1090,1520,432,505,11,30,72)}
+  <!-- Midtown -->
+  <g filter="url(#sombra)">
+    <rect x="735" y="${PB-6}" width="300" height="22" rx="4" fill="#e3d6c2"/>
+    ${predio(770,PB-14,70,34,92,['#ede3d4','#d3c2a9','#f8f2e8'],true)}
+    ${predio(PX,PB-14,76,36,100,['#f4ece0','#d9c8ae','#fdf9f3'],true)}
+    <rect x="${PX+4}" y="${PB-14-62}" width="68" height="9" fill="#c0532a" opacity=".9" class="brilho"/>
+    ${predio(745,PB+16,250,30,34,['#f1e9dc','#d9cab3','#fbf7f1'],false)}
+  </g>
+  <text x="870" y="${PB+44}" text-anchor="middle" style="font-size:10px;letter-spacing:.28em;fill:#6b6254">SHOPPING MIDTOWN</text>
+  <!-- destaques do passo a passo -->
+  <g class="destaque d-entrada"><path d="M1004 ${avY(1004)+28} V${PB+6}" stroke="#c0532a" stroke-width="3.5" fill="none" class="seta-ent" stroke-linecap="round"/><path d="M996 ${PB-2} l8 10 8-10" stroke="#c0532a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="992" y="${avY(992)+46}" text-anchor="end" style="font-size:10px;letter-spacing:.2em;fill:#c0532a">ENTRADA · Nº 5001</text></g>
+  <g class="destaque d-estac"><rect x="1030" y="${PB-2}" width="62" height="34" rx="8" fill="#2f5d8a"/><text x="1061" y="${PB+22}" text-anchor="middle" style="font-size:20px;font-weight:500;fill:#fff">P</text><circle cx="1061" cy="${PB+15}" r="26" fill="none" stroke="#2f5d8a" stroke-width="2" class="pulso"/></g>
+  <!-- lagoa de Marapendi -->
+  <path d="M-600 560 C-300 520 -80 548 120 530 S420 505 620 528 S940 560 1120 532 S1500 500 2000 540 V626 C1700 640 1400 612 1180 624 S760 650 520 630 S120 640 -600 628Z" fill="url(#g-lagoa)"/>
+  <g stroke="#fff" stroke-width="1.4" fill="none" opacity=".55" class="brilho"><path d="M150 570h60M420 585h90M700 575h50M980 590h80M1240 572h60"/></g>
+  <text class="rot-agua" x="700" y="604" text-anchor="middle">Lagoa de Marapendi</text>
+  ${arvores(-200,1700,628,650,60)}
+  <!-- Av. Lúcio Costa e praia -->
+  <path d="M-600 662 L2000 662" stroke="#fbf7f1" stroke-width="12"/>
+  <path d="M-600 672 H2000 V712 H-600Z" fill="#f4e7cf"/>
+  <rect x="-600" y="708" width="2600" height="600" fill="url(#g-mar)"/>
+  <g class="onda-mar" stroke="#fff" stroke-width="2" fill="none" opacity=".6"><path d="M-600 716 q20-6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/></g>
+  <text class="rot" x="420" y="696">PRAIA DA BARRA</text>
+  <text class="rot-agua" x="1000" y="770" text-anchor="middle" style="fill:#e8f1ef">Oceano Atlântico</text>
+  <!-- nuvens -->
+  <g opacity=".35" fill="#fff"><g class="nuvem"><ellipse cx="0" cy="380" rx="90" ry="22"/><ellipse cx="50" cy="370" rx="60" ry="20"/></g><g class="nuvem" style="animation-delay:-30s"><ellipse cx="0" cy="560" rx="110" ry="24"/><ellipse cx="-50" cy="550" rx="60" ry="18"/></g></g>
+  <!-- você -->
+  <g class="voce-svg" id="voce-svg"><path id="voce-linha" d="" stroke="#2f6fe4" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/><g id="voce-pt"><circle r="22" fill="#2f6fe4" opacity=".18"/><circle r="9" fill="#2f6fe4" stroke="#fff" stroke-width="3"/><text id="voce-txt" y="-18" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#1f4fa8"></text></g></g>
+  <!-- pino do estúdio -->
+  <g class="pino-svg" data-t="translate(${PIN[0]} ${PIN[1]})">
+    <ellipse cx="0" cy="0" rx="34" ry="11" fill="none" stroke="#c0532a" stroke-width="2" class="pulso"/>
+    <ellipse cx="0" cy="0" rx="34" ry="11" fill="none" stroke="#c0532a" stroke-width="2" class="pulso p2"/>
+    <ellipse cx="0" cy="2" rx="9" ry="3" fill="#2e2a22" opacity=".3"/>
+    <path d="M0 0 C-6-12-22-22-22-38 A22 22 0 0 1 22-38 C22-22 6-12 0 0Z" fill="#c0532a" filter="url(#sombra)"/>
+    <text x="0" y="-31" text-anchor="middle" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;fill:#fff">A</text>
+    <g transform="translate(0 -80)"><rect x="-82" y="-15" width="164" height="28" rx="14" fill="#2e2a22"/><path d="M-6 13 0 20 6 13Z" fill="#2e2a22"/><text y="4" text-anchor="middle" style="font-size:12px;letter-spacing:.06em;fill:#fff">Estúdio Areia · sala 303</text></g>
+  </g>
+</svg>`;
+  ilus.innerHTML=svg;
+  const S=ilus.querySelector('svg');
+
+  /* ---- câmera: enquadra um retângulo da cena na parte visível (o cartão cobre a esquerda no computador) ---- */
+  const VD={geral:[60,40,1300,720],entrada:[700,230,420,300],estac:[760,320,380,220],sala:[800,180,260,300]};
+  const VM={geral:[560,150,720,640],entrada:[720,240,380,300],estac:[790,330,330,230],sala:[810,190,240,280]};
+  const VISTAS=new Proxy({},{get:(_,k)=>(innerWidth<=760?VM:VD)[k]});
+  let cam=null,anim=0;
+  function alvo(r){
+    const W=area.clientWidth,H=area.clientHeight;const L=innerWidth>760?$('.mapa-card').offsetWidth+40:0;
+    const k=Math.min((W-L)/r[2],H/r[3]);
+    return [r[0]+r[2]/2-(L+(W-L)/2)/k, r[1]+r[3]/2-(H/2)/k, W/k, H/k];
+  }
+  const PS=ilus.querySelector('.pino-svg'),VP=ilus.querySelector('#voce-pt');
+  const aplica=v=>{cam=v;S.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '));
+    const k=Math.max(.42,Math.min(1.1,v[2]/1300*(innerWidth<=760?1.6:1)));PS.setAttribute('transform',`translate(${PIN[0]} ${PIN[1]}) scale(${k.toFixed(3)})`)};
+  function voa(r,dur=1100){
+    const fim=alvo(r);if(!cam||REDUZ){aplica(fim);return}
+    const ini=cam.slice(),t0=performance.now();cancelAnimationFrame(anim);
+    const e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const f=t=>{const p=Math.min(1,(t-t0)/dur),q=e(p);aplica(ini.map((a,i)=>a+(fim[i]-a)*q));if(p<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f);
+  }
+  let vistaAtual='geral';
+  function vista(n){
+    vistaAtual=n;voa(VISTAS[n]);
+    ilus.classList.remove('v-entrada','v-estac','v-sala');if(n!=='geral')ilus.classList.add('v-'+n);
+    corte.classList.toggle('on',n==='sala');
+  }
+  aplica(alvo(VISTAS.geral));
+  new ResizeObserver(()=>aplica(alvo(VISTAS[vistaAtual]))).observe(area);
+  const zoom=f=>{const [x,y,w,h]=cam,cx=x+w/2,cy=y+h/2,nw=Math.min(2400,Math.max(220,w*f)),nh=h*nw/w;cancelAnimationFrame(anim);
+    const ini=cam.slice(),fim=[cx-nw/2,cy-nh/2,nw,nh],t0=performance.now();const g=t=>{const p=Math.min(1,(t-t0)/380),q=1-Math.pow(1-p,3);aplica(ini.map((a,i)=>a+(fim[i]-a)*q));if(p<1)anim=requestAnimationFrame(g)};anim=requestAnimationFrame(g)};
+  // arrastar com o mouse (no toque, a página continua rolando normalmente)
+  let arr=null;
+  ilus.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;cancelAnimationFrame(anim);arr={x:e.clientX,y:e.clientY,c:cam.slice()};ilus.setPointerCapture(e.pointerId);ilus.classList.add('arrasta')});
+  ilus.addEventListener('pointermove',e=>{if(!arr)return;const k=cam[2]/area.clientWidth;aplica([arr.c[0]-(e.clientX-arr.x)*k,arr.c[1]-(e.clientY-arr.y)*k,cam[2],cam[3]])});
+  const solta=()=>{arr=null;ilus.classList.remove('arrasta')};ilus.addEventListener('pointerup',solta);ilus.addEventListener('pointercancel',solta);
+  ilus.querySelector('.pino-svg').addEventListener('click',()=>{marcaPasso(null);vista('sala')});
+
+  /* ---- passo a passo ---- */
+  function marcaPasso(li){$$('.passo-a-passo li').forEach(x=>x.classList.toggle('ativo',x===li))}
+  $$('.passo-a-passo li').forEach(li=>li.addEventListener('click',()=>{
+    marcaPasso(li);
+    if(modo==='ilus')vista(li.dataset.v);else if(mapa){mapa.flyTo(EST,+li.dataset.z,{duration:1});setTimeout(desloca,1050)}
+    if(innerWidth<=760)bloco.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+  $('#mapa-centro').onclick=()=>{marcaPasso(null);if(modo==='ilus')vista('geral');else if(mapa){mapa.flyTo(EST,16,{duration:.9});setTimeout(desloca,950)}};
+  $('#mapa-mais').onclick=()=>modo==='ilus'?zoom(.7):mapa&&mapa.zoomIn();
+  $('#mapa-menos').onclick=()=>modo==='ilus'?zoom(1.4):mapa&&mapa.zoomOut();
+
+  /* ---- onde estou ---- */
+  let vc=null;
+  function mostraVoce(lat,lon){
+    const km=distKm(lat,lon);
+    const dx=(lon-EST[1])*Math.cos(EST[0]*Math.PI/180),dy=-(lat-EST[0]);const n=Math.hypot(dx,dy)||1;
+    const R=Math.min(560,Math.max(120,km*42));const px=PIN[0]+dx/n*R,py=PIN[1]+dy/n*R;
+    $('#voce-pt').setAttribute('transform',`translate(${px} ${py})`);
+    $('#voce-linha').setAttribute('d',`M${px} ${py} L${PIN[0]} ${PIN[1]}`);
+    $('#voce-txt').textContent=km<.3?'Você':`Você · ${km<10?km.toFixed(1).replace('.',','):Math.round(km)} km`;
+    ilus.classList.add('com-voce');
+    const x0=Math.min(px,PIN[0])-120,y0=Math.min(py,PIN[1])-140,x1=Math.max(px,PIN[0])+120,y1=Math.max(py,PIN[1])+80;
+    if(modo==='ilus'){marcaPasso(null);ilus.classList.remove('v-entrada','v-estac','v-sala');corte.classList.remove('on');vistaAtual='geral';voa([x0,y0,x1-x0,y1-y0])}
+    return km;
+  }
+  const distKm=(a,b)=>{const r=Math.PI/180,d1=(a-EST[0])*r,d2=(b-EST[1])*r;const h=Math.sin(d1/2)**2+Math.cos(EST[0]*r)*Math.cos(a*r)*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+  $('#mapa-eu').onclick=()=>{
+    if(!navigator.geolocation){avisa('Seu navegador não informa a localização');return}
+    avisa('Procurando você…',8000);
+    navigator.geolocation.getCurrentPosition(p=>{
+      const v=[p.coords.latitude,p.coords.longitude];const km=mostraVoce(v[0],v[1]);
+      if(mapa&&window.L){if(vc)vc.forEach(x=>x.remove());
+        vc=[L.marker(v,{icon:L.divIcon({className:'',iconSize:[18,18],html:'<div class="voce"></div>'})}).addTo(mapa),L.polyline([v,EST],{color:'#c0532a',weight:4,opacity:.85,className:'rota-linha'}).addTo(mapa)];
+        if(modo!=='ilus')mapa.flyToBounds(L.latLngBounds([v,EST]),{duration:1.2,maxZoom:16,padding:[60,60]})}
+      const vi=$('#voce-info');vi.innerHTML=km<.3?'Você já está no Midtown!':`Você está a <b>${km<10?km.toFixed(1).replace('.',','):Math.round(km)} km</b> do estúdio, em linha reta. Escolha o app acima para traçar a rota.`;vi.classList.add('on');
+      $('.mc-abas [data-mc="ir"]').click();avisa('Achamos você',1800);
+    },()=>avisa('Não deu para pegar sua localização. Use um dos apps ao lado.'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+  };
+
+  /* ---- ruas e satélite reais: só aparecem se as imagens do mapa carregarem ---- */
+  let modo='ilus',mapa=null,camadas=null;
+  const desloca=()=>{if(mapa&&innerWidth>760){const w=$('.mapa-card').offsetWidth;mapa.panBy([-(w/2+10),0],{animate:false})}};
+  const teste=new Image();
+  teste.onload=()=>$$('.mapa-seg [hidden]').forEach(b=>b.hidden=false);
+  teste.src='https://a.basemaps.cartocdn.com/rastertiles/voyager/16/24286/36423.png';
+  function montaReal(cb){
+    if(mapa){cb();return}
     const sc=document.createElement('script');sc.src='vendor/leaflet/leaflet.js';
-    sc.onerror=()=>bloco.classList.add('sem-leaflet');
-    sc.onload=montar;document.body.appendChild(sc);
+    sc.onerror=()=>avisa('Não deu para abrir o mapa de ruas agora');
+    sc.onload=()=>{
+      mapa=L.map('mapa-leaflet',{center:EST,zoom:16,zoomControl:false,scrollWheelZoom:false,dragging:FINO,touchZoom:FINO,tap:false,zoomSnap:.5});
+      mapa.attributionControl.setPrefix(false);
+      camadas={mapa:L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}),
+        sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'})};
+      const pino=L.divIcon({className:'',iconSize:[64,78],iconAnchor:[32,74],html:'<div class="pino"><span class="pino-onda"></span><span class="pino-onda o2"></span><span class="pino-sombra"></span><span class="pino-gota"><b>A</b></span><span class="pino-etq">Estúdio Areia · sala 303</span></div>'});
+      L.marker(EST,{icon:pino,keyboard:false}).addTo(mapa);
+      if(!FINO)bloco.classList.add('toque');
+      cb();
+    };document.body.appendChild(sc);
   }
-  function montar(){
-    const L=window.L;if(!L){bloco.classList.add('sem-leaflet');return}
-    const toque=!FINO;
-    mapa=L.map('mapa-leaflet',{center:EST,zoom:16,zoomControl:false,scrollWheelZoom:false,dragging:!toque,touchZoom:!toque,tap:false,attributionControl:true,zoomSnap:.5});
-    mapa.attributionControl.setPrefix(false);
-    // no computador, o cartão cobre a esquerda: desloca o centro
-    const desloca=()=>{if(innerWidth>760){const w=$('.mapa-card').offsetWidth;mapa.panBy([-(w/2+10),0],{animate:false})}};
-    camadas={
-      mapa:L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}),
-      sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'})
-    };
-    let carregou=false,erros=0;
-    camadas.mapa.on('tileload',()=>{if(!carregou){carregou=true;bloco.classList.add('mapa-ok');if(toque)bloco.classList.add('toque')}});
-    camadas.mapa.on('tileerror',()=>{if(!carregou&&++erros>=4)bloco.classList.add('sem-tiles')});
-    camadas.mapa.addTo(mapa);
-    setTimeout(()=>{if(!carregou)bloco.classList.add('sem-tiles')},9000);
-    const pino=L.divIcon({className:'',iconSize:[64,78],iconAnchor:[32,74],html:'<div class="pino"><span class="pino-onda"></span><span class="pino-onda o2"></span><span class="pino-sombra"></span><span class="pino-gota"><b>A</b></span><span class="pino-etq">Estúdio Areia · sala 303</span></div>'});
-    L.marker(EST,{icon:pino,keyboard:false,title:'Estúdio Areia'}).addTo(mapa).on('click',()=>{mapa.flyTo(EST,18,{duration:1});setTimeout(desloca,1050)});
-    desloca();
-    // controles
-    $$('.mapa-seg button').forEach(b=>b.onclick=()=>{
-      const c=b.dataset.camada;$$('.mapa-seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-      Object.entries(camadas).forEach(([k,l])=>k===c?l.addTo(mapa):mapa.removeLayer(l));
-      bloco.classList.toggle('satelite',c==='sat');
-    });
-    $('#mapa-mais').onclick=()=>mapa.zoomIn();$('#mapa-menos').onclick=()=>mapa.zoomOut();
-    $('#mapa-centro').onclick=()=>{mapa.flyTo(EST,16,{duration:.9});setTimeout(desloca,950)};
-    $('#mapa-ativar').onclick=()=>{bloco.classList.remove('toque');mapa.dragging.enable();mapa.touchZoom.enable();avisa('Pronto: arraste e use dois dedos pra dar zoom')};
-    // passo a passo: cada passo aproxima o mapa
-    $$('.passo-a-passo li').forEach(li=>li.onclick=()=>{
-      $$('.passo-a-passo li').forEach(x=>x.classList.toggle('ativo',x===li));
-      mapa.flyTo(EST,+li.dataset.z,{duration:1});setTimeout(desloca,1050);
-      if(innerWidth<=760)bloco.scrollIntoView({behavior:'smooth',block:'start'});
-    });
-    // onde estou
-    $('#mapa-eu').onclick=()=>{
-      if(!navigator.geolocation){avisa('Seu navegador não informa a localização');return}
-      avisa('Procurando você…',8000);
-      navigator.geolocation.getCurrentPosition(p=>{
-        const v=[p.coords.latitude,p.coords.longitude];
-        if(eu)eu.remove();if(linha)linha.remove();
-        eu=L.marker(v,{icon:L.divIcon({className:'',iconSize:[18,18],html:'<div class="voce"></div>'})}).addTo(mapa);
-        linha=L.polyline([v,EST],{color:'#c0532a',weight:4,opacity:.85,className:'rota-linha'}).addTo(mapa);
-        const pad=innerWidth>760?{paddingTopLeft:[$('.mapa-card').offsetWidth+60,60],paddingBottomRight:[80,60]}:{padding:[50,50]};
-        mapa.flyToBounds(L.latLngBounds([v,EST]),Object.assign({duration:1.2,maxZoom:16},pad));
-        const km=mapa.distance(v,EST)/1000;
-        const txt=km<.3?'Você já está no Midtown!':`Você está a <b>${km<10?km.toFixed(1).replace('.',','):Math.round(km)} km</b> do estúdio, em linha reta. Escolha o app acima para traçar a rota.`;
-        const vi=$('#voce-info');vi.innerHTML=txt;vi.classList.add('on');
-        $('.mc-abas [data-mc="ir"]').click();avisa('Achamos você',1800);
-      },()=>avisa('Não deu para pegar sua localização'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
-    };
-  }
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){iniciar();io.disconnect()}},{rootMargin:'600px'});io.observe(bloco)}else iniciar();
+  $('#mapa-ativar').onclick=()=>{bloco.classList.remove('toque');if(mapa){mapa.dragging.enable();mapa.touchZoom.enable()}avisa('Pronto: arraste e use dois dedos pra dar zoom')};
+  $$('.mapa-seg button').forEach(b=>b.onclick=()=>{
+    const c=b.dataset.camada;$$('.mapa-seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));modo=c;
+    if(c==='ilus'){bloco.classList.remove('modo-real','satelite');return}
+    montaReal(()=>{Object.entries(camadas).forEach(([k,l])=>k===c?l.addTo(mapa):mapa.removeLayer(l));
+      bloco.classList.add('modo-real');bloco.classList.toggle('satelite',c==='sat');mapa.invalidateSize();mapa.setView(EST,16,{animate:false});desloca()});
+  });
 }
 
 /* ===== Agendamento ===== */
