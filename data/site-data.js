@@ -447,13 +447,15 @@
           inclui: ['Marinheiro', 'Som', 'Churrasqueira', 'Tapete'] },
         { nome: 'Ferretti 50', pessoas: null, duracao: null, preco: null, inclui: [],
           fotos: [
-            { src: 'assets/img/lancha/ferretti-1-960.webp', alt: 'Lancha Ferretti 50 navegando no mar de Angra dos Reis' },
+            { src: 'assets/img/lancha/ferretti-1-960.webp', alt: 'Lancha Ferretti 50 de lado, no mar verde de Angra dos Reis, com a mata ao fundo' },
             { src: 'assets/img/lancha/ferretti-2-960.webp', alt: 'Flybridge da Ferretti 50 com mesa de madeira e estofados' },
             { src: 'assets/img/lancha/ferretti-3-960.webp', alt: 'Proa com sofá e almofadas, de frente para a serra de Angra' },
             { src: 'assets/img/lancha/ferretti-4-960.webp', alt: 'Mesa de refeições no deck de popa da Ferretti 50' },
             { src: 'assets/img/lancha/ferretti-5-960.webp', alt: 'Salão interno com sofá, almofadas e piso de madeira' },
             { src: 'assets/img/lancha/ferretti-6-960.webp', alt: 'Posto de comando interno com vista para o mar' },
-            { src: 'assets/img/lancha/ferretti-7-960.webp', alt: 'Suíte com cama de casal e roupa de cama azul' }
+            { src: 'assets/img/lancha/ferretti-7-960.webp', alt: 'Suíte master com cama de casal e roupa de cama azul' },
+            { src: 'assets/img/lancha/ferretti-8-960.webp', alt: 'Segundo quarto, com duas camas em beliche' },
+            { src: 'assets/img/lancha/ferretti-9-960.webp', alt: 'Terceiro quarto, com duas camas de solteiro' }
           ] }
       ],
       galeria: [
