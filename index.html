@@ -248,29 +248,40 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .etapa span{font-size:.88rem;color:#c9c0b0;display:block}
 @media(max-width:900px){.etapas{grid-template-columns:1fr 1fr;gap:2rem 1rem}.etapas::before,.etapas::after{display:none}}
 /* ===== ANTES E DEPOIS ===== */
-.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.ad-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.6rem 0 0}
-.ad-tab{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;text-align:left;padding:.9rem 1rem;border-radius:16px;border:1px solid var(--linha);background:rgba(255,255,255,.4);cursor:pointer;transition:background .3s,border-color .3s,transform .3s var(--ease-out)}
-.ad-tab img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.ad-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.ad-tabs{display:grid;gap:.55rem;margin:1.6rem 0 0}
+.ad-tab{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;text-align:left;padding:.75rem .9rem;border-radius:16px;border:1px solid var(--linha);background:rgba(255,255,255,.4);cursor:pointer;font:inherit;color:inherit;transition:background .3s,border-color .3s,transform .3s var(--ease-out)}
+.ad-tab img{width:46px;height:46px;border-radius:12px;object-fit:cover}
 .ad-tab b{display:block;font-weight:500}
-.ad-tab small{color:var(--cinza)}
+.ad-tab small{color:var(--cinza);font-size:.82rem}
 .ad-tab.ativo{background:var(--branco);border-color:var(--oliva);box-shadow:0 14px 30px -20px rgba(46,42,34,.5)}
 @media(hover:hover){.ad-tab:hover{transform:translateX(4px)}}
-.comparar{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;margin-left:auto;border-radius:var(--raio);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;background:var(--creme-2);box-shadow:0 40px 80px -40px rgba(46,42,34,.55)}
-.comparar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.comparar .antes{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
-.comparar .rotulo{position:absolute;top:1rem;z-index:3;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(46,42,34,.6);color:#fff;padding:.4em .9em;border-radius:99px;backdrop-filter:blur(6px)}
-.comparar .r-antes{left:1rem}.comparar .r-depois{right:1rem;background:rgba(192,83,42,.85)}
-.comparar .divisor{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;z-index:2}
-.comparar .pega{position:absolute;top:50%;left:var(--x,50%);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;z-index:3;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3);color:var(--oliva);transition:transform .25s var(--ease-out)}
-.comparar.arrastando .pega{transform:scale(1.1)}
-.comparar input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0}
-.comparar:has(input:focus-visible) .pega{outline:3px solid var(--terracota);outline-offset:3px}
-.comparar .dica-ad{position:absolute;left:50%;bottom:1rem;translate:-50% 0;z-index:3;font-size:.72rem;color:#fff;background:rgba(46,42,34,.6);padding:.4em .9em;border-radius:99px;backdrop-filter:blur(6px);pointer-events:none;transition:opacity .4s}
-.comparar.usou .dica-ad{opacity:0}
-.comparar .leg-ad{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:3;color:#fff;font-size:.85rem;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.ad-img-troca{transition:opacity .5s var(--ease-out)}
-@media(max-width:900px){.ad-grid{grid-template-columns:1fr}}
+.ad-duo{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(.6rem,1.6vw,1.2rem);align-items:center}
+.ad-foto{position:relative;margin:0;aspect-ratio:4/5;border-radius:var(--raio);overflow:hidden;background:var(--creme-2);box-shadow:0 40px 70px -40px rgba(46,42,34,.55)}
+.ad-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .45s var(--ease-out),transform .9s var(--ease-out)}
+.ad-foto.troca img{opacity:0;transform:scale(1.04)}
+.ad-foto.f-depois{transform:translateY(clamp(1rem,3vw,2.4rem))}
+.ad-foto figcaption{position:absolute;left:.8rem;top:.8rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(46,42,34,.62);color:#fff;padding:.42em .9em;border-radius:99px;backdrop-filter:blur(6px)}
+.ad-foto.f-depois figcaption{background:rgba(192,83,42,.88)}
+.ad-seta{width:46px;height:46px;border-radius:50%;background:var(--branco);border:1px solid var(--linha);display:flex;align-items:center;justify-content:center;color:var(--terracota);box-shadow:0 10px 24px -14px rgba(46,42,34,.5)}
+.ad-seta svg{width:20px;height:20px}
+.ad-leg{margin-top:clamp(1.6rem,4vw,3.2rem);display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;font-size:.88rem;color:var(--cinza)}
+.ad-leg b{font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--tinta)}
+.ad-leg a{color:var(--cinza)}
+@media(max-width:900px){
+  .ad-grid{grid-template-columns:minmax(0,1fr)}
+  .ad-grid>*{min-width:0}
+  .ad-tabs{display:flex;overflow-x:auto;gap:.45rem;margin:1.2rem -4vw 0;padding:0 4vw .3rem;scrollbar-width:none}
+  .ad-tabs::-webkit-scrollbar{display:none}
+  .ad-tab{flex:none;grid-template-columns:auto;padding:.55rem .95rem;border-radius:99px}
+  .ad-tab img,.ad-tab small{display:none}
+  .ad-tab b{font-size:.85rem;white-space:nowrap}
+  .ad-seta{width:34px;height:34px}
+  .ad-seta svg{width:16px;height:16px}
+  .ad-foto.f-depois{transform:none}
+  .ad-leg{margin-top:1rem}
+  .ad-foto figcaption{font-size:.55rem;letter-spacing:.1em;left:.5rem;top:.5rem;white-space:nowrap;max-width:calc(100% - 1rem);overflow:hidden;text-overflow:ellipsis}
+}
 /* ===== SIMULADOR ===== */
 .simulador{background:var(--creme-2)}
 .sim-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
@@ -887,23 +898,21 @@ footer .logo b{color:var(--areia)}
 </section>
 
 <!-- ANTES E DEPOIS -->
-<section id="antes-depois" hidden><!-- volta quando chegarem pares reais (mesma peça antes e depois) -->
+<section id="antes-depois">
   <div class="wrap ad-grid">
     <div>
       <p class="eyebrow rv">Antes e depois</p>
-      <h2 class="rv" style="--d:80ms">Arraste e veja o barro <em>virar peça.</em></h2>
-      <p class="lead rv" style="--d:160ms">Etapas reais do estúdio, lado a lado. Nem sempre é a mesma peça nas duas fotos.</p>
-      <div class="ad-tabs" id="ad-tabs"></div>
+      <h2 class="rv" style="--d:80ms">Do barro <em>à peça.</em></h2>
+      <p class="lead rv" style="--d:160ms">A mesma peça em dois momentos, feita aqui no estúdio. Escolha uma e veja como ela começou.</p>
+      <div class="ad-tabs" id="ad-tabs" role="tablist" aria-label="Escolha a peça"></div>
     </div>
-    <div class="comparar rv" id="comparar" style="--d:120ms">
-      <img class="depois ad-img-troca" id="ad-depois" alt="">
-      <img class="antes ad-img-troca" id="ad-antes" alt="">
-      <span class="rotulo r-antes" id="ad-r-antes">Antes</span>
-      <span class="rotulo r-depois" id="ad-r-depois">Depois</span>
-      <span class="divisor"></span>
-      <span class="dica-ad">Arraste para os lados</span>
-      <span class="pega" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-      <input type="range" min="0" max="100" value="50" id="ad-range" aria-label="Comparar antes e depois">
+    <div class="rv" style="--d:120ms">
+      <div class="ad-duo">
+        <figure class="ad-foto f-antes"><img id="ad-antes" alt=""><figcaption id="ad-r-antes">Antes</figcaption></figure>
+        <span class="ad-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <figure class="ad-foto f-depois"><img id="ad-depois" alt=""><figcaption id="ad-r-depois">Depois</figcaption></figure>
+      </div>
+      <p class="ad-leg" aria-live="polite"><b id="ad-titulo"></b><a id="ad-post" target="_blank" rel="noopener">ver no Instagram ↗</a></p>
     </div>
   </div>
 </section>
@@ -1479,41 +1488,23 @@ lista.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight
 mostra(0);
 }
 
-/* ===== Antes e depois ===== */
+/* ===== Antes e depois (pares reais: a mesma peça) ===== */
 {
 const P=[
- {t:'Modelagem → travessa',s:'Barro vermelho na bancada e a peça “Um mar de beleza” pronta',a:'img/processo/modelagem-terracota.jpg',d:'img/pecas/um-mar-de-beleza.jpg',ra:'Barro cru',rd:'Peça pronta'},
- {t:'Pintura → queima',s:'O pincel na peça crua e o prato azul depois do forno',a:'img/processo/pintura-caneca.jpg',d:'img/pecas/prato-azul-pintado.jpg',ra:'Pintando',rd:'Depois da queima'},
- {t:'Ideia → presente',s:'Um prato personalizado e o momento da entrega',a:'img/encomendas/prato-personalizado-ilustracao.jpg',d:'img/encomendas/entrega-prato-personalizado.jpg',ra:'A peça',rd:'A entrega'},
- {t:'Placas → peça',s:'Placas de barro abertas e a “Árvore do Amor” pronta',a:'img/processo/placas-de-barro.jpg',d:'img/pecas/prato-arvore-do-amor.jpg',ra:'Placas',rd:'Peça pronta'},
+ {t:'Prato pintado à mão',s:'O desenho riscado e a pintura',a:'img/antes-depois/1-prato-pintado/antes.jpg',d:'img/antes-depois/1-prato-pintado/depois.jpg',ra:'Desenho no prato',rd:'Prato pintado',u:'https://www.instagram.com/p/DexDv-Yo_uT/'},
+ {t:'Garrafa no torno',s:'Do cilindro à garrafa',a:'img/antes-depois/2-garrafa-no-torno/antes.jpg',d:'img/antes-depois/2-garrafa-no-torno/depois.jpg',ra:'Cilindro no torno',rd:'Garrafa torneada',u:'https://www.instagram.com/p/DbqZFWru5Qa/'},
+ {t:'Textura craterada',s:'Aplicando a técnica e o resultado',a:'img/antes-depois/3-craterado/antes.jpg',d:'img/antes-depois/3-craterado/depois.jpg',ra:'Aplicando a textura',rd:'Textura craterada pronta',u:'https://www.instagram.com/p/DfdUcnshofl/'},
+ {t:'Caneca',s:'Do torno à caneca pronta (provavelmente a mesma peça)',a:'img/antes-depois/4-caneca/antes.jpg',d:'img/antes-depois/4-caneca/depois.jpg',ra:'Caneca no torno',rd:'Caneca pronta',u:'https://www.instagram.com/p/DZ2YyOSuzeB/'},
 ];
-const tabs=$('#ad-tabs'),cmp=$('#comparar'),A=$('#ad-antes'),D=$('#ad-depois'),rg=$('#ad-range');let at=0;
-tabs.innerHTML=P.map((p,i)=>`<button class="ad-tab rv" style="--d:${i*80}ms" data-i="${i}" title="${p.s}"><img src="${p.d.replace('.jpg','-800.jpg')}" alt=""><span><b>${p.t}</b></span></button>`).join('');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.2});
-tabs.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const setX=v=>{cmp.style.setProperty('--x',v+'%');rg.value=v};
-function usa(i,anima){at=i;const p=P[i];tabs.querySelectorAll('.ad-tab').forEach((b,k)=>b.classList.toggle('ativo',k===i));
-  [A,D].forEach(im=>im.style.opacity=0);
-  setTimeout(()=>{A.src=p.a;D.src=p.d;A.alt=p.ra;D.alt=p.rd;$('#ad-r-antes').textContent=p.ra;$('#ad-r-depois').textContent=p.rd;[A,D].forEach(im=>im.style.opacity=1);if(anima)vai()},anima?250:0)}
+const tabs=$('#ad-tabs'),A=$('#ad-antes'),D=$('#ad-depois'),fs=$$('.ad-foto');
+tabs.innerHTML=P.map((p,i)=>`<button class="ad-tab" role="tab" data-i="${i}"><img src="${p.d}" alt="" loading="lazy"><span><b>${p.t}</b><small>${p.s}</small></span></button>`).join('');
+function usa(i,anima){const p=P[i];tabs.querySelectorAll('.ad-tab').forEach((b,k)=>{b.classList.toggle('ativo',k===i);b.setAttribute('aria-selected',k===i)});
+  const troca=()=>{A.src=p.a;D.src=p.d;A.alt=p.ra+' ('+p.t+')';D.alt=p.rd;$('#ad-r-antes').textContent=p.ra;$('#ad-r-depois').textContent=p.rd;$('#ad-titulo').textContent=p.t;$('#ad-post').href=p.u;
+    Promise.all([A,D].map(im=>im.decode?im.decode().catch(()=>{}):0)).then(()=>fs.forEach(f=>f.classList.remove('troca')))};
+  if(!anima||REDUZ){troca();return}
+  fs.forEach(f=>f.classList.add('troca'));setTimeout(troca,380)}
 tabs.addEventListener('click',e=>{const b=e.target.closest('.ad-tab');if(b)usa(+b.dataset.i,true)});
-let anim=0,arr=null;
-const pare=()=>{cancelAnimationFrame(anim);anim=0;cmp.classList.add('usou')};
-rg.addEventListener('input',()=>{pare();setX(rg.value)});
-/* arraste com dedo ou mouse em qualquer ponto da foto */
-const xDe=e=>{const r=cmp.getBoundingClientRect();return Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))};
-cmp.addEventListener('pointerdown',e=>{if(e.button>0)return;pare();arr={id:e.pointerId,x0:e.clientX,y0:e.clientY,ok:e.pointerType==='mouse'};
-  if(arr.ok){cmp.setPointerCapture(e.pointerId);cmp.classList.add('arrastando');setX(xDe(e).toFixed(1));e.preventDefault()}});
-cmp.addEventListener('pointermove',e=>{if(!arr||e.pointerId!==arr.id)return;
-  if(!arr.ok){const dx=Math.abs(e.clientX-arr.x0),dy=Math.abs(e.clientY-arr.y0);if(dx<6&&dy<6)return;if(dy>dx){arr=null;return}arr.ok=true;cmp.classList.add('arrastando')}
-  setX(xDe(e).toFixed(1))});
-const solta=e=>{if(arr&&e.pointerId===arr.id){if(!arr.ok&&e.type==='pointerup')setX(xDe(e).toFixed(1));arr=null;cmp.classList.remove('arrastando')}};
-cmp.addEventListener('pointerup',solta);cmp.addEventListener('pointercancel',solta);
-/* no toque: deslizar na horizontal mexe o divisor; na vertical rola a página */
-cmp.addEventListener('touchmove',e=>{if(arr&&arr.ok)e.preventDefault()},{passive:false});
-cmp.addEventListener('click',()=>rg.focus({preventScroll:true}));
-function vai(){if(REDUZ){setX(50);return}cancelAnimationFrame(anim);const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1600);const v=50+Math.sin(p*Math.PI*2)*28*(1-p);setX(v.toFixed(1));anim=p<1?requestAnimationFrame(f):0};anim=requestAnimationFrame(f)}
-usa(0,false);setX(50);
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(vai,500);o.disconnect()}},{threshold:.5}).observe(cmp);
+usa(0,false);
 }
 
 /* ===== Simulador “Veja na sua casa” ===== */
