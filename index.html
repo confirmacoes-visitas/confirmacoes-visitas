@@ -668,23 +668,29 @@ footer .logo b{color:var(--areia)}
 footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.2rem}
 .rodape-fim{margin-top:3rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem}
 @media(max-width:800px){.rodape-grid{grid-template-columns:1fr 1fr}}
-/* galeria em duas fileiras girando */
-.galeria-sec{overflow:hidden}
-.carrossel{display:grid;gap:clamp(.6rem,1.2vw,1rem);margin-top:clamp(1.6rem,3vw,2.4rem);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.fileira{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+/* galeria em duas fileiras girando (animação feita pelo navegador, sem travar) */
+.galeria-sec{overflow:hidden;background:var(--creme)}
+.carrossel{position:relative;display:grid;gap:clamp(.6rem,1.2vw,1rem);margin-top:clamp(1.6rem,3vw,2.4rem)}
+.carrossel::before,.carrossel::after{content:"";position:absolute;top:0;bottom:0;width:7vw;z-index:2;pointer-events:none}
+.carrossel::before{left:0;background:linear-gradient(90deg,var(--creme),rgba(242,235,225,0))}
+.carrossel::after{right:0;background:linear-gradient(270deg,var(--creme),rgba(242,235,225,0))}
+.fileira{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;contain:layout paint}
 .fileira.arrasta{cursor:grabbing}
-.trilho{display:flex;gap:clamp(.6rem,1.2vw,1rem);width:max-content;will-change:transform;backface-visibility:hidden}
-.gal-card{position:relative;flex:none;height:clamp(180px,16vw,240px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--creme-2);margin:0;color:#fff}
-.gal-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform .8s var(--ease-out),opacity .6s;opacity:0}
-.gal-card img.ok{opacity:1}
+.desloca{will-change:transform;transform:translate3d(0,0,0)}
+.trilho{display:flex;width:max-content;will-change:transform;animation:gira var(--dur,90s) linear infinite;backface-visibility:hidden}
+.fileira[data-dir="1"] .trilho{animation-direction:reverse}
+.fileira.arrasta .trilho,.carrossel.fora .trilho{animation-play-state:paused}
+@keyframes gira{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100% / 3),0,0)}}
+.gal-card{position:relative;flex:none;height:clamp(180px,16vw,240px);aspect-ratio:4/5;margin:0 clamp(.3rem,.6vw,.5rem);border-radius:18px;overflow:hidden;background:var(--creme-2);color:#fff;transform:translateZ(0)}
+.gal-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .gal-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem .8rem .7rem;font-size:.8rem;line-height:1.25;background:linear-gradient(transparent,rgba(46,42,34,.8));pointer-events:none}
-.gal-card .play{position:absolute;top:.6rem;right:.6rem;width:36px;height:36px;border-radius:50%;background:rgba(46,42,34,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.gal-card .play{position:absolute;top:.6rem;right:.6rem;width:36px;height:36px;border-radius:50%;background:rgba(46,42,34,.6);display:flex;align-items:center;justify-content:center}
 .gal-card .play::before{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
-@media(hover:hover) and (pointer:fine){.gal-card:hover img{transform:scale(1.05)}}
 .gal-insta{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:clamp(1.6rem,3vw,2.4rem)}
 .gal-insta .btn svg{margin-right:.2rem}
 .gal-insta span{font-size:.85rem;color:var(--cinza);letter-spacing:.04em}
-@media(max-width:600px){.gal-card{height:180px;border-radius:14px}.gal-card figcaption{font-size:.7rem;padding:1.6rem .55rem .5rem}.carrossel{-webkit-mask-image:none;mask-image:none}}
+@media(max-width:600px){.gal-card{height:180px;border-radius:14px;margin:0 .3rem}.gal-card figcaption{font-size:.7rem;padding:1.6rem .55rem .5rem}.carrossel::before,.carrossel::after{width:5vw}}
+@media(prefers-reduced-motion:reduce){.trilho{animation:none}}
 /* flutuantes */
 .flutuantes{position:fixed;right:1.1rem;bottom:1.1rem;z-index:45;display:flex;flex-direction:column;gap:.6rem;align-items:center;transform:translateY(140%);transition:transform .6s var(--ease-out)}
 .flutuantes.on{transform:none}
@@ -1397,8 +1403,8 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
     </div>
   </div>
   <div class="carrossel rv" id="carrossel" aria-label="Fotos e vídeos do estúdio">
-    <div class="fileira" data-dir="-1"><div class="trilho"></div></div>
-    <div class="fileira" data-dir="1"><div class="trilho"></div></div>
+    <div class="fileira" data-dir="-1"><div class="desloca"><div class="trilho"></div></div></div>
+    <div class="fileira" data-dir="1"><div class="desloca"><div class="trilho"></div></div></div>
   </div>
   <div class="wrap">
     <div class="gal-insta rv">
@@ -2291,7 +2297,7 @@ function salvar(){
 
 /* ===== Galeria: duas fileiras girando, arrastáveis ===== */
 {
-const FOTOS=[{"t": "pecas", "tipo": "foto", "src": "img/pecas/prato-arvore-do-amor.jpg", "mini": "img/pecas/prato-arvore-do-amor-800.jpg", "leg": "Prato “Árvore do Amor”", "post": "https://www.instagram.com/p/DgLjDLVR-1C/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/pintura-caneca.jpg", "mini": "img/processo/pintura-caneca-800.jpg", "leg": "Pintura à mão numa peça", "post": "https://www.instagram.com/p/DgIjVeXI5hW/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-bancada-1.jpg", "mini": "img/aulas/aula-bancada-1-800.jpg", "leg": "Concentração na bancada", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}, {"t": "encomendas", "tipo": "foto", "src": "img/encomendas/prato-personalizado-ilustracao.jpg", "mini": "img/encomendas/prato-personalizado-ilustracao-800.jpg", "leg": "Prato personalizado com ilustração", "post": "https://www.instagram.com/p/DgQHINBG7BQ/"}, {"t": "espaco", "tipo": "foto", "src": "img/espaco/atelie-prateleiras.jpg", "mini": "img/espaco/atelie-prateleiras-800.jpg", "leg": "O ateliê, com as prateleiras de peças", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-2.jpg", "mini": "img/eventos/ceramica-e-vinho-2-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "video", "src": "video/craterado.mp4", "mini": "video/craterado-capa-800.jpg", "leg": "A técnica craterado", "post": "https://www.instagram.com/p/DfdUcnshofl/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/modelagem-terracota.jpg", "mini": "img/processo/modelagem-terracota-800.jpg", "leg": "Modelagem em barro vermelho", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-conversa.jpg", "mini": "img/aulas/aula-conversa-800.jpg", "leg": "Aula no ateliê", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "encomendas", "tipo": "foto", "src": "img/encomendas/entrega-prato-personalizado.jpg", "mini": "img/encomendas/entrega-prato-personalizado-800.jpg", "leg": "Entrega de um prato personalizado", "post": "https://www.instagram.com/p/DgQHINBG7BQ/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-1.jpg", "mini": "img/eventos/ceramica-e-vinho-1-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "foto", "src": "img/pecas/um-mar-de-beleza.jpg", "mini": "img/pecas/um-mar-de-beleza-800.jpg", "leg": "“Um mar de beleza”: travessa em azul", "post": "https://www.instagram.com/p/DgdneA0NqeP/"}, {"t": "processo", "tipo": "video", "src": "video/feito-a-mao.mp4", "mini": "video/feito-a-mao-capa-800.jpg", "leg": "Feito à mão, sem pressa", "post": "https://www.instagram.com/p/DgivM7fNKIQ/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-acabamento.jpg", "mini": "img/aulas/aula-acabamento-800.jpg", "leg": "Acabamento de uma peça em aula", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "eventos", "tipo": "video", "src": "video/ceramica-e-vinho.mp4", "mini": "video/ceramica-e-vinho-capa-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "foto", "src": "img/pecas/prato-azul-pintado.jpg", "mini": "img/pecas/prato-azul-pintado-800.jpg", "leg": "Prato pintado em azul e branco", "post": "https://www.instagram.com/p/DgXnG54BEGk/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/peca-grande-modelagem.jpg", "mini": "img/processo/peca-grande-modelagem-800.jpg", "leg": "Ajustando uma peça grande", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-terracota.jpg", "mini": "img/aulas/aula-terracota-800.jpg", "leg": "Aula com barro vermelho", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-3.jpg", "mini": "img/eventos/ceramica-e-vinho-3-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/placas-de-barro.jpg", "mini": "img/processo/placas-de-barro-800.jpg", "leg": "Montagem com placas de barro", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-sorriso.jpg", "mini": "img/aulas/aula-sorriso-800.jpg", "leg": "Aula no Estúdio Areia", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-4.jpg", "mini": "img/eventos/ceramica-e-vinho-4-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/modelagem-bancada.jpg", "mini": "img/processo/modelagem-bancada-800.jpg", "leg": "Mão na massa na bancada", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-bancada-2.jpg", "mini": "img/aulas/aula-bancada-2-800.jpg", "leg": "Alisando a peça com esponja", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}];
+const FOTOS=[{"t": "pecas", "tipo": "foto", "src": "img/pecas/prato-arvore-do-amor.jpg", "mini": "img/pecas/prato-arvore-do-amor-800.jpg", "leg": "Prato “Árvore do Amor”", "post": "https://www.instagram.com/p/DgLjDLVR-1C/"}, {"t": "aulas", "tipo": "foto", "src": "img/retratos/nelia-mello/opcao-5.jpg", "mini": "img/retratos/nelia-mello/opcao-5.jpg", "leg": "Aula de torno no ateliê", "post": "https://www.instagram.com/estudioareia_ceramica/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/pintura-caneca.jpg", "mini": "img/processo/pintura-caneca-800.jpg", "leg": "Pintura à mão numa peça", "post": "https://www.instagram.com/p/DgIjVeXI5hW/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-bancada-1.jpg", "mini": "img/aulas/aula-bancada-1-800.jpg", "leg": "Concentração na bancada", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}, {"t": "pecas", "tipo": "foto", "src": "img/antes-depois/1-prato-pintado/depois.jpg", "mini": "img/antes-depois/1-prato-pintado/depois.jpg", "leg": "Prato pintado à mão", "post": "https://www.instagram.com/p/DexDv-Yo_uT/"}, {"t": "encomendas", "tipo": "foto", "src": "img/encomendas/prato-personalizado-ilustracao.jpg", "mini": "img/encomendas/prato-personalizado-ilustracao-800.jpg", "leg": "Prato personalizado com ilustração", "post": "https://www.instagram.com/p/DgQHINBG7BQ/"}, {"t": "espaco", "tipo": "foto", "src": "img/espaco/atelie-prateleiras.jpg", "mini": "img/espaco/atelie-prateleiras-800.jpg", "leg": "O ateliê, com as prateleiras de peças", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}, {"t": "processo", "tipo": "foto", "src": "img/retratos/alex-chagas/opcao-5.jpg", "mini": "img/retratos/alex-chagas/opcao-5.jpg", "leg": "Vaso de barro vermelho no torno", "post": "https://www.instagram.com/estudioareia_ceramica/"}, {"t": "pecas", "tipo": "video", "src": "video/craterado.mp4", "mini": "video/craterado-capa-800.jpg", "leg": "A técnica craterado", "post": "https://www.instagram.com/p/DfdUcnshofl/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/modelagem-terracota.jpg", "mini": "img/processo/modelagem-terracota-800.jpg", "leg": "Modelagem em barro vermelho", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "pecas", "tipo": "foto", "src": "img/antes-depois/3-craterado/depois.jpg", "mini": "img/antes-depois/3-craterado/depois.jpg", "leg": "Peça com textura craterada", "post": "https://www.instagram.com/p/DfdUcnshofl/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-conversa.jpg", "mini": "img/aulas/aula-conversa-800.jpg", "leg": "Aula no ateliê", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "encomendas", "tipo": "foto", "src": "img/encomendas/entrega-prato-personalizado.jpg", "mini": "img/encomendas/entrega-prato-personalizado-800.jpg", "leg": "Entrega de um prato personalizado", "post": "https://www.instagram.com/p/DgQHINBG7BQ/"}, {"t": "aulas", "tipo": "foto", "src": "img/retratos/flavia-cordeiro/opcao-2.jpg", "mini": "img/retratos/flavia-cordeiro/opcao-2.jpg", "leg": "Alegria no ateliê", "post": "https://www.instagram.com/estudioareia_ceramica/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-1.jpg", "mini": "img/eventos/ceramica-e-vinho-1-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "foto", "src": "img/pecas/um-mar-de-beleza.jpg", "mini": "img/pecas/um-mar-de-beleza-800.jpg", "leg": "“Um mar de beleza”: travessa em azul", "post": "https://www.instagram.com/p/DgdneA0NqeP/"}, {"t": "processo", "tipo": "foto", "src": "img/antes-depois/1-prato-pintado/antes.jpg", "mini": "img/antes-depois/1-prato-pintado/antes.jpg", "leg": "Desenho riscado no prato", "post": "https://www.instagram.com/p/DexDv-Yo_uT/"}, {"t": "processo", "tipo": "video", "src": "video/feito-a-mao.mp4", "mini": "video/feito-a-mao-capa-800.jpg", "leg": "Feito à mão, sem pressa", "post": "https://www.instagram.com/p/DgivM7fNKIQ/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-acabamento.jpg", "mini": "img/aulas/aula-acabamento-800.jpg", "leg": "Acabamento de uma peça em aula", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "pecas", "tipo": "foto", "src": "img/antes-depois/2-garrafa-no-torno/depois.jpg", "mini": "img/antes-depois/2-garrafa-no-torno/depois.jpg", "leg": "Garrafa torneada", "post": "https://www.instagram.com/p/DbqZFWru5Qa/"}, {"t": "eventos", "tipo": "video", "src": "video/ceramica-e-vinho.mp4", "mini": "video/ceramica-e-vinho-capa-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "foto", "src": "img/pecas/prato-azul-pintado.jpg", "mini": "img/pecas/prato-azul-pintado-800.jpg", "leg": "Prato pintado em azul e branco", "post": "https://www.instagram.com/p/DgXnG54BEGk/"}, {"t": "processo", "tipo": "foto", "src": "img/antes-depois/4-caneca/antes.jpg", "mini": "img/antes-depois/4-caneca/antes.jpg", "leg": "Caneca nascendo no torno", "post": "https://www.instagram.com/p/DZ2YyOSuzeB/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/peca-grande-modelagem.jpg", "mini": "img/processo/peca-grande-modelagem-800.jpg", "leg": "Ajustando uma peça grande", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/placas-de-barro.jpg", "mini": "img/processo/placas-de-barro-800.jpg", "leg": "Montagem com placas de barro", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "pecas", "tipo": "foto", "src": "img/antes-depois/4-caneca/depois.jpg", "mini": "img/antes-depois/4-caneca/depois.jpg", "leg": "Xícara com pires, pronta", "post": "https://www.instagram.com/p/DZ2YyOSuzeB/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-sorriso.jpg", "mini": "img/aulas/aula-sorriso-800.jpg", "leg": "Aula no Estúdio Areia", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-bancada-2.jpg", "mini": "img/aulas/aula-bancada-2-800.jpg", "leg": "Alisando a peça com esponja", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}];
 const lista=FOTOS,lb=$('#lb'),lbM=$('#lb-midia'),lbL=$('#lb-leg');let atual=0;
 function mostrar(i){atual=(i+lista.length)%lista.length;const f=lista[atual];
   lbM.innerHTML=f.tipo==='video'?`<video src="${f.src}" poster="${f.mini}" controls autoplay playsinline></video>`:`<img src="${f.src}" alt="${f.leg}">`;
@@ -2304,33 +2310,34 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('aberto'))return;if(e.k
 let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)mostrar(atual+(dx<0?1:-1));x0=null});
 
-const filas=$$('#carrossel .fileira'),metade=[FOTOS.filter((_,i)=>i%2===0),FOTOS.filter((_,i)=>i%2===1)];
-const card=f=>`<figure class="gal-card" role="button" tabindex="0" data-i="${FOTOS.indexOf(f)}" aria-label="Ampliar: ${f.leg}"><img data-src="${f.mini}" alt="${f.leg}" decoding="async" draggable="false">${f.tipo==='video'?'<span class="play"></span>':''}<figcaption>${f.leg}</figcaption></figure>`;
-const F=filas.map((el,k)=>{const tr=el.querySelector('.trilho');const html=metade[k].map(card).join('');tr.innerHTML=html+html;
-  return {el,tr,dir:+el.dataset.dir,x:k?-1:0,v:0,larg:0,arr:false,px:0,lastX:0,lastT:0,moveu:0}});
-const medir=()=>F.forEach(f=>{f.larg=f.tr.scrollWidth/2;if(f.x===-1||f.x>0)f.x=-f.larg/2});
-const VEL=REDUZ?0:(innerWidth<=600?.028:.038); /* px por ms */
-let visivel=false,ultimo=0,carregou=false;
-function quadro(t){const dt=Math.min(64,t-(ultimo||t));ultimo=t;
-  F.forEach(f=>{if(!f.larg)return;
-    if(!f.arr){const alvo=f.dir*VEL;f.v+=(alvo-f.v)*Math.min(1,dt*.004);f.x+=f.v*dt}
-    if(f.x<=-f.larg)f.x+=f.larg;if(f.x>0)f.x-=f.larg;
-    f.tr.style.transform=`translate3d(${f.x.toFixed(2)}px,0,0)`});
-  if(visivel)requestAnimationFrame(quadro);else ultimo=0}
-function carregar(){if(carregou)return;carregou=true;
-  $$('#carrossel img[data-src]').forEach(im=>{im.onload=()=>{im.classList.add('ok');medir()};im.src=im.dataset.src;im.removeAttribute('data-src')})}
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<innerHeight*2.5)carregar();
-  const antes=visivel;visivel=e.isIntersecting;if(visivel&&!antes)requestAnimationFrame(quadro)}),{rootMargin:'300px 0px'}).observe($('#carrossel'));
+const car=$('#carrossel'),filas=$$('#carrossel .fileira'),metade=[FOTOS.filter((_,i)=>i%2===0),FOTOS.filter((_,i)=>i%2===1)];
+const card=(f,vis)=>`<figure class="gal-card" ${vis?'role="button" tabindex="0"':'aria-hidden="true"'} data-i="${FOTOS.indexOf(f)}" aria-label="Ampliar: ${f.leg}"><img data-src="${f.mini}" alt="${vis?f.leg:''}" decoding="async" draggable="false">${f.tipo==='video'?'<span class="play"></span>':''}<figcaption>${f.leg}</figcaption></figure>`;
+/* 3 cópias: a rotação anda 1/3 e recomeça sem emenda */
+const VEL=innerWidth<=600?32:42; /* px por segundo */
+const F=filas.map((el,k)=>{const tr=el.querySelector('.trilho'),ds=el.querySelector('.desloca');
+  tr.innerHTML=metade[k].map(f=>card(f,1)).join('')+metade[k].map(f=>card(f,0)).join('')+metade[k].map(f=>card(f,0)).join('');
+  return {el,tr,ds,off:k?-0.5:0,L:0}});
+const medir=()=>F.forEach(f=>{const L=f.tr.scrollWidth/3;if(!L)return;
+  if(f.off===-0.5)f.off=-L/2;f.L=L;f.tr.style.setProperty('--dur',(L/VEL).toFixed(1)+'s');poe(f)});
+const norm=f=>{if(f.L){while(f.off>0)f.off-=f.L;while(f.off<=-f.L)f.off+=f.L}};
+const poe=(f,anim)=>{f.ds.style.transition=anim||'none';f.ds.style.transform=`translate3d(${f.off.toFixed(1)}px,0,0)`};
+let carregou=false;
+function carregar(){if(carregou)return;carregou=true;$$('#carrossel img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)carregar();car.classList.toggle('fora',!e.isIntersecting)}),{rootMargin:'600px 0px'}).observe(car);
 medir();addEventListener('resize',medir);
-F.forEach(f=>{const el=f.el;
-  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;f.arr=true;f.px=e.clientX;f.lastX=e.clientX;f.lastT=performance.now();f.moveu=0;f.v=0;f.pid=e.pointerId;el.classList.add('arrasta')});
-  el.addEventListener('pointermove',e=>{if(!f.arr||e.pointerId!==f.pid)return;const dx=e.clientX-f.lastX,now=performance.now();
-    f.x+=dx;f.moveu+=Math.abs(dx);if(f.moveu>6&&!el.hasPointerCapture(e.pointerId))el.setPointerCapture(e.pointerId);
-    const dt=Math.max(1,now-f.lastT);f.v=f.v*.6+(dx/dt)*.4;f.lastX=e.clientX;f.lastT=now;
-    if(!visivel){f.tr.style.transform=`translate3d(${f.x}px,0,0)`}});
-  const solta=e=>{if(!f.arr)return;f.arr=false;el.classList.remove('arrasta');
-    f.v=Math.max(-2.5,Math.min(2.5,f.v));
-    if(f.moveu<6&&e.type==='pointerup'){const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.gal-card');if(c)abrir(+c.dataset.i)}};
+F.forEach(f=>{const el=f.el;let arr=false,pid,x0,ultX,ultT,v=0,moveu=0;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;
+    arr=true;pid=e.pointerId;x0=ultX=e.clientX;ultT=performance.now();v=0;moveu=0;
+    clearTimeout(f.tm);const m=getComputedStyle(f.ds).transform;if(m&&m!=='none')f.off=new DOMMatrix(m).m41;norm(f);
+    el.classList.add('arrasta');poe(f)});
+  el.addEventListener('pointermove',e=>{if(!arr||e.pointerId!==pid)return;const dx=e.clientX-ultX,t=performance.now();
+    moveu+=Math.abs(dx);if(moveu>6&&!el.hasPointerCapture(pid))el.setPointerCapture(pid);
+    v=v*.5+(dx/Math.max(1,t-ultT))*.5;ultX=e.clientX;ultT=t;f.off+=dx;norm(f);poe(f)});
+  const solta=e=>{if(!arr)return;arr=false;el.classList.remove('arrasta');
+    if(moveu<6){if(e.type==='pointerup'){const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.gal-card');if(c)abrir(+c.dataset.i)}return}
+    /* embalo: desliza um pouco e desacelera (transição feita pelo navegador) */
+    const emb=Math.max(-900,Math.min(900,v*320));if(f.off+emb>0){f.off-=f.L;poe(f)}else if(f.off+emb<=-f.L){f.off+=f.L;poe(f)}f.ds.offsetWidth;f.off+=emb;poe(f,'transform .9s cubic-bezier(.16,.84,.3,1)');
+    clearTimeout(f.tm);f.tm=setTimeout(()=>{norm(f);poe(f)},950)};
   el.addEventListener('pointerup',solta);el.addEventListener('pointercancel',solta);
   el.addEventListener('keydown',e=>{const c=e.target.closest('.gal-card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrir(+c.dataset.i)}});
 });
