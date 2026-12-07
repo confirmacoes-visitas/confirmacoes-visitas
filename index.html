@@ -11,6 +11,7 @@
 <meta property="og:image" content="video/feito-a-mao-capa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -483,15 +484,77 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oliva);b
 .contato-card .ic svg{width:20px;height:20px}
 .contato-card small{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza)}
 .contato-card b{font-weight:500;font-size:1rem;line-height:1.2}
-.mapa-bloco{position:relative;height:clamp(480px,62vh,620px);border-radius:calc(var(--raio) + 8px) calc(var(--raio) + 8px) 0 0;overflow:hidden;background:#e7ded2}
-.mapa-bloco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.28) saturate(.85) contrast(.98)}
-.mapa-ativar{position:absolute;inset:0;z-index:2;background:transparent;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1.4rem}
-.mapa-ativar span{background:rgba(46,42,34,.75);color:#fff;font-size:.78rem;padding:.6em 1.2em;border-radius:99px;backdrop-filter:blur(6px)}
-.mapa-card{position:absolute;z-index:3;left:clamp(1rem,3vw,2.5rem);top:clamp(1rem,3vw,2.5rem);width:min(390px,calc(100% - 2rem));background:rgba(251,248,244,.94);backdrop-filter:blur(14px);border-radius:var(--raio);padding:1.5rem;box-shadow:0 30px 60px -30px rgba(46,42,34,.6)}
-.mapa-card h3{font-size:1.9rem;margin-bottom:.3rem}
-.mapa-card address{font-style:normal;color:var(--cinza);font-size:.95rem;margin-bottom:1rem}
-.mapa-card .rotas{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.mapa-card .rotas .btn{padding:.9em .8em;font-size:.68rem;letter-spacing:.12em}
+.mapa-bloco{position:relative;height:clamp(540px,70vh,680px);border-radius:calc(var(--raio) + 8px) calc(var(--raio) + 8px) 0 0;overflow:hidden;background:#ece4d8;isolation:isolate}
+#mapa-bloco{scroll-margin-top:90px}
+.mapa-area{position:absolute;inset:0}
+#mapa-leaflet{position:absolute;inset:0;background:transparent;font-family:var(--sans,Jost),sans-serif;z-index:1}
+.sem-tiles #mapa-leaflet,.sem-leaflet #mapa-leaflet{display:none}
+.mapa-ok .mapa-fundo{visibility:hidden}
+#mapa-leaflet .leaflet-tile-pane{filter:sepia(.32) saturate(.78) hue-rotate(-8deg) brightness(1.02) contrast(.96)}
+.satelite #mapa-leaflet .leaflet-tile-pane{filter:saturate(.85) contrast(1.02)}
+#mapa-leaflet .leaflet-control-attribution{background:rgba(251,248,244,.75);font-size:9px;color:var(--cinza);border-radius:6px 0 0 0}
+#mapa-leaflet .leaflet-control-attribution a{color:var(--cinza)}
+/* pino */
+.pino{position:relative;width:64px;height:78px}
+.pino-gota{position:absolute;left:50%;bottom:10px;width:52px;height:52px;margin-left:-26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--terracota);box-shadow:0 14px 24px -8px rgba(120,40,10,.65);display:flex;align-items:center;justify-content:center;animation:pino-cai .9s var(--ease-out) both}
+.pino-gota b{transform:rotate(45deg);font-family:var(--serif);font-weight:600;color:#fff;font-size:1.45rem;line-height:1}
+.pino-sombra{position:absolute;left:50%;bottom:4px;width:22px;height:8px;margin-left:-11px;border-radius:50%;background:rgba(46,42,34,.35);filter:blur(2px)}
+.pino-onda{position:absolute;left:50%;bottom:0;width:90px;height:34px;margin-left:-45px;border-radius:50%;border:2px solid var(--terracota);opacity:0;animation:onda 2.4s ease-out infinite}
+.pino-onda.o2{animation-delay:1.2s}
+@keyframes pino-cai{from{opacity:0;transform:translateY(-40px) rotate(-45deg)}}
+@keyframes onda{0%{opacity:.7;transform:scale(.2)}100%{opacity:0;transform:scale(1.4)}}
+.pino-etq{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;background:var(--tinta);color:#fff;font-size:.72rem;letter-spacing:.06em;padding:.45em .9em;border-radius:99px;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.pino-etq::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:var(--tinta);transform:rotate(45deg)}
+.voce{width:18px;height:18px;border-radius:50%;background:#2f6fe4;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,228,.22),0 4px 10px rgba(0,0,0,.3)}
+.rota-linha{stroke-dasharray:2 10;stroke-linecap:round}
+/* controles do mapa */
+.mapa-ctl{position:absolute;z-index:5;right:clamp(.8rem,2vw,1.5rem);top:clamp(.8rem,2vw,1.5rem);display:flex;flex-direction:column;gap:.5rem;align-items:flex-end}
+.mapa-seg{display:flex;background:rgba(251,248,244,.94);backdrop-filter:blur(10px);border-radius:99px;padding:4px;box-shadow:0 10px 24px -14px rgba(46,42,34,.6)}
+.mapa-seg button{font:inherit;font-size:.75rem;letter-spacing:.06em;border:0;background:none;padding:.55em 1.05em;border-radius:99px;cursor:pointer;color:var(--tinta);transition:background .3s,color .3s}
+.mapa-seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mapa-redondo{width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,248,244,.96);box-shadow:0 10px 24px -14px rgba(46,42,34,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--tinta);font-size:1.3rem;line-height:1;transition:transform .25s var(--ease-out)}
+.mapa-redondo:active{transform:scale(.94)}
+.mapa-redondo svg{width:19px;height:19px}
+.mapa-zoom{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(251,248,244,.96);box-shadow:0 10px 24px -14px rgba(46,42,34,.6)}
+.mapa-zoom .mapa-redondo{border-radius:0;box-shadow:none;background:none}
+.mapa-zoom .mapa-redondo+.mapa-redondo{border-top:1px solid var(--linha)}
+.sem-tiles .mapa-ctl,.sem-leaflet .mapa-ctl{display:none}
+.mapa-aviso{position:absolute;z-index:5;left:50%;bottom:1.2rem;transform:translate(-50%,10px);background:rgba(46,42,34,.86);color:#fff;font-size:.8rem;padding:.65em 1.2em;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s var(--ease-out);white-space:nowrap;max-width:calc(100% - 2rem);overflow:hidden;text-overflow:ellipsis}
+.mapa-aviso.on{opacity:1;transform:translate(-50%,0)}
+.mapa-ativar{position:absolute;inset:0;z-index:4;background:transparent;border:0;cursor:pointer;display:none;align-items:flex-end;justify-content:center;padding-bottom:1.2rem}
+.mapa-ativar span{background:rgba(46,42,34,.78);color:#fff;font-size:.78rem;padding:.6em 1.2em;border-radius:99px;backdrop-filter:blur(6px)}
+.mapa-ok.toque .mapa-ativar{display:flex}
+/* cartão */
+.mapa-card{position:absolute;z-index:6;left:clamp(1rem,3vw,2.2rem);top:clamp(1rem,3vw,2.2rem);bottom:clamp(1rem,3vw,2.2rem);width:min(380px,calc(100% - 2rem));background:rgba(251,248,244,.95);backdrop-filter:blur(14px);border-radius:var(--raio);box-shadow:0 30px 60px -30px rgba(46,42,34,.6);display:flex;flex-direction:column;overflow:hidden}
+.mc-topo{padding:1.4rem 1.4rem 1rem}
+.mapa-card h3{font-size:1.8rem;margin-bottom:.25rem;line-height:1.05}
+.mapa-card address{font-style:normal;color:var(--cinza);font-size:.9rem;line-height:1.45}
+.mc-abas{display:flex;gap:.3rem;padding:0 1.4rem;border-bottom:1px solid var(--linha)}
+.mc-abas button{font:inherit;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:0;background:none;padding:.8em .2em;margin-right:.9rem;cursor:pointer;color:var(--cinza);position:relative}
+.mc-abas button[aria-selected="true"]{color:var(--tinta)}
+.mc-abas button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--terracota);transform:scaleX(0);transition:transform .35s var(--ease-out)}
+.mc-abas button[aria-selected="true"]::after{transform:scaleX(1)}
+.mc-corpo{flex:1;overflow:auto;padding:1.1rem 1.4rem 1.3rem}
+.mc-painel[hidden]{display:none}
+.mc-painel{animation:fade .35s ease}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:.9rem}
+.app{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-decoration:none;font-size:.72rem;color:var(--tinta);padding:.7rem .2rem .55rem;border-radius:14px;background:var(--branco);border:1px solid var(--linha);transition:transform .3s var(--ease-out),border-color .3s}
+@media(hover:hover){.app:hover{transform:translateY(-2px);border-color:var(--barro)}}
+.app i{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-weight:600;font-size:.7rem}
+.app i svg{width:20px;height:20px}
+.mc-linha{display:flex;gap:.45rem}
+.mc-linha .btn{flex:1;padding:.85em .6em;font-size:.66rem;letter-spacing:.12em}
+.voce-info{margin-top:.9rem;padding:.8rem .9rem;border-radius:14px;background:var(--creme-2);font-size:.85rem;display:none}
+.voce-info.on{display:block;animation:fade .35s ease}
+.voce-info b{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--terracota)}
+.passo-a-passo{list-style:none;display:grid;gap:.2rem;counter-reset:p}
+.passo-a-passo li{display:grid;grid-template-columns:34px 1fr;gap:.8rem;padding:.6rem;border-radius:14px;cursor:pointer;transition:background .3s}
+@media(hover:hover){.passo-a-passo li:hover{background:var(--creme-2)}}
+.passo-a-passo li.ativo{background:var(--creme-2)}
+.passo-a-passo li::before{counter-increment:p;content:counter(p);width:34px;height:34px;border-radius:50%;background:var(--branco);border:1px solid var(--areia);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;color:var(--terracota)}
+.passo-a-passo li.ativo::before{background:var(--terracota);border-color:var(--terracota);color:#fff}
+.passo-a-passo b{display:block;font-weight:500;font-size:.95rem}
+.passo-a-passo span{color:var(--cinza);font-size:.84rem;line-height:1.4}
 .hoje{display:flex;align-items:center;gap:.5rem;font-size:.85rem;margin-bottom:.9rem}
 .hoje i{width:9px;height:9px;border-radius:50%;background:#8fd07a;flex:none}
 .hoje.fechado i{background:var(--terracota)}
@@ -500,15 +563,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oliva);b
 .horarios-func td:last-child{text-align:right}
 .horarios-func tr.fechado td{color:var(--cinza)}
 .horarios-func tr.hoje-l td{font-weight:500;color:var(--terracota)}
-.mapa-dobra{display:none}
 @media(max-width:900px){.visite-topo{grid-template-columns:1fr}}
-@media(max-width:700px){
-  .contato-rapido{grid-template-columns:1fr}
+@media(max-width:760px){
+  .contato-rapido{grid-template-columns:1fr 1fr;gap:.5rem}
+  .contato-card{flex-direction:column;align-items:flex-start;gap:.55rem;padding:.85rem}
+  .contato-card .ic{width:36px;height:36px}
+  .contato-card b{font-size:.86rem;overflow-wrap:anywhere}
   .mapa-bloco{height:auto;display:flex;flex-direction:column;border-radius:var(--raio) var(--raio) 0 0}
-  .mapa-card{position:relative;left:auto;top:auto;width:auto;margin:0;border-radius:0;box-shadow:none;order:2}
-  .mapa-bloco .mapa-area{position:relative;height:380px;order:1}
+  .mapa-bloco .mapa-area{position:relative;height:400px;order:1}
+  .mapa-card{position:relative;inset:auto;width:auto;border-radius:0;box-shadow:none;order:2;background:var(--creme)}
+  .mapa-ctl{top:.8rem;right:.8rem}
+  .mapa-zoom{display:none}
 }
-.mapa-area{position:absolute;inset:0}
 /* rodapé */
 footer{background:var(--tinta);color:#bfb6a8;padding:clamp(3.5rem,7vw,5rem) 0 2rem;font-size:.92rem;overflow:hidden}
 .rodape-grande{font-family:var(--serif);font-size:clamp(3.5rem,11vw,9rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(217,199,179,.35);letter-spacing:.08em;text-align:center;margin-bottom:2.5rem;user-select:none}
@@ -548,7 +614,7 @@ footer .logo b{color:var(--areia)}
 .rf-fechar{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--linha);background:none;font-size:1.3rem;cursor:pointer;color:var(--cinza)}
 .rf-ver{display:block;text-align:center;margin-top:1rem;font-size:.85rem;color:var(--cinza)}
 @media(max-width:600px){.rotas-folha{align-items:flex-end;padding:0}.rf-caixa{border-radius:26px 26px 0 0;transform:translateY(100%);padding-bottom:calc(1.4rem + env(safe-area-inset-bottom))}.rf-alca{display:block;width:44px;height:4px;border-radius:4px;background:var(--areia);margin:-.8rem auto 1rem}}
-.mapa-fundo{position:absolute;inset:0;width:100%;height:100%}
+.mapa-fundo{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
 /* modal de agendamento */
 .modal{position:fixed;inset:0;z-index:92;background:rgba(46,42,34,.55);display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px)}
 .modal.aberto{display:flex;animation:fade .3s ease}
@@ -1098,31 +1164,57 @@ footer .logo b{color:var(--areia)}
     <div class="mapa-bloco rv" id="mapa-bloco">
       <div class="mapa-area">
         <svg class="mapa-fundo" viewBox="0 0 1400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1400" height="720" fill="#ece4d8"/><path d="M0 470C300 440 520 500 760 470S1200 420 1400 440" stroke="#fff" stroke-width="34" fill="none"/><path d="M0 470C300 440 520 500 760 470S1200 420 1400 440" stroke="#e0cfb6" stroke-width="2" fill="none"/><g stroke="#fff" stroke-width="14" fill="none"><path d="M900 0v720M620 0l60 720M1150 0l-40 720M0 220h1400M0 640h1400"/></g><rect x="930" y="300" width="160" height="120" rx="10" fill="#dcd0bf"/><path d="M0 0h420v160C300 200 120 170 0 210z" fill="#cfdcc4"/><circle cx="1010" cy="360" r="40" fill="#c0532a" opacity=".18"/><path d="M1010 372s-20-18-20-33a20 20 0 0 1 40 0c0 15-20 33-20 33z" fill="#c0532a"/><circle cx="1010" cy="339" r="7" fill="#fff"/><text x="1010" y="410" text-anchor="middle" font-family="Jost,sans-serif" font-size="16" fill="#4b4636">Estúdio Areia · Midtown</text><text x="420" y="500" font-family="Jost,sans-serif" font-size="15" fill="#9a8f80" letter-spacing="3">AV. DAS AMÉRICAS</text></svg>
-        <iframe id="mapa-iframe" title="Mapa interativo: Estúdio Areia no Shopping Midtown Nova Ipanema" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-          src="https://www.google.com/maps?q=-23.0007728,-43.3621552&z=17&hl=pt-BR&output=embed"></iframe>
+        <div id="mapa-leaflet" role="region" aria-label="Mapa interativo do Estúdio Areia"></div>
         <button class="mapa-ativar" id="mapa-ativar" aria-label="Ativar o mapa para mover e dar zoom"><span>Toque para mexer no mapa</span></button>
+        <div class="mapa-ctl">
+          <div class="mapa-seg" role="group" aria-label="Tipo de mapa"><button type="button" data-camada="mapa" aria-pressed="true">Mapa</button><button type="button" data-camada="sat" aria-pressed="false">Satélite</button></div>
+          <button type="button" class="mapa-redondo" id="mapa-eu" aria-label="Mostrar onde eu estou" title="Onde estou?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+          <button type="button" class="mapa-redondo" id="mapa-centro" aria-label="Voltar para o estúdio" title="Centralizar no estúdio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button>
+          <div class="mapa-zoom"><button type="button" class="mapa-redondo" id="mapa-mais" aria-label="Aproximar">+</button><button type="button" class="mapa-redondo" id="mapa-menos" aria-label="Afastar">−</button></div>
+        </div>
+        <div class="mapa-aviso" id="mapa-aviso" role="status"></div>
       </div>
       <div class="mapa-card">
-        <p class="eyebrow" style="margin-bottom:.6rem">Estúdio Areia</p>
-        <h3>Sala 303 · Midtown</h3>
-        <address>Av. das Américas, 5001, sala 303<br>Shopping Midtown Nova Ipanema<br>Barra da Tijuca, Rio de Janeiro · 22640-100</address>
-        <div class="hoje" id="hoje"><i></i><span id="hoje-txt"></span></div>
-        <table class="horarios-func" id="tabela-horarios">
-          <tr class="fechado" data-d="1"><td>Segunda</td><td>Fechado</td></tr>
-          <tr data-d="2"><td>Terça</td><td>9h às 20h</td></tr>
-          <tr data-d="3"><td>Quarta</td><td>9h às 16h30 <span class="conf">a confirmar</span></td></tr>
-          <tr data-d="4"><td>Quinta</td><td>9h às 20h</td></tr>
-          <tr data-d="5"><td>Sexta</td><td>9h às 17h <span class="conf">a confirmar</span></td></tr>
-          <tr data-d="6"><td>Sábado</td><td>9h às 13h30</td></tr>
-          <tr class="fechado" data-d="0"><td>Domingo</td><td>Fechado</td></tr>
-        </table>
-        <div class="rotas">
-          <a class="btn terra" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Blatitude%5D=-23.0007728&amp;dropoff%5Blongitude%5D=-43.3621552&amp;dropoff%5Bnickname%5D=Est%C3%BAdio%20Areia&amp;dropoff%5Bformatted_address%5D=Av.%20das%20Am%C3%A9ricas%2C%205001%2C%20sala%20303%20-%20Barra%20da%20Tijuca%2C%20Rio%20de%20Janeiro" target="_blank" rel="noopener">Uber</a>
-          <a class="btn claro" href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.0007728,-43.3621552" target="_blank" rel="noopener">Google Maps</a>
-          <a class="btn claro" href="https://waze.com/ul?ll=-23.0007728,-43.3621552&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
-          <a class="btn claro" href="https://maps.apple.com/?daddr=-23.0007728,-43.3621552&amp;q=Est%C3%BAdio%20Areia" target="_blank" rel="noopener">Mapas iPhone</a>
-          <a class="btn claro" href="tel:+5521998249841">Ligar</a>
-          <button class="btn claro" type="button" id="copiar-end">Copiar endereço</button>
+        <div class="mc-topo">
+          <p class="eyebrow" style="margin-bottom:.55rem">Estúdio Areia</p>
+          <h3>Sala 303 · Midtown</h3>
+          <address>Av. das Américas, 5001, sala 303<br>Shopping Midtown Nova Ipanema · Barra da Tijuca<br>Rio de Janeiro · 22640-100</address>
+        </div>
+        <div class="mc-abas" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-mc="ir">Como ir</button>
+          <button type="button" role="tab" aria-selected="false" data-mc="chegar">Chegando lá</button>
+          <button type="button" role="tab" aria-selected="false" data-mc="horas">Horários</button>
+        </div>
+        <div class="mc-corpo">
+          <div class="mc-painel" data-mc-p="ir">
+            <div class="apps">
+              <a class="app" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Blatitude%5D=-23.0007728&amp;dropoff%5Blongitude%5D=-43.3621552&amp;dropoff%5Bnickname%5D=Est%C3%BAdio%20Areia&amp;dropoff%5Bformatted_address%5D=Av.%20das%20Am%C3%A9ricas%2C%205001%2C%20sala%20303%20-%20Barra%20da%20Tijuca%2C%20Rio%20de%20Janeiro" target="_blank" rel="noopener"><i style="background:#000">Uber</i>Uber</a>
+              <a class="app" href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.0007728,-43.3621552" target="_blank" rel="noopener"><i style="background:#fff;border:1px solid var(--linha)"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z" fill="#ea4335"/><circle cx="12" cy="10" r="2.6" fill="#7a1d12"/></svg></i>Google</a>
+              <a class="app" href="https://waze.com/ul?ll=-23.0007728,-43.3621552&amp;navigate=yes" target="_blank" rel="noopener"><i style="background:#33ccff"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3c5 0 9 3.4 9 8s-4 8-9 8c-1 0-2-.1-2.8-.4-.7.9-1.8 1.4-3 1.4-1.6 0-2.3-1.3-2.5-2.4C2.4 16.3 2 14.6 2 13 2 7 6.4 3 12 3zm-3 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></i>Waze</a>
+              <a class="app" href="https://maps.apple.com/?daddr=-23.0007728,-43.3621552&amp;q=Est%C3%BAdio%20Areia" target="_blank" rel="noopener"><i style="background:linear-gradient(160deg,#5fd36a,#2c9cf2)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 11.5 20 4l-7.5 16-1.8-6.7z"/></svg></i>iPhone</a>
+            </div>
+            <div class="mc-linha"><a class="btn claro" href="tel:+5521998249841">Ligar</a><button class="btn claro" type="button" id="copiar-end">Copiar endereço</button></div>
+            <div class="voce-info" id="voce-info"></div>
+            <div class="hoje" id="hoje" style="margin:1rem 0 0"><i></i><span id="hoje-txt"></span></div>
+          </div>
+          <div class="mc-painel" data-mc-p="chegar" hidden>
+            <ol class="passo-a-passo">
+              <li data-z="16"><span><b>Shopping Midtown Nova Ipanema</b><span>Av. das Américas, 5001, Barra da Tijuca. Toque no passo pra ver no mapa.</span></span></li>
+              <li data-z="18"><span><b>Estacionamento do shopping</b><span>Quem vem de carro deixa no estacionamento do Midtown. <span class="conf">a confirmar</span></span></span></li>
+              <li data-z="19"><span><b>3º andar · sala 303</b><span>Suba pelo elevador até o 3º andar e procure a sala 303. <span class="conf">a confirmar</span></span></span></li>
+            </ol>
+          </div>
+          <div class="mc-painel" data-mc-p="horas" hidden>
+            <table class="horarios-func" id="tabela-horarios">
+              <tr class="fechado" data-d="1"><td>Segunda</td><td>Fechado</td></tr>
+              <tr data-d="2"><td>Terça</td><td>9h às 20h</td></tr>
+              <tr data-d="3"><td>Quarta</td><td>9h às 16h30 <span class="conf">a confirmar</span></td></tr>
+              <tr data-d="4"><td>Quinta</td><td>9h às 20h</td></tr>
+              <tr data-d="5"><td>Sexta</td><td>9h às 17h <span class="conf">a confirmar</span></td></tr>
+              <tr data-d="6"><td>Sábado</td><td>9h às 13h30</td></tr>
+              <tr class="fechado" data-d="0"><td>Domingo</td><td>Fechado</td></tr>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -1623,9 +1715,80 @@ $('#form-encomenda').addEventListener('submit',e=>{e.preventDefault();const f=ne
   if(hor&&h>=hor[0]&&h<hor[1]){$('#hoje-txt').textContent=`Aberto agora · até ${fm(hor[1])}`}
   else{hj.classList.add('fechado');let n=d,i=0;do{n=(n+1)%7;i++}while(!HOR[n]&&i<8);
     const hojeAntes=hor&&h<hor[0];$('#hoje-txt').textContent=hojeAntes?`Fechado agora · abre hoje às ${fm(hor[0])}`:`Fechado agora · abre ${['domingo','segunda','terça','quarta','quinta','sexta','sábado'][n]} às ${fm(HOR[n][0])}`}
-  const at=$('#mapa-ativar');if(at){at.onclick=()=>at.remove();if(FINO)at.remove()}
   $('#copiar-end').onclick=async e=>{const t='Av. das Américas, 5001, sala 303 - Shopping Midtown Nova Ipanema - Barra da Tijuca, Rio de Janeiro - RJ, 22640-100';
     try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado ✓'}catch(_){e.target.textContent='Sala 303 · Midtown'}setTimeout(()=>e.target.textContent='Copiar endereço',2200)};
+}
+
+/* ===== Mapa interativo ===== */
+{
+  const EST=[-23.0007728,-43.3621552];
+  const bloco=$('#mapa-bloco'),aviso=$('#mapa-aviso');let tAv;
+  const avisa=(t,ms=3200)=>{aviso.textContent=t;aviso.classList.add('on');clearTimeout(tAv);tAv=setTimeout(()=>aviso.classList.remove('on'),ms)};
+  // abas do cartão
+  $$('.mc-abas button').forEach(b=>b.onclick=()=>{
+    $$('.mc-abas button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    $$('.mc-painel').forEach(p=>p.hidden=p.dataset.mcP!==b.dataset.mc);
+  });
+  let mapa,camadas,eu,linha,iniciado=false;
+  function iniciar(){
+    if(iniciado)return;iniciado=true;
+    const sc=document.createElement('script');sc.src='vendor/leaflet/leaflet.js';
+    sc.onerror=()=>bloco.classList.add('sem-leaflet');
+    sc.onload=montar;document.body.appendChild(sc);
+  }
+  function montar(){
+    const L=window.L;if(!L){bloco.classList.add('sem-leaflet');return}
+    const toque=!FINO;
+    mapa=L.map('mapa-leaflet',{center:EST,zoom:16,zoomControl:false,scrollWheelZoom:false,dragging:!toque,touchZoom:!toque,tap:false,attributionControl:true,zoomSnap:.5});
+    mapa.attributionControl.setPrefix(false);
+    // no computador, o cartão cobre a esquerda: desloca o centro
+    const desloca=()=>{if(innerWidth>760){const w=$('.mapa-card').offsetWidth;mapa.panBy([-(w/2+10),0],{animate:false})}};
+    camadas={
+      mapa:L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}),
+      sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'})
+    };
+    let carregou=false,erros=0;
+    camadas.mapa.on('tileload',()=>{if(!carregou){carregou=true;bloco.classList.add('mapa-ok');if(toque)bloco.classList.add('toque')}});
+    camadas.mapa.on('tileerror',()=>{if(!carregou&&++erros>=4)bloco.classList.add('sem-tiles')});
+    camadas.mapa.addTo(mapa);
+    setTimeout(()=>{if(!carregou)bloco.classList.add('sem-tiles')},9000);
+    const pino=L.divIcon({className:'',iconSize:[64,78],iconAnchor:[32,74],html:'<div class="pino"><span class="pino-onda"></span><span class="pino-onda o2"></span><span class="pino-sombra"></span><span class="pino-gota"><b>A</b></span><span class="pino-etq">Estúdio Areia · sala 303</span></div>'});
+    L.marker(EST,{icon:pino,keyboard:false,title:'Estúdio Areia'}).addTo(mapa).on('click',()=>{mapa.flyTo(EST,18,{duration:1});setTimeout(desloca,1050)});
+    desloca();
+    // controles
+    $$('.mapa-seg button').forEach(b=>b.onclick=()=>{
+      const c=b.dataset.camada;$$('.mapa-seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      Object.entries(camadas).forEach(([k,l])=>k===c?l.addTo(mapa):mapa.removeLayer(l));
+      bloco.classList.toggle('satelite',c==='sat');
+    });
+    $('#mapa-mais').onclick=()=>mapa.zoomIn();$('#mapa-menos').onclick=()=>mapa.zoomOut();
+    $('#mapa-centro').onclick=()=>{mapa.flyTo(EST,16,{duration:.9});setTimeout(desloca,950)};
+    $('#mapa-ativar').onclick=()=>{bloco.classList.remove('toque');mapa.dragging.enable();mapa.touchZoom.enable();avisa('Pronto: arraste e use dois dedos pra dar zoom')};
+    // passo a passo: cada passo aproxima o mapa
+    $$('.passo-a-passo li').forEach(li=>li.onclick=()=>{
+      $$('.passo-a-passo li').forEach(x=>x.classList.toggle('ativo',x===li));
+      mapa.flyTo(EST,+li.dataset.z,{duration:1});setTimeout(desloca,1050);
+      if(innerWidth<=760)bloco.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    // onde estou
+    $('#mapa-eu').onclick=()=>{
+      if(!navigator.geolocation){avisa('Seu navegador não informa a localização');return}
+      avisa('Procurando você…',8000);
+      navigator.geolocation.getCurrentPosition(p=>{
+        const v=[p.coords.latitude,p.coords.longitude];
+        if(eu)eu.remove();if(linha)linha.remove();
+        eu=L.marker(v,{icon:L.divIcon({className:'',iconSize:[18,18],html:'<div class="voce"></div>'})}).addTo(mapa);
+        linha=L.polyline([v,EST],{color:'#c0532a',weight:4,opacity:.85,className:'rota-linha'}).addTo(mapa);
+        const pad=innerWidth>760?{paddingTopLeft:[$('.mapa-card').offsetWidth+60,60],paddingBottomRight:[80,60]}:{padding:[50,50]};
+        mapa.flyToBounds(L.latLngBounds([v,EST]),Object.assign({duration:1.2,maxZoom:16},pad));
+        const km=mapa.distance(v,EST)/1000;
+        const txt=km<.3?'Você já está no Midtown!':`Você está a <b>${km<10?km.toFixed(1).replace('.',','):Math.round(km)} km</b> do estúdio, em linha reta. Escolha o app acima para traçar a rota.`;
+        const vi=$('#voce-info');vi.innerHTML=txt;vi.classList.add('on');
+        $('.mc-abas [data-mc="ir"]').click();avisa('Achamos você',1800);
+      },()=>avisa('Não deu para pegar sua localização'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+    };
+  }
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){iniciar();io.disconnect()}},{rootMargin:'600px'});io.observe(bloco)}else iniciar();
 }
 
 /* ===== Agendamento ===== */
