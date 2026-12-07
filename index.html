@@ -162,6 +162,12 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .pv1{width:clamp(130px,15vw,230px);right:clamp(18%,24vw,30%);top:16%}
 .pv2{width:clamp(110px,12vw,190px);right:6%;top:40%}
 .pv2 img{animation-delay:-3s;animation-duration:8.5s}
+@supports(animation-timeline:scroll()){
+  .peca-voa{animation:par-rola linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+  .pv1{--py:25vh}.pv2{--py:46vh}
+  @keyframes par-rola{from{translate:0 0}to{translate:0 var(--py)}}
+}
+@media(prefers-reduced-motion:reduce){.peca-voa{animation:none!important}}
 @keyframes boia{0%,100%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(0,-14px,0) rotate(2.5deg)}}
 .peca-voa{opacity:0;transform:translate3d(0,40px,0) scale(.9);transition:opacity 1.2s var(--ease-out),transform 1.4s var(--ease-out)}
 .pronto .peca-voa{opacity:1;transform:none}
@@ -1512,17 +1518,22 @@ function zap(msg){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURICompon
 
 /* ===== Parallax do hero ===== */
 if(!REDUZ){
-  /* segue o alvo suavemente (lerp) em vez de pular a cada evento */
-  const pecas=$$('.peca-voa').map(p=>({el:p,k:+p.dataset.par,x:0,y:0})),card=$('#hero-card');
-  let tx=0,ty=0,sy=0,rodando=false;
-  const passo=()=>{let mexe=false;
-    pecas.forEach(p=>{const ax=tx*p.k*.6,ay=ty*p.k*.6+sy*p.k/-120;p.x+=(ax-p.x)*.09;p.y+=(ay-p.y)*.09;
-      if(Math.abs(ax-p.x)>.05||Math.abs(ay-p.y)>.05)mexe=true;p.el.style.translate=`${p.x.toFixed(2)}px ${p.y.toFixed(2)}px`});
-    if(mexe)requestAnimationFrame(passo);else rodando=false};
-  const req=()=>{if(!rodando){rodando=true;requestAnimationFrame(passo)}};
-  if(FINO){card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;req()});
-    card.addEventListener('pointerleave',()=>{tx=ty=0;req()})}
-  addEventListener('scroll',()=>{const v=Math.min(scrollY,innerHeight);if(v!==sy){sy=v;req()}},{passive:true});
+  /* rolagem: o próprio navegador move o prato junto com a rolagem (sem atraso); sem suporte, rAF direto */
+  const pecas=$$('.peca-voa'),card=$('#hero-card');
+  if(!CSS.supports('animation-timeline','scroll()')){
+    let pend=false;const upd=()=>{pend=false;const sy=Math.min(scrollY,innerHeight);pecas.forEach(p=>{p.style.translate=`0 ${(sy*-p.dataset.par/120).toFixed(1)}px`})};
+    addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(upd)}},{passive:true});
+  }
+  /* mouse (só computador): o prato segue o cursor suavemente */
+  if(FINO){
+    const ps=pecas.map(p=>({els:[...p.children],k:+p.dataset.par,x:0,y:0}));let tx=0,ty=0,rod=false;
+    const passo=()=>{let m=false;ps.forEach(p=>{const ax=tx*p.k*.6,ay=ty*p.k*.6;p.x+=(ax-p.x)*.1;p.y+=(ay-p.y)*.1;
+      if(Math.abs(ax-p.x)>.05||Math.abs(ay-p.y)>.05)m=true;p.els.forEach(e=>e.style.translate=`${p.x.toFixed(2)}px ${p.y.toFixed(2)}px`)});
+      if(m)requestAnimationFrame(passo);else rod=false};
+    const req=()=>{if(!rod){rod=true;requestAnimationFrame(passo)}};
+    card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;req()});
+    card.addEventListener('pointerleave',()=>{tx=ty=0;req()});
+  }
 }
 
 /* ===== Leve inclinação nos cartões de plano ===== */
