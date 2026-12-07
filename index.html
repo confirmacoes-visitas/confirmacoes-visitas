@@ -232,9 +232,86 @@ footer a{color:#e0d6c8}
 .ok .selo{width:72px;height:72px;border-radius:50%;background:var(--oliva);color:var(--creme);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem}
 .codigo{font-family:var(--serif);font-size:1.8rem;letter-spacing:.1em;color:var(--terracota)}
 .nota{font-size:.82rem;color:var(--cinza);margin-top:.8rem}
+
+/* ===== Abertura ===== */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+.abertura{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#1c1a16;cursor:pointer;animation:ab-fundo 500ms ease 3300ms forwards}
+.ab-logo{position:relative;width:min(78vmin,440px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  background:radial-gradient(120% 90% at 40% 30%,#f7f2ec 0%,#efe6dc 55%,#e4d7c8 100%);
+  opacity:0;transform:scale(.94);animation:ab-entra 900ms var(--ease-out) 150ms forwards, ab-cresce 900ms var(--ease-in-out) 2700ms forwards}
+.ab-deco{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:ab-fade 1200ms var(--ease-out) 500ms forwards}
+.ab-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a7a66;text-align:center;animation:ab-sai 300ms ease 2600ms forwards}
+.ab-txt small,.ab-txt .ab-cer,.ab-txt .ab-nomes{font-family:var(--sans);font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.ab-txt small{font-size:clamp(.8rem,3.2vmin,1.15rem);letter-spacing:.12em}
+.ab-areia{display:flex;font-family:var(--serif);font-weight:500;font-size:clamp(3.2rem,15vmin,5.6rem);line-height:1;letter-spacing:.04em;overflow:hidden;padding:.05em 0}
+.ab-areia span{display:inline-block;opacity:0;transform:translateY(60%);animation:ab-letra 700ms var(--ease-out) forwards}
+.ab-cer{font-size:clamp(.72rem,2.9vmin,1.02rem);margin-top:.35em}
+.ab-linha{width:62%;height:1px;background:#c9bcac;margin:.7em 0 .6em;transform:scaleX(0);animation:ab-linha 800ms var(--ease-out) 1250ms forwards}
+.ab-nomes{font-size:clamp(.56rem,2.2vmin,.8rem);letter-spacing:.08em}
+.ab-txt small,.ab-cer,.ab-nomes{opacity:0;transform:translateY(6px);animation:ab-sobe 600ms var(--ease-out) forwards}
+.ab-txt small{animation-delay:550ms}.ab-cer{animation-delay:1150ms}.ab-nomes{animation-delay:1450ms}
+.ab-pular{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:#8d8578;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:0;animation:ab-fade 400ms ease 1200ms forwards, ab-sai 200ms ease 2600ms forwards}
+@keyframes ab-entra{to{opacity:1;transform:scale(1)}}
+@keyframes ab-cresce{from{opacity:1;transform:scale(1)}to{opacity:1;transform:scale(5)}}
+@keyframes ab-fade{to{opacity:1}}
+@keyframes ab-sai{to{opacity:0}}
+@keyframes ab-sobe{to{opacity:1;transform:translateY(0)}}
+@keyframes ab-letra{to{opacity:1;transform:translateY(0)}}
+@keyframes ab-linha{to{transform:scaleX(1)}}
+@keyframes ab-fundo{to{opacity:0;visibility:hidden}}
+.abertura.pulando{animation:ab-sai 250ms ease forwards}
+@media (prefers-reduced-motion:reduce){
+  .ab-logo{transform:none;animation:ab-fade 500ms ease 100ms forwards}
+  .ab-areia span,.ab-txt small,.ab-cer,.ab-nomes{transform:none;animation-name:ab-fade}
+  .ab-linha{transform:none;opacity:0;animation-name:ab-fade}
+  .abertura{animation-delay:2400ms}
+  .ab-txt,.ab-pular{animation-delay:0ms,2200ms}
+}
 </style>
 </head>
 <body>
+
+<div class="abertura" id="abertura" aria-hidden="true">
+  <div class="ab-logo">
+    <svg class="ab-deco" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ab-pedra" x1="0" x2="1"><stop offset="0" stop-color="#cfc8bf"/><stop offset=".6" stop-color="#b7aea3"/><stop offset="1" stop-color="#e3ddd5"/></linearGradient>
+        <linearGradient id="ab-vaso" x1="0" x2="1"><stop offset="0" stop-color="#e2c4a6"/><stop offset=".55" stop-color="#cfa47f"/><stop offset="1" stop-color="#b98d6d"/></linearGradient>
+        <linearGradient id="ab-rocha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d6c0"/><stop offset="1" stop-color="#cdb79b"/></linearGradient>
+      </defs>
+      <path d="M-10 40 C40 30 62 70 56 130 C50 200 30 230 22 300 C18 330 -10 340 -10 340 Z" fill="url(#ab-pedra)" opacity=".75"/>
+      <path d="M40 70 C52 110 46 170 34 230" stroke="#a79d91" stroke-width="1" fill="none" opacity=".5"/>
+      <g transform="translate(384 170) scale(.62) translate(-352 -150)"><path d="M352 150 c-4 -12 2 -18 12 -18 h24 c10 0 16 6 12 18 c-3 9 -10 14 -10 24 c0 20 22 38 22 80 c0 46 -18 80 -56 92 h-10 c-34 -14 -48 -46 -46 -88 c2 -40 26 -60 26 -84 c0 -10 -6 -14 -9 -24 z" fill="url(#ab-vaso)" opacity=".9"/></g>
+      <path d="M262 400 C258 352 300 318 352 322 C392 326 410 360 410 400 Z" fill="url(#ab-rocha)" opacity=".85"/>
+      <path d="M90 400 C110 372 160 360 196 368 L180 400 Z" fill="#d8cdbf" opacity=".6"/>
+    </svg>
+    <div class="ab-txt">
+      <small>Estúdio</small>
+      <div class="ab-areia" aria-label="Areia">
+        <span style="animation-delay:700ms">A</span><span style="animation-delay:760ms">R</span><span style="animation-delay:810ms">E</span><span style="animation-delay:850ms">I</span><span style="animation-delay:880ms">A</span>
+      </div>
+      <div class="ab-cer">Cerâmica autoral</div>
+      <div class="ab-linha"></div>
+      <div class="ab-nomes">Flavia Cordeiro • Nélia Mello</div>
+    </div>
+  </div>
+  <span class="ab-pular">toque para entrar</span>
+</div>
+<script>
+{
+  const ab=document.getElementById('abertura');
+  let visto=false;try{visto=sessionStorage.getItem('areia_abertura')==='1';sessionStorage.setItem('areia_abertura','1')}catch(e){}
+  if(visto){ab.remove()}else{
+    document.documentElement.style.overflow='hidden';
+    const fim=()=>{if(!ab.isConnected)return;ab.remove();document.documentElement.style.overflow=''};
+    ab.addEventListener('animationend',e=>{if(e.target===ab&&(e.animationName==='ab-fundo'||e.animationName==='ab-sai'))fim()});
+    const pular=()=>{ab.classList.add('pulando');setTimeout(fim,300)};
+    ab.addEventListener('click',pular);
+    addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'){pular();removeEventListener('keydown',k)}});
+    setTimeout(fim,5000);
+  }
+}
+</script>
 
 <div class="faixa-prototipo">Protótipo para aprovação · itens marcados com <span class="conf">a confirmar</span> ainda serão verificados com o estúdio</div>
 
