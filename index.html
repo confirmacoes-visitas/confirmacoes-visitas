@@ -341,8 +341,13 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .prof .vaga-foto.midia img{transition:transform 1.2s var(--ease-out)}
 @media(hover:hover){.prof:hover .vaga-foto.midia img{transform:scale(1.04)}}
 .prof p{color:var(--cinza);font-size:.95rem}
-@media(max-width:820px){.profs{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.profs{grid-template-columns:1fr}}
+@media(max-width:820px){
+  .profs{grid-template-columns:repeat(3,1fr);gap:.6rem}
+  .prof .vaga-foto{aspect-ratio:3/4;border-radius:14px}
+  .prof h3{font-size:1.05rem;margin-top:.55rem;line-height:1.1}
+  .prof p{font-size:.72rem;line-height:1.35}
+  .prof p .conf{display:none}
+}
 /* ===== AULAS ===== */
 .planos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .plano{cursor:pointer;background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:1.8rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);transform-style:preserve-3d}
