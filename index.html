@@ -228,9 +228,9 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .tecnicas .num-g{-webkit-text-stroke-color:rgba(240,180,143,.6)}
 .explorar{display:grid;grid-template-columns:minmax(260px,.85fr) 1.6fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
 .tec-lista{list-style:none;display:grid;border-top:1px solid rgba(255,255,255,.14)}
-.tec-item{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);padding:1.05rem 0;cursor:pointer;color:rgba(251,248,244,.55);position:relative;transition:color .3s}
+.tec-item{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);padding:.8rem 0;cursor:pointer;color:rgba(251,248,244,.55);position:relative;transition:color .3s}
 .tec-item .n{font-size:.75rem;letter-spacing:.1em}
-.tec-item b{font-family:var(--serif);font-weight:500;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.1}
+.tec-item b{font-family:var(--serif);font-weight:500;font-size:clamp(1.25rem,1.75vw,1.5rem);line-height:1.1}
 .tec-item .seta{opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s var(--ease-out);color:#f0b48f}
 .tec-item::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#f0b48f;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}
 .tec-item.ativo{color:var(--branco)}
@@ -238,7 +238,7 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .tec-item.ativo .seta{opacity:1;transform:none}
 @media(hover:hover){.tec-item:hover{color:var(--branco)}}
 .tec-palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:stretch}
-.tec-midia{aspect-ratio:auto;min-height:clamp(440px,42vw,600px);border-radius:var(--raio);background:#3b372b;min-width:0}
+.tec-midia{aspect-ratio:auto;min-height:clamp(380px,34vw,500px);touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:var(--raio);background:#3b372b;min-width:0}
 .tec-midia img{image-rendering:auto}
 .tec-midia>*{transition:opacity .6s var(--ease-out),transform 1.2s var(--ease-out)}
 .tec-midia .sai{opacity:0;transform:scale(1.06)}
@@ -246,7 +246,8 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .tec-info>*{transition:opacity .45s var(--ease-out),transform .45s var(--ease-out)}
 .tec-info.troca>*{opacity:0;transform:translateY(12px)}
 .tec-nivel{align-self:flex-start;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(240,180,143,.5);color:#f0b48f;border-radius:99px;padding:.35em 1em}
-.tec-info h3{font-size:clamp(2.2rem,3.6vw,3.2rem)}
+.tec-info{gap:.8rem}
+.tec-info h3{font-size:clamp(1.9rem,3vw,2.7rem)}
 .tec-info p{color:#d8cfc0}
 .tec-faz{list-style:none;display:grid;gap:.55rem;margin-top:.4rem}
 .tec-faz li{display:flex;gap:.7rem;align-items:flex-start;font-size:.97rem}
@@ -256,7 +257,9 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .tec-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:var(--branco);cursor:pointer;font-size:1.1rem;transition:background .25s}
 @media(hover:hover){.tec-nav button:hover{background:rgba(255,255,255,.12)}}
 @media(max-width:1000px){.explorar{grid-template-columns:1fr}.tec-lista{display:flex;overflow-x:auto;gap:.5rem;border:0;scrollbar-width:none;padding-bottom:.4rem;scroll-snap-type:x mandatory}.tec-lista::-webkit-scrollbar{display:none}.tec-item{grid-template-columns:auto auto;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:.55rem 1rem;white-space:nowrap;scroll-snap-align:start}.tec-item b{font-size:1.05rem;font-family:var(--sans);font-weight:400}.tec-item .seta,.tec-item::before{display:none}.tec-item.ativo{background:var(--creme);color:var(--oliva);border-color:var(--creme)}}
-@media(max-width:700px){.tec-palco{grid-template-columns:1fr}.tec-midia{min-height:0;aspect-ratio:auto;height:min(118vw,560px)}}
+@media(max-width:700px){.tec-palco{grid-template-columns:1fr}.tec-midia{min-height:0;aspect-ratio:auto;height:min(88vw,400px)}
+  .tec-info{gap:.6rem}.tec-info h3{font-size:1.8rem}.tec-info p:not(.tec-titulo-faz){font-size:.92rem}.tec-faz{gap:.35rem}.tec-faz li{font-size:.88rem}.tec-titulo-faz{margin-top:.2rem}.tec-nav button{width:38px;height:38px}
+  .tec-palco{gap:1rem}}
 /* processo / linha do tempo */
 .processo{margin-top:clamp(4rem,8vw,6.5rem)}
 .processo h3{font-size:clamp(1.9rem,3.4vw,2.8rem);margin-bottom:2rem}
@@ -1619,7 +1622,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-aula]');if
 /* ===== Técnicas ===== */
 {
 const T=[
- {nome:'Modelagem manual',nivel:'Primeiros passos',img:'img/processo/modelagem-bancada.jpg',txt:'A base de tudo: sentir o barro, abrir, levantar paredes e dar forma só com as mãos.',faz:['Preparar e amassar o barro','Técnica do beliscão (pinch)','Rolinhos: o acordelado','Tigelas, potes e copos']},
+ {nome:'Modelagem manual',nivel:'Primeiros passos',img:'img/processo/modelagem-terracota.jpg',txt:'A base de tudo: sentir o barro, abrir, levantar paredes e dar forma só com as mãos.',faz:['Preparar e amassar o barro','Técnica do beliscão (pinch)','Rolinhos: o acordelado','Tigelas, potes e copos']},
  {nome:'Placas de barro',nivel:'Primeiros passos',img:'img/processo/placas-de-barro.jpg',txt:'Abrir o barro em placas para construir pratos, travessas e peças de formas retas.',faz:['Abrir placas com rolo e guias','Cortar a partir de moldes','Unir partes com barbotina','Curvar sobre formas']},
  {nome:'Craterado',nivel:'Textura',video:'video/craterado.mp4',poster:'video/craterado-capa.jpg',txt:'Uma das marcas do estúdio: a textura de pequenas crateras e relevos que transforma a superfície da peça.',faz:['Preparar a superfície','Criar crateras e relevos','Combinar textura e esmalte','Ler o resultado depois da queima']},
  {nome:'Torno',nivel:'Técnica',img:'img/antes-depois/2-garrafa-no-torno/antes.jpg',txt:'O barro girando e a peça subindo entre as mãos: centralizar, abrir e levantar paredes no torno elétrico.',faz:['Centralizar o barro','Abrir e levantar paredes','Dar forma a copos, tigelas e vasos','Tornear o pé da peça']},
@@ -1645,6 +1648,14 @@ function mostra(i){
     requestAnimationFrame(()=>info.classList.remove('troca'))},at===-1?0:220);
 }
 lista.addEventListener('click',e=>{const b=e.target.closest('.tec-item');if(b)mostra(+b.dataset.i)});
+/* arrastar para o lado (dedo ou mouse) troca de técnica */
+{let x0=null,y0=0,t0=0;
+ const ini=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;x0=e.clientX;y0=e.clientY;t0=performance.now()};
+ const fim=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3&&performance.now()-t0<900)mostra(at+(dx<0?1:-1))};
+ [midia,info].forEach(el=>{el.addEventListener('pointerdown',ini);el.addEventListener('pointerup',fim);el.addEventListener('pointercancel',()=>{x0=null})});
+ info.style.touchAction='pan-y';
+ midia.addEventListener('dragstart',e=>e.preventDefault());}
 info.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)mostra(at+ +b.dataset.v)});
 lista.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();mostra(at+1);lista.querySelector('.ativo').focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();mostra(at-1);lista.querySelector('.ativo').focus()}});
 mostra(0);
