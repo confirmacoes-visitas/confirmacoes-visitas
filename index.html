@@ -764,6 +764,68 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
   .js .rv,.js .rv-img img{opacity:1;transform:none}
   .corrida-trilho{animation:none}
 }
+
+/* ===== Celular: versão mais curta ===== */
+.sim-ajustes-btn,.enc-abrir,.dias-abas{display:none}
+@media(max-width:600px){
+  section{padding:2.8rem 0}
+  .num-g{display:none}
+  h2{margin-bottom:.2rem}
+  .lead{font-size:.98rem}
+  /* estúdio */
+  .colagem{height:300px}
+  .colagem .c3{display:none}
+  .colagem .c1{width:66%;height:100%}.colagem .c2{top:8%;height:56%;width:40%}
+  .colagem .etq-flut{left:auto;right:0;bottom:0;padding:.7rem .9rem;max-width:180px}
+  .pilares{margin-top:1.4rem}
+  .pilar{grid-template-columns:34px 1fr;padding:.8rem 0;gap:.6rem}
+  .pilar span{font-size:1.2rem}.pilar h3{font-size:1.2rem}.pilar p{font-size:.86rem;line-height:1.45}
+  /* técnicas */
+  .tec-midia{aspect-ratio:16/10}
+  /* simulador */
+  .sim-lado{gap:.9rem;padding:1rem}
+  .sim-extra{display:none!important}
+  .sim-lado.mostra .sim-extra{display:block!important}
+  .sim-lado.mostra .sim-acoes .sim-extra{display:inline-flex!important}
+  .sim-ajustes-btn{display:block;width:100%}
+  /* aulas: cartões deslizando para o lado */
+  .planos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -4vw;padding:0 4vw .6rem;scrollbar-width:none}
+  .planos::-webkit-scrollbar{display:none}
+  .planos>*{flex:0 0 84%;scroll-snap-align:center;min-width:0}
+  .plano{padding:1.3rem}
+  /* quadro: um dia por vez */
+  .horarios-caixa{margin-top:2rem}
+  .dias-abas{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;margin:.2rem 0 1rem}
+  .dias-abas button{font:inherit;font-size:.82rem;font-weight:500;border:1px solid var(--linha);background:var(--creme);border-radius:12px;padding:.5rem .1rem;cursor:pointer;color:var(--tinta);line-height:1.2}
+  .dias-abas small{display:block;font-size:.62rem;font-weight:400;color:var(--cinza)}
+  .dias-abas [aria-selected="true"]{background:var(--oliva);border-color:var(--oliva);color:var(--creme)}
+  .dias-abas [aria-selected="true"] small{color:#d9d2c0}
+  .quadro .dia{display:none}.quadro .dia.on{display:block}
+  .quadro .dia h4{display:none}
+  .dia .lista{grid-template-columns:1fr 1fr}
+  /* oficinas: deslizando */
+  .cards-of{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -4vw;padding:0 4vw .6rem;scrollbar-width:none}
+  .cards-of::-webkit-scrollbar{display:none}
+  .cards-of>*{flex:0 0 82%;scroll-snap-align:center;min-width:0}
+  .card-of .midia{height:160px}.card-of .txt{padding:1.1rem;gap:.45rem}.card-of h3{font-size:1.45rem}.card-of p{font-size:.88rem}
+  /* encomendas */
+  .tipos{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0}
+  .tipo{gap:.45rem;padding:.4rem .8rem .4rem .45rem;border:1px solid var(--linha);border-radius:99px;background:var(--branco)}
+  .tipo .ic{width:28px;height:28px}.tipo .ic svg{width:16px;height:16px}
+  .tipo p{display:none}.tipo h3{font-size:.72rem;letter-spacing:.08em}
+  .enc-fotos .midia{aspect-ratio:4/3}
+  #form-encomenda{display:none}
+  #form-encomenda.aberto{display:grid}
+  .enc-abrir{display:inline-flex;width:100%;justify-content:center}
+  /* visite */
+  .contato-rapido .contato-card[href^="tel"],.contato-rapido .contato-card[onclick]{display:none}
+  .mapa-bloco .mapa-area{height:340px}
+  /* rodapé */
+  .rodape-grande{font-size:3rem;margin-bottom:1.4rem}
+  .rodape-grid{grid-template-columns:1fr;gap:1rem}
+  .rodape-grid>div:not(:first-child){display:none}
+  .rodape-fim{margin-top:1.4rem}
+}
 </style>
 </head>
 <body>
@@ -1032,26 +1094,27 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
           <div class="sim-rot">Peça</div>
           <div class="sim-pecas-esc" id="sim-esc"></div>
         </div>
-        <div>
+        <button class="btn claro sim-ajustes-btn" type="button" id="sim-ajustes" aria-expanded="false">Ajustar tamanho, giro e cor</button>
+        <div class="sim-extra">
           <div class="sim-rot">Tamanho <span class="conf" style="font-size:.6rem">medidas a confirmar</span></div>
           <div class="faixa-ctl"><input type="range" id="sim-tam" min="10" max="50" step="1" aria-label="Tamanho da peça em centímetros"><output id="sim-tam-out">25 cm</output></div>
         </div>
-        <div>
+        <div class="sim-extra">
           <div class="sim-rot">Girar</div>
           <div class="faixa-ctl"><input type="range" id="sim-rot" min="-45" max="45" step="1" value="0" aria-label="Girar a peça"><output id="sim-rot-out">0°</output></div>
         </div>
-        <div id="sim-bloco-cor">
+        <div id="sim-bloco-cor" class="sim-extra">
           <div class="sim-rot" id="sim-cor-rot">Cor da parede</div>
           <div class="cores" id="sim-cores"></div>
         </div>
         <div class="sim-acoes">
           <button class="btn claro" id="sim-add">+ Mais uma</button>
-          <button class="btn claro" id="sim-del">Remover</button>
+          <button class="btn claro sim-extra" id="sim-del">Remover</button>
           <button class="btn" id="sim-baixar">Salvar imagem</button>
-          <button class="btn claro" id="sim-limpar">Recomeçar</button>
+          <button class="btn claro sim-extra" id="sim-limpar">Recomeçar</button>
           <button class="btn terra inteiro" id="sim-quero">Quero uma peça assim</button>
         </div>
-        <p class="sim-nota">As peças são autorais e únicas: o estúdio faz sob encomenda peças parecidas, no tamanho e nas cores que você quiser.</p>
+        <p class="sim-nota sim-extra">As peças são autorais e únicas: o estúdio faz sob encomenda peças parecidas, no tamanho e nas cores que você quiser.</p>
       </aside>
     </div>
   </div>
@@ -1127,6 +1190,7 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
         <span><i style="background:var(--terracota)"></i>Sem vaga: entre na lista de espera</span>
         <span class="conf">vagas atualizadas em 26/out</span>
       </div>
+      <div class="dias-abas" id="dias-abas" role="tablist" aria-label="Dia da semana"></div>
       <div class="quadro" id="quadro"></div>
     </div>
   </div>
@@ -1195,6 +1259,7 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
       <div class="enc-fotos"><div class="midia rv-img"><img src="img/encomendas/prato-personalizado-ilustracao-800.jpg" alt="Prato personalizado com ilustração" loading="lazy" decoding="async"></div><div class="midia rv-img" style="--d:150ms"><img src="img/encomendas/entrega-prato-personalizado-800.jpg" alt="Entrega de um prato personalizado" loading="lazy" decoding="async"></div></div>
       <p class="lead rv" style="font-size:1rem">Já fizemos pratos personalizados, peças para consultórios e porta-lápis para festa infantil. Conte sua ideia: a resposta vem pelo WhatsApp.</p>
     </div>
+    <button class="btn terra enc-abrir" type="button" id="enc-abrir" aria-expanded="false" aria-controls="form-encomenda">Pedir orçamento <span class="seta">→</span></button>
     <form class="caixa rv" id="form-encomenda" style="--d:120ms">
       <h3 style="font-size:2rem">Pedir orçamento</h3>
       <div class="duas">
@@ -1846,11 +1911,15 @@ function montarFiltros(){
   const profs=['Todos','Flávia Cordeiro','Nélia Mello','Alex Chagas'];
   $('#filtros').innerHTML=profs.map(p=>`<button class="chip ${p===filtroProf?'ativo':''}" onclick="filtroProf='${p}';montarFiltros();montarQuadro()">${p==='Todos'?'Todos':'Prof. '+p.split(' ')[0]}</button>`).join('');
 }
+let diaSel=null;
 function montarQuadro(){
   const ts=turmas();let k=0;
+  if(!diaSel){const l=ts.find(t=>!cheia(t));diaSel=l?l.dia:DIAS[0]}
+  $('#dias-abas').innerHTML=DIAS.map(d=>{const n=ts.filter(t=>t.dia===d&&!cheia(t)&&(filtroProf==='Todos'||t.prof.includes(filtroProf))).length;
+    return `<button type="button" role="tab" aria-selected="${d===diaSel}" data-d="${d}">${d.slice(0,3)}<small>${n?n+' vaga'+(n>1?'s':''):'cheio'}</small></button>`}).join('');
   $('#quadro').innerHTML=DIAS.map(dia=>{
     const lista=ts.filter(t=>t.dia===dia&&(filtroProf==='Todos'||t.prof.includes(filtroProf)));
-    return `<div class="dia"><h4>${dia}</h4><div class="lista">${lista.length?lista.map(t=>{const c=cheia(t);return `
+    return `<div class="dia ${dia===diaSel?'on':''}" data-dia="${dia}"><h4>${dia}</h4><div class="lista">${lista.length?lista.map(t=>{const c=cheia(t);return `
       <button class="turma ${c?'cheia':''}" style="animation-delay:${(k++)*35}ms" onclick="abrirAgendamento('${t.id}')">
         <div class="hora">${t.hora}</div><div class="quem">Prof. ${t.prof}</div>
         <span class="status ${c?'sem':'vaga'}">${c?'Sem vaga':(t.capacidade?(t.capacidade-(t.ocupadas||0))+' vaga(s)':'Com vaga')}</span>
@@ -1861,6 +1930,9 @@ function montarQuadro(){
   if(livres[0])$('#prox-vaga-sub').textContent=`Próxima: ${livres[0].dia}, ${livres[0].hora}`;
 }
 montarFiltros();montarQuadro();
+$('#dias-abas').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;diaSel=b.dataset.d;montarQuadro()});
+$('#sim-ajustes').onclick=e=>{const l=e.currentTarget.closest('.sim-lado'),on=!l.classList.contains('mostra');l.classList.toggle('mostra',on);e.currentTarget.setAttribute('aria-expanded',on);e.currentTarget.textContent=on?'Fechar ajustes':'Ajustar tamanho, giro e cor'};
+$('#enc-abrir').onclick=e=>{const f=$('#form-encomenda');f.classList.add('aberto');e.currentTarget.hidden=true;f.querySelector('input').focus({preventScroll:true});f.scrollIntoView({behavior:'smooth',block:'start'})};
 
 /* ===== Encomendas ===== */
 $('#form-encomenda').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
@@ -2164,7 +2236,7 @@ function salvar(){
 {
 const FOTOS=[{"t": "pecas", "tipo": "foto", "src": "img/pecas/prato-arvore-do-amor.jpg", "mini": "img/pecas/prato-arvore-do-amor-800.jpg", "leg": "Prato “Árvore do Amor”", "post": "https://www.instagram.com/p/DgLjDLVR-1C/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/pintura-caneca.jpg", "mini": "img/processo/pintura-caneca-800.jpg", "leg": "Pintura à mão numa peça", "post": "https://www.instagram.com/p/DgIjVeXI5hW/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-bancada-1.jpg", "mini": "img/aulas/aula-bancada-1-800.jpg", "leg": "Concentração na bancada", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}, {"t": "encomendas", "tipo": "foto", "src": "img/encomendas/prato-personalizado-ilustracao.jpg", "mini": "img/encomendas/prato-personalizado-ilustracao-800.jpg", "leg": "Prato personalizado com ilustração", "post": "https://www.instagram.com/p/DgQHINBG7BQ/"}, {"t": "espaco", "tipo": "foto", "src": "img/espaco/atelie-prateleiras.jpg", "mini": "img/espaco/atelie-prateleiras-800.jpg", "leg": "O ateliê, com as prateleiras de peças", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-2.jpg", "mini": "img/eventos/ceramica-e-vinho-2-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "video", "src": "video/craterado.mp4", "mini": "video/craterado-capa-800.jpg", "leg": "A técnica craterado", "post": "https://www.instagram.com/p/DfdUcnshofl/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/modelagem-terracota.jpg", "mini": "img/processo/modelagem-terracota-800.jpg", "leg": "Modelagem em barro vermelho", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-conversa.jpg", "mini": "img/aulas/aula-conversa-800.jpg", "leg": "Aula no ateliê", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "encomendas", "tipo": "foto", "src": "img/encomendas/entrega-prato-personalizado.jpg", "mini": "img/encomendas/entrega-prato-personalizado-800.jpg", "leg": "Entrega de um prato personalizado", "post": "https://www.instagram.com/p/DgQHINBG7BQ/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-1.jpg", "mini": "img/eventos/ceramica-e-vinho-1-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "foto", "src": "img/pecas/um-mar-de-beleza.jpg", "mini": "img/pecas/um-mar-de-beleza-800.jpg", "leg": "“Um mar de beleza”: travessa em azul", "post": "https://www.instagram.com/p/DgdneA0NqeP/"}, {"t": "processo", "tipo": "video", "src": "video/feito-a-mao.mp4", "mini": "video/feito-a-mao-capa-800.jpg", "leg": "Feito à mão, sem pressa", "post": "https://www.instagram.com/p/DgivM7fNKIQ/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-acabamento.jpg", "mini": "img/aulas/aula-acabamento-800.jpg", "leg": "Acabamento de uma peça em aula", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "eventos", "tipo": "video", "src": "video/ceramica-e-vinho.mp4", "mini": "video/ceramica-e-vinho-capa-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "foto", "src": "img/pecas/prato-azul-pintado.jpg", "mini": "img/pecas/prato-azul-pintado-800.jpg", "leg": "Prato pintado em azul e branco", "post": "https://www.instagram.com/p/DgXnG54BEGk/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/peca-grande-modelagem.jpg", "mini": "img/processo/peca-grande-modelagem-800.jpg", "leg": "Ajustando uma peça grande", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-terracota.jpg", "mini": "img/aulas/aula-terracota-800.jpg", "leg": "Aula com barro vermelho", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-3.jpg", "mini": "img/eventos/ceramica-e-vinho-3-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/placas-de-barro.jpg", "mini": "img/processo/placas-de-barro-800.jpg", "leg": "Montagem com placas de barro", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-sorriso.jpg", "mini": "img/aulas/aula-sorriso-800.jpg", "leg": "Aula no Estúdio Areia", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-4.jpg", "mini": "img/eventos/ceramica-e-vinho-4-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/modelagem-bancada.jpg", "mini": "img/processo/modelagem-bancada-800.jpg", "leg": "Mão na massa na bancada", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-bancada-2.jpg", "mini": "img/aulas/aula-bancada-2-800.jpg", "leg": "Alisando a peça com esponja", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}];
 const TEMAS={todas:'Todas',pecas:'Peças',processo:'Processo',aulas:'Aulas',encomendas:'Encomendas',espaco:'O espaço',eventos:'Eventos'};
-let tema='todas',lista=FOTOS,atual=0,limite=8;
+let tema='todas',lista=FOTOS,atual=0,limite=(innerWidth<=600?6:8);
 const grade=$('#galeria-grade'),filtros=$('#gal-filtros'),lb=$('#lb'),lbM=$('#lb-midia'),lbL=$('#lb-leg'),mais=$('#gal-mais');
 function filtrosHTML(){filtros.innerHTML=Object.entries(TEMAS).map(([k,v])=>`<button class="chip ${k===tema?'ativo':''}" data-t="${k}">${v}</button>`).join('')}
 function grelha(){lista=tema==='todas'?FOTOS:FOTOS.filter(f=>f.t===tema);
@@ -2175,7 +2247,7 @@ function mostrar(i){atual=(i+lista.length)%lista.length;const f=lista[atual];
   lbL.innerHTML=`${f.leg} <a href="${f.post}" target="_blank" rel="noopener">ver no Instagram</a>`}
 function abrir(i){mostrar(i);lb.classList.add('aberto');document.body.style.overflow='hidden';lb.querySelector('.lb-fechar').focus()}
 function fechar(){lb.classList.remove('aberto');lbM.innerHTML='';document.body.style.overflow=''}
-filtros.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tema=b.dataset.t;limite=8;filtrosHTML();grelha()});
+filtros.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tema=b.dataset.t;limite=(innerWidth<=600?6:8);filtrosHTML();grelha()});
 mais.onclick=()=>{limite=Infinity;grelha()};
 grade.addEventListener('click',e=>{const it=e.target.closest('.gal-item');if(it)abrir(+it.dataset.i)});
 grade.addEventListener('keydown',e=>{const it=e.target.closest('.gal-item');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrir(+it.dataset.i)}});
