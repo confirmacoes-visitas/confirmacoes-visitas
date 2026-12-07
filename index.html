@@ -321,6 +321,14 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .sim-fundo img{object-fit:fill}
 .sim-fundo{transition:opacity .5s var(--ease-out)}
 .sim-fundo.troca{opacity:0}
+.sim-zoom{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.sim-zoom.suave{transition:transform .35s var(--ease-out)}
+.sim-palco.zoom{cursor:grab}
+.sim-zoom-ctl{position:absolute;right:.8rem;top:.8rem;z-index:5;display:grid;gap:.35rem}
+.sim-zoom-ctl button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(46,42,34,.12);background:rgba(251,248,244,.92);color:var(--oliva);font:inherit;font-size:1.25rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.sim-zoom-ctl #sim-zoom-1{font-size:.72rem;font-weight:500}
+.sim-zoom-ctl button:disabled{opacity:.45;cursor:default}
+.sim-peca .h{scale:calc(1 / var(--z,1))}
 .sim-pecas{position:absolute;inset:0}
 .sim-peca{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));background:none;border:0;padding:0;cursor:grab;touch-action:none;filter:var(--sombra,drop-shadow(5px 12px 10px rgba(40,30,20,.32)))}
 .sim-peca img{width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
@@ -1109,8 +1117,15 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
           <button class="sim-aba" data-modo="foto" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Na minha foto</button>
         </div>
         <div class="sim-palco" id="sim-palco">
-          <div class="sim-fundo" id="sim-fundo"></div>
-          <div class="sim-pecas" id="sim-pecas"></div>
+          <div class="sim-zoom" id="sim-zoom">
+            <div class="sim-fundo" id="sim-fundo"></div>
+            <div class="sim-pecas" id="sim-pecas"></div>
+          </div>
+          <div class="sim-zoom-ctl" id="sim-zoom-ctl">
+            <button type="button" data-z="1" aria-label="Aproximar">+</button>
+            <button type="button" data-z="-1" aria-label="Afastar">−</button>
+            <button type="button" data-z="0" aria-label="Voltar ao tamanho normal" id="sim-zoom-1" hidden>1x</button>
+          </div>
           <span class="sim-escala" id="sim-escala"><i id="sim-regua"></i><span id="sim-regua-txt">50 cm</span></span>
           <span class="sim-dica" id="sim-dica">Arraste a peça · X remove · cantos giram e aumentam</span>
           <div class="sim-intro" id="sim-intro" hidden>
@@ -1889,6 +1904,7 @@ function iniciar(){
   itens=lista.map((id,k)=>{const p=peca(id);const e=escolha;escolha=id;const [x,y]=posPadrao(k);escolha=e;return {p:id,cm:p.cm,rot:0,x,y}});
   sel=0;novo=-1;render();pecasEl.querySelectorAll('.sim-peca').forEach((el,k)=>{el.classList.add('novo');el.style.animationDelay=k*120+'ms'})}
 function desenhaFundo(cb){
+  if(typeof zeraZoom==='function')zeraZoom();
   fundo.classList.add('troca');
   setTimeout(()=>{
     if(modo==='foto'){fundo.innerHTML=foto?`<img src="${foto.url}" alt="Sua foto">`:''}
@@ -1906,7 +1922,7 @@ function render(){
   if(it){tam.value=it.cm;$('#sim-tam-out').textContent=it.cm+' cm';rot.value=it.rot;$('#sim-rot-out').textContent=it.rot+'°'}
   $('#sim-del').disabled=itens.length<1;
   /* régua de 50 cm */
-  const w=50/L*palco.clientWidth;$('#sim-regua').style.width=Math.max(10,Math.min(160,w))+'px';$('#sim-regua-txt').textContent=w>160?'20 cm':'50 cm';if(w>160)$('#sim-regua').style.width=(20/L*palco.clientWidth)+'px';
+  const w=50/L*palco.clientWidth*Z.z;$('#sim-regua').style.width=Math.max(10,Math.min(160,w))+'px';$('#sim-regua-txt').textContent=w>160?'20 cm':'50 cm';if(w>160)$('#sim-regua').style.width=(20/L*palco.clientWidth*Z.z)+'px';
   $('#sim-escala').hidden=modo==='foto'&&!foto;
 }
 function controles(){
@@ -1927,7 +1943,7 @@ abas.forEach(a=>a.onclick=()=>{if(a.dataset.modo===modo)return;abas.forEach(b=>b
   palco.style.aspectRatio=modo==='foto'&&foto?`${foto.w}/${foto.h}`:'4/3';
   if(modo==='foto'&&!foto)itens=[];
   controles();desenhaFundo(modo==='foto'&&!foto?render:iniciar)});
-addEventListener('resize',()=>{moveInd();render()});
+addEventListener('resize',()=>{moveInd();render();poeZoom()});
 $('#sim-cenas').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===cena)return;cena=b.dataset.c;controles();
   /* reposiciona mantendo a composição */
   desenhaFundo(iniciar)});
@@ -1944,17 +1960,44 @@ $('#sim-add').onclick=()=>{if(modo==='foto'&&!foto)return;const p=peca(escolha);
 $('#sim-del').onclick=()=>{if(!itens[sel])return;itens.splice(sel,1);sel=Math.min(sel,itens.length-1);render()};
 $('#sim-limpar').onclick=()=>{cor=CORES[0][0];if(modo==='cena'){pintar()}iniciar();controles()};
 $('#sim-quero').onclick=()=>{const it=itens[sel]||{p:escolha,cm:peca(escolha).cm};zap(`Olá! Usei o simulador "Veja na sua casa" do site e gostei de ${peca(it.p).nome} (cerca de ${it.cm} cm)${itens.length>1?`, numa composição com ${itens.length} peças`:''}. Vocês fazem uma peça assim sob encomenda? Valores e prazo?`)};
+/* zoom: botões, pinça com dois dedos e arrastar o fundo para passear */
+const zoomEl=$('#sim-zoom'),Z={z:1,x:0,y:0};
+function poeZoom(suave){const W=palco.clientWidth,H=palco.clientHeight;
+  Z.z=Math.max(1,Math.min(4,Z.z));Z.x=Math.min(0,Math.max(W*(1-Z.z),Z.x));Z.y=Math.min(0,Math.max(H*(1-Z.z),Z.y));
+  zoomEl.classList.toggle('suave',!!suave);zoomEl.style.transform=`translate3d(${Z.x.toFixed(1)}px,${Z.y.toFixed(1)}px,0) scale(${Z.z.toFixed(3)})`;
+  palco.style.setProperty('--z',Z.z);palco.classList.toggle('zoom',Z.z>1.01);
+  $('#sim-zoom-1').hidden=Z.z<=1.01;$('#sim-zoom-ctl [data-z="-1"]').disabled=Z.z<=1.01;$('#sim-zoom-ctl [data-z="1"]').disabled=Z.z>=3.99;
+  const L=larguraCm(),w=50/L*W*Z.z;$('#sim-regua').style.width=(w>160?20/L*W*Z.z:Math.max(10,w))+'px';$('#sim-regua-txt').textContent=w>160?'20 cm':'50 cm'}
+function zoomEm(nz,px,py,suave){nz=Math.max(1,Math.min(4,nz));const k=nz/Z.z;Z.x=px-(px-Z.x)*k;Z.y=py-(py-Z.y)*k;Z.z=nz;poeZoom(suave)}
+function zeraZoom(){Z.z=1;Z.x=0;Z.y=0;poeZoom(true)}
+$('#sim-zoom-ctl').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const d=+b.dataset.z;
+  if(!d)return zeraZoom();const it=itens[sel],W=palco.clientWidth,H=palco.clientHeight;
+  /* aproxima na peça marcada; sem peça marcada, no centro */
+  const px=it?Z.x+it.x/100*W*Z.z:W/2,py=it?Z.y+it.y/100*H*Z.z:H/2;zoomEm(Z.z*(d>0?1.5:1/1.5),px,py,true)});
+$('#sim-zoom-ctl').addEventListener('pointerdown',e=>e.stopPropagation());
+{const dedos=new Map();let pin=null,pan=null;
+ palco.addEventListener('pointerdown',e=>{if(e.target.closest('.sim-intro,.sim-zoom-ctl'))return;dedos.set(e.pointerId,[e.clientX,e.clientY]);
+   if(dedos.size===2){arr=null;pan=null;const [a,b]=[...dedos.values()];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:Z.z}}
+   else if(dedos.size===1&&!e.target.closest('.sim-peca')&&Z.z>1.01){pan={id:e.pointerId,x:e.clientX,y:e.clientY};try{palco.setPointerCapture(e.pointerId)}catch(_){}}},true);
+ palco.addEventListener('pointermove',e=>{if(!dedos.has(e.pointerId))return;dedos.set(e.pointerId,[e.clientX,e.clientY]);
+   if(pin&&dedos.size>=2){e.stopPropagation();const [a,b]=[...dedos.values()],r=palco.getBoundingClientRect();
+     zoomEm(pin.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pin.d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top)}
+   else if(pan&&e.pointerId===pan.id){Z.x+=e.clientX-pan.x;Z.y+=e.clientY-pan.y;pan.x=e.clientX;pan.y=e.clientY;poeZoom()}},true);
+ const fim=e=>{dedos.delete(e.pointerId);if(dedos.size<2)pin=null;if(pan&&e.pointerId===pan.id)pan=null};
+ palco.addEventListener('pointerup',fim,true);palco.addEventListener('pointercancel',fim,true);
+ palco.addEventListener('dblclick',e=>{if(e.target.closest('.sim-peca,.sim-zoom-ctl,.sim-intro'))return;const r=palco.getBoundingClientRect();
+   Z.z>1.01?zeraZoom():zoomEm(2,e.clientX-r.left,e.clientY-r.top,true)});}
 /* arrastar */
 let arr=null;
 const marca=()=>pecasEl.querySelectorAll('.sim-peca').forEach((b,k)=>b.classList.toggle('sel',k===sel));
 pecasEl.addEventListener('pointerdown',e=>{const el=e.target.closest('.sim-peca');if(!el)return;const h=e.target.closest('[data-h]');
   if(h&&h.dataset.h==='x')return; /* o X remove no clique */
   e.preventDefault();sel=+el.dataset.i;marca();
-  const it=itens[sel],r=palco.getBoundingClientRect(),cx=r.left+it.x/100*r.width,cy=r.top+it.y/100*r.height;
+  const it=itens[sel],r=zoomEl.getBoundingClientRect(),cx=r.left+it.x/100*r.width,cy=r.top+it.y/100*r.height;
   arr={id:e.pointerId,el,tipo:h?h.dataset.h:'move',dx:e.clientX-cx,dy:e.clientY-cy,cx,cy,
     d0:Math.hypot(e.clientX-cx,e.clientY-cy)||1,cm0:it.cm,a0:Math.atan2(e.clientY-cy,e.clientX-cx),r0:it.rot};
   el.setPointerCapture(e.pointerId);tam.value=it.cm;$('#sim-tam-out').textContent=it.cm+' cm';rot.value=it.rot;$('#sim-rot-out').textContent=it.rot+'°';dica.classList.add('some')});
-pecasEl.addEventListener('pointermove',e=>{if(!arr||e.pointerId!==arr.id)return;const r=palco.getBoundingClientRect(),it=itens[sel];if(!it)return;
+pecasEl.addEventListener('pointermove',e=>{if(!arr||e.pointerId!==arr.id)return;const r=zoomEl.getBoundingClientRect(),it=itens[sel];if(!it)return;
   if(arr.tipo==='esc'){const d=Math.hypot(e.clientX-arr.cx,e.clientY-arr.cy);tam.value=Math.round(Math.max(+tam.min,Math.min(+tam.max,arr.cm0*d/arr.d0)));tam.oninput();return}
   if(arr.tipo==='gira'){let g=arr.r0+(Math.atan2(e.clientY-arr.cy,e.clientX-arr.cx)-arr.a0)*180/Math.PI;g=((g+180)%360+360)%360-180;if(Math.abs(g)<4)g=0;rot.value=Math.round(g);rot.oninput();return}
   it.x=Math.max(0,Math.min(100,(e.clientX-arr.dx-r.left)/r.width*100));it.y=Math.max(0,Math.min(100,(e.clientY-arr.dy-r.top)/r.height*100));
