@@ -32,13 +32,25 @@ body {
 
 /* Cabeçalho */
 .top {
-  background: var(--navy);
+  position: relative;
+  background: var(--brand, var(--navy));
   color: #fff;
   padding: 22px 20px 64px;
   text-align: center;
 }
 .brand { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
 .brand .logo { height: 58px; width: 194px; display: block; overflow: visible; }
+
+/* Marca da imobiliária */
+.top.imob-top { padding-top: 46px; }
+.imob { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.imob-n { font-family: "Montserrat", "Poppins", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: .14em; margin-right: -.14em; text-transform: uppercase; }
+.imob-s { font-family: "Montserrat", "Poppins", sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .42em; margin-right: -.42em; text-transform: uppercase; margin-top: 8px; opacity: .85; }
+.imob-logo { max-height: 56px; max-width: 220px; display: block; }
+
+/* Selo Avanço no canto */
+.parceiro { position: absolute; top: 12px; right: 14px; display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.78); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.parceiro .logo { height: 24px; width: 80px; display: block; overflow: visible; }
 .wordmark { line-height: 1; }
 .wordmark .w1 { font-weight: 600; font-size: 24px; letter-spacing: .32em; margin-right: -.32em; display: block; }
 .wordmark .w2 { font-weight: 300; font-size: 10.5px; letter-spacing: .52em; margin-right: -.52em; display: block; margin-top: 6px; color: #c9d1d8; }
@@ -46,6 +58,8 @@ body {
 
 /* Conteúdo */
 main {
+  position: relative;
+  z-index: 1;
   flex: 1;
   width: 100%;
   max-width: 520px;
@@ -83,8 +97,8 @@ p { margin: 0 0 12px; }
 .actions { display: grid; gap: 10px; margin-top: 22px; }
 .btn {
   appearance: none;
-  border: 1px solid var(--navy);
-  background: var(--navy);
+  border: 1px solid var(--brand, var(--navy));
+  background: var(--brand, var(--navy));
   color: #fff;
   font: inherit;
   font-weight: 500;
@@ -97,9 +111,10 @@ p { margin: 0 0 12px; }
   width: 100%;
   transition: background .15s ease, color .15s ease, transform .1s ease;
 }
-.btn:hover { background: var(--navy-2); }
+.btn:hover { filter: brightness(1.12); }
 .btn:active { transform: scale(.99); }
-.btn.ghost { background: #fff; color: var(--navy); }
+.btn.ghost { background: #fff; color: var(--brand, var(--navy)); }
+.btn.ghost:hover { filter: none; }
 .btn.ghost:hover { background: #f1f3f5; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
 .link-btn { background: none; border: 0; padding: 8px 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
@@ -114,8 +129,8 @@ p { margin: 0 0 12px; }
   transition: border-color .15s ease, background .15s ease;
 }
 .reason:hover { border-color: #c3c9cf; }
-.reason input { accent-color: var(--navy); width: 18px; height: 18px; margin: 0; }
-.reason:has(input:checked) { border-color: var(--navy); background: #f4f6f8; }
+.reason input { accent-color: var(--brand, var(--navy)); width: 18px; height: 18px; margin: 0; }
+.reason:has(input:checked) { border-color: var(--brand, var(--navy)); background: #f4f6f8; }
 
 label.field { display: block; font-size: 13px; font-weight: 500; margin: 14px 0 6px; }
 input[type="text"], input[type="tel"], input[type="date"], input[type="time"], textarea, select {
@@ -155,7 +170,10 @@ footer {
 footer a { color: inherit; }
 
 /* Gerador */
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0 12px; }
+.grid2 > div { min-width: 0; }
+input[type="date"], input[type="time"] { min-width: 0; -webkit-appearance: none; appearance: none; min-height: 48px; }
+select { min-height: 48px; }
 .out {
   background: #f4f6f8;
   border: 1px dashed #c3c9cf;

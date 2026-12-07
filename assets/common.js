@@ -81,5 +81,54 @@
     return String(n || "").trim().split(/\s+/)[0] || "";
   }
 
-  global.Avanco = { encode, decode, onlyDigits, waNumber, relativeDay, longDate, shortDate, fmtTime, firstName };
+
+  // ---- Marca da imobiliária (topo da página do cliente) ----
+  function marca(v) {
+    const C = global.CONFIG || {};
+    const lista = C.IMOBILIARIAS || [];
+    const m = lista.find((x) => x.id === v.b);
+    if (m) return m;
+    const aut = C.AUTONOMO || { cor: "#1a2632", sub: "Corretor de imóveis" };
+    return { id: "autonomo", nome: v.bn || v.c || "Corretor", sub: aut.sub, cor: aut.cor };
+  }
+
+  function marcaHTML(m) {
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    if (m.logo) return `<img class="imob-logo" src="${esc(m.logo)}" alt="${esc(m.nome)}">`;
+    return `<span class="imob"><span class="imob-n">${esc(m.nome)}</span>${m.sub ? `<span class="imob-s">${esc(m.sub)}</span>` : ""}</span>`;
+  }
+
+  function aplicarMarca(m) {
+    document.documentElement.style.setProperty("--brand", m.cor || "#1a2632");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", m.cor || "#1a2632");
+  }
+
+  // ---- Planilha (Google Apps Script) ----
+  function enviarPlanilha(dados) {
+    const url = (global.CONFIG || {}).SCRIPT_URL;
+    if (!url) return Promise.resolve(false);
+    return fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(dados)
+    }).then(() => true, () => false);
+  }
+
+  function novoId() {
+    const a = "abcdefghjkmnpqrstuvwxyz23456789";
+    let s = "";
+    const r = (global.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(8)) : Array.from({ length: 8 }, () => Math.random() * 256);
+    for (let i = 0; i < 8; i++) s += a[Math.floor(r[i]) % a.length];
+    return s;
+  }
+
+  function mapsUrl(q) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  }
+
+  global.Avanco = { encode, decode, onlyDigits, waNumber, relativeDay, longDate, shortDate, fmtTime, firstName,
+    marca, marcaHTML, aplicarMarca, enviarPlanilha, novoId, mapsUrl };
 })(window);

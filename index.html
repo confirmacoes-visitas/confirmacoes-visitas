@@ -2,22 +2,24 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1a2632">
   <meta name="robots" content="noindex">
-  <title>Confirmação de visita · Avanço Realizações</title>
-  <meta property="og:title" content="Confirme sua visita · Avanço Realizações">
+  <title>Confirmação de visita</title>
+  <meta property="og:title" content="Confirme sua visita">
   <meta property="og:description" content="Toque para confirmar sua visita ao empreendimento.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="top">
-    <span class="brand" aria-label="Avanço Realizações">
-      <svg class="logo" viewBox="0 0 194 58" role="img" aria-label="Avanço Realizações Imobiliárias"><image href="assets/simbolo.png" x="0" y="0" width="41" height="57"/><text x="194" y="15" text-anchor="end" letter-spacing="0.5" font-family="Montserrat, Poppins, sans-serif" font-weight="600" font-size="5.9" fill="#fff">REALIZAÇÕES IMOBILIÁRIAS</text><text x="56" y="43" textLength="137" lengthAdjust="spacing" font-family="Montserrat, Poppins, sans-serif" font-weight="600" font-size="30" fill="#fff">AVANÇO</text></svg>
-    </span>
+  <header class="top imob-top">
+    <div class="parceiro" aria-label="Empreendimento Avanço Realizações">
+      <span>Empreendimento</span>
+      <svg class="logo" viewBox="0 0 194 58" aria-hidden="true"><image href="assets/simbolo.png" x="0" y="0" width="41" height="57"/><text x="194" y="15" text-anchor="end" letter-spacing="0.5" font-family="Montserrat, Poppins, sans-serif" font-weight="600" font-size="5.9" fill="#fff">REALIZAÇÕES IMOBILIÁRIAS</text><text x="56" y="43" textLength="137" lengthAdjust="spacing" font-family="Montserrat, Poppins, sans-serif" font-weight="600" font-size="30" fill="#fff">AVANÇO</text></svg>
+    </div>
+    <span class="brand" id="brand"></span>
   </header>
 
   <main>
@@ -70,7 +72,7 @@
       <h1 id="done-title"></h1>
       <p class="lead" id="done-text"></p>
       <div class="actions">
-        <a class="btn" id="btn-wa" href="#" target="_blank" rel="noopener">Enviar resposta pelo WhatsApp</a>
+        <a class="btn" id="btn-wa" href="#" target="_blank" rel="noopener">Avisar o corretor no WhatsApp</a>
         <a class="btn ghost hidden" id="btn-maps" href="#" target="_blank" rel="noopener">Ver como chegar</a>
         <button class="link-btn" type="button" id="btn-change">Alterar minha resposta</button>
       </div>
@@ -83,10 +85,9 @@
     </section>
   </main>
 
-  <footer>
-    Avanço Realizações · Mais de 45 anos realizando sonhos no Rio de Janeiro
-  </footer>
+  <footer id="rodape"></footer>
 
+  <script src="assets/config.js"></script>
   <script src="assets/common.js"></script>
   <script>
   (function () {
@@ -97,43 +98,48 @@
     const ICONS = {
       cal: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
       pin: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
-      bld: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5l8-2v18M12 8h8v13M8 8h0M8 12h0M8 16h0M16 12h0M16 16h0"/><path d="M2 21h20"/></svg>',
+      bld: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5l8-2v18M12 8h8v13"/><path d="M2 21h20"/></svg>',
       usr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
       ok: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
       no: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
     };
-
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    // Lê os dados do link: ?v=<base64url>
+    // Dados da visita vêm no link: ?v=<base64url>
     const params = new URLSearchParams(location.search);
-    const v = A.decode(params.get("v") || "");
+    const raw = params.get("v") || "";
+    const v = A.decode(raw);
+
+    // Marca da imobiliária do corretor
+    const mk = A.marca(v || {});
+    A.aplicarMarca(mk);
+    $("brand").innerHTML = A.marcaHTML(mk);
+    $("brand").setAttribute("aria-label", mk.nome);
+    $("rodape").textContent = `${mk.nome}${mk.id === "autonomo" ? "" : " " + (mk.sub || "")} · Empreendimento Avanço Realizações`;
+
     if (!v || !v.e || !v.d) { show("step-invalid"); return; }
 
     const nome = A.firstName(v.n);
-    const quando = A.relativeDay(v.d);          // hoje / amanhã / sábado
+    const quando = A.relativeDay(v.d);
     const hora = A.fmtTime(v.h);
     const corretor = A.firstName(v.c);
     const wa = A.waNumber(v.w);
-    const storeKey = "avanco-resp-" + (params.get("v") || "").slice(0, 60);
+    const storeKey = "visita-resp-" + (v.i || raw.slice(0, 60));
+    const mapsLink = v.l ? A.mapsUrl(v.m || v.l) : "";
+    const empTxt = v.e + (v.u ? " · " + v.u : "");
 
-    // Passo 1
     $("ask-title").textContent = nome ? `Olá, ${nome}! Podemos confirmar sua visita?` : "Olá! Podemos confirmar sua visita?";
-    $("ask-sub").textContent = `Sua visita ao ${v.e} está marcada para ${quando}${hora ? " às " + hora : ""}.`;
+    $("ask-sub").textContent = `Sua visita ao ${empTxt} está marcada para ${quando}${hora ? " às " + hora : ""}.`;
 
     const rows = [
-      [ICONS.bld, "Empreendimento", esc(v.e)],
-      [ICONS.cal, "Data e horário", esc(cap(A.longDate(v.d))) + (hora ? " · " + esc(hora) : "")],
+      [ICONS.bld, "Empreendimento", esc(empTxt)],
+      [ICONS.cal, "Data e horário", esc(cap(A.longDate(v.d))) + (hora ? " · " + esc(hora) : "")]
     ];
-    if (v.l) {
-      const maps = v.m || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v.l);
-      rows.push([ICONS.pin, "Endereço", `<a href="${esc(maps)}" target="_blank" rel="noopener">${esc(v.l)}</a>`]);
-    }
-    if (v.c) rows.push([ICONS.usr, "Seu corretor", esc(v.c)]);
+    if (v.l) rows.push([ICONS.pin, "Local", `<a href="${esc(mapsLink)}" target="_blank" rel="noopener">${esc(v.l)}</a>`]);
+    if (v.c) rows.push([ICONS.usr, "Seu corretor", esc(v.c) + (mk.id !== "autonomo" ? " · " + esc(mk.nome) : "")]);
     $("details").innerHTML = rows.map(([ic, k, val]) =>
       `<li><span class="ic">${ic}</span><span><span class="k">${k}</span><span class="v">${val}</span></span></li>`).join("");
 
-    // Resposta já dada antes neste aparelho?
     const prev = safeGet(storeKey);
     if (prev) renderDone(prev, false); else show("step-ask");
 
@@ -159,14 +165,25 @@
     });
 
     function respond(resp) {
+      resp.em = new Date().toISOString();
       safeSet(storeKey, resp);
+      // Grava na planilha (status da visita)
+      A.enviarPlanilha({
+        acao: "responder",
+        id: v.i || "",
+        status: resp.ok ? "Confirmado" : "Não vai",
+        motivo: resp.motivo || "",
+        novoHorario: resp.nova || "",
+        comentario: resp.obs || "",
+        visita: v
+      });
       renderDone(resp, true);
     }
 
     function message(resp) {
       const quem = v.n ? v.n.trim() : "cliente";
       const saud = corretor ? `Olá, ${corretor}! ` : "Olá! ";
-      const visita = `visita ao *${v.e}* (${A.shortDate(v.d)}${hora ? " às " + hora : ""})`;
+      const visita = `visita ao *${empTxt}* (${A.shortDate(v.d)}${hora ? " às " + hora : ""})`;
       if (resp.ok) return `${saud}Aqui é ${quem}. ✅ Confirmo minha ${visita}. Até lá!`;
       let t = `${saud}Aqui é ${quem}. ❌ Não poderei comparecer à ${visita}.\n\n*Motivo:* ${resp.motivo}`;
       if (resp.nova) t += `\n*Prefiro remarcar para:* ${resp.nova}`;
@@ -195,18 +212,15 @@
         const url = "https://wa.me/" + wa + "?text=" + encodeURIComponent(message(resp));
         btnWa.href = url;
         btnWa.classList.remove("hidden");
-        btnWa.textContent = fresh ? "Enviar resposta pelo WhatsApp" : "Reenviar resposta pelo WhatsApp";
-        // Abre o WhatsApp já com a mensagem pronta (o clique do usuário permite abrir a janela).
+        btnWa.textContent = fresh ? `Avisar ${corretor || "o corretor"} no WhatsApp` : `Reenviar para ${corretor || "o corretor"} no WhatsApp`;
         if (fresh) window.open(url, "_blank", "noopener");
       } else {
         btnWa.classList.add("hidden");
       }
 
       const btnMaps = $("btn-maps");
-      if (resp.ok && v.l) {
-        btnMaps.href = v.m || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v.l);
-        btnMaps.classList.remove("hidden");
-      } else btnMaps.classList.add("hidden");
+      if (resp.ok && mapsLink) { btnMaps.href = mapsLink; btnMaps.classList.remove("hidden"); }
+      else btnMaps.classList.add("hidden");
 
       show("step-done");
     }
