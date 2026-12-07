@@ -321,6 +321,8 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .sim-fundo img{object-fit:fill}
 .sim-fundo{transition:opacity .5s var(--ease-out)}
 .sim-fundo.troca{opacity:0}
+.planos-nota{max-width:var(--largura,1180px);margin:1.4rem auto 0;padding:0 1.25rem;font-size:.86rem;line-height:1.5;color:var(--cinza);text-align:center}
+.preco small{font-size:.42em;font-weight:400;letter-spacing:0;opacity:.75}
 .sim-zoom{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 .sim-zoom.suave{transition:transform .35s var(--ease-out)}
 .sim-palco.zoom{cursor:grab}
@@ -1230,25 +1232,26 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
       <div class="plano rv tilt">
         <span class="tag">Para conhecer</span>
         <h3>Aula experimental</h3>
-        <div class="preco">R$ — <span class="conf">a confirmar</span></div>
-        <ul><li>Um encontro de 2h numa turma com vaga</li><li>Material e queima inclusos <span class="conf">a confirmar</span></li><li>Ideal para sentir o barro pela primeira vez</li></ul>
+        <div class="preco">R$ 170</div>
+        <ul><li>Você aprende duas técnicas de modelagem e faz duas peças</li><li>1 kg de argila incluso</li><li>Peças prontas para retirada em até 20 dias</li></ul>
         <div class="plano-acoes"><button class="btn claro" onclick="abrirAgendamento(null,'experimental')">Agendar</button><button class="ver-aula" data-aula="experimental">Como é a aula <span class="seta">→</span></button></div>
       </div>
       <div class="plano destaque rv tilt" style="--d:120ms">
         <span class="tag">Mais escolhido</span>
         <h3>Turma fixa · 1x por semana</h3>
-        <div class="preco">R$ — <span class="conf">a confirmar</span></div>
-        <ul><li>Mensalidade com vaga garantida no seu horário</li><li>Acompanhamento individual</li><li>Todos os níveis</li></ul>
+        <div class="preco">R$ 480 <small>por mês</small></div>
+        <ul><li>Uma aula de 2h por semana, no seu horário fixo</li><li>Esmaltação e queima de biscoito das peças de aula inclusas</li><li>1 reposição por mês</li></ul>
         <div class="plano-acoes"><a class="btn" href="#horarios">Escolher horário</a><button class="ver-aula" data-aula="fixa1">Como funciona <span class="seta">→</span></button></div>
       </div>
       <div class="plano rv tilt" style="--d:240ms">
         <span class="tag">Para evoluir</span>
         <h3>Turma fixa · 2x por semana</h3>
-        <div class="preco">R$ — <span class="conf">a confirmar</span></div>
-        <ul><li>Para quem quer avançar mais rápido</li><li>Dois horários fixos na semana</li><li>Existe essa opção? <span class="conf">a confirmar</span></li></ul>
+        <div class="preco">R$ 960 <small>por mês</small></div>
+        <ul><li>Para quem quer avançar mais rápido</li><li>Dois horários fixos na semana</li><li>6 kg de queima inclusos</li></ul>
         <div class="plano-acoes"><a class="btn claro" href="#horarios">Escolher horários</a><button class="ver-aula" data-aula="fixa2">Como funciona <span class="seta">→</span></button></div>
       </div>
     </div>
+    <p class="planos-nota rv">Na turma fixa, argila e queimas são cobradas à parte: a queima de biscoito das peças feitas em aula já está inclusa e a queima de esmalte custa R$ 35 por kg.</p>
 
     <div class="horarios-caixa rv" id="horarios">
       <div class="quadro-topo">
@@ -1261,7 +1264,7 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
       <div class="legenda">
         <span><i style="background:#7fae67"></i>Com vaga: toque para agendar</span>
         <span><i style="background:var(--terracota)"></i>Sem vaga: entre na lista de espera</span>
-        <span class="conf">vagas atualizadas em 26/out</span>
+        <span class="conf">vagas atualizadas em 7/dez</span>
       </div>
       <div class="dias-abas" id="dias-abas" role="tablist" aria-label="Dia da semana"></div>
       <div class="quadro" id="quadro"></div>
@@ -1412,9 +1415,9 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
             <table class="horarios-func" id="tabela-horarios">
               <tr class="fechado" data-d="1"><td>Segunda</td><td>Fechado</td></tr>
               <tr data-d="2"><td>Terça</td><td>9h às 20h</td></tr>
-              <tr data-d="3"><td>Quarta</td><td>9h às 16h30 <span class="conf">a confirmar</span></td></tr>
+              <tr data-d="3"><td>Quarta</td><td>9h às 16h30</td></tr>
               <tr data-d="4"><td>Quinta</td><td>9h às 20h</td></tr>
-              <tr data-d="5"><td>Sexta</td><td>9h às 17h <span class="conf">a confirmar</span></td></tr>
+              <tr data-d="5"><td>Sexta</td><td>9h às 17h</td></tr>
               <tr data-d="6"><td>Sábado</td><td>9h às 13h30</td></tr>
               <tr class="fechado" data-d="0"><td>Domingo</td><td>Fechado</td></tr>
             </table>
@@ -1645,10 +1648,10 @@ const AULAS={
   txt:'Um encontro para sentir o barro pela primeira vez, numa turma de verdade, com a professora do seu lado o tempo todo. Não precisa saber nada.',
   roteiro:[['0 min','Boas-vindas','Um café, uma conversa rápida e um avental. Você conhece o ateliê e a turma.'],
    ['15 min','O barro e as ferramentas','Como amassar, como molhar, o que cada ferramenta faz.'],
-   ['30 min','Mão na massa','Você modela a sua primeira peça, uma tigela ou um potinho, com beliscão ou placas.'],
+   ['30 min','Mão na massa','Você aprende duas técnicas de modelagem e faz duas peças.'],
    ['1h30','Acabamento','Alisar com esponja, acertar a borda e assinar a peça.'],
-   ['2h','E depois?','A peça fica no estúdio para secar e ir ao forno. Você volta para buscar. <span class="conf">prazo a confirmar</span>']],
-  inclui:['Barro e ferramentas','Avental','Queima da peça <span class="conf">a confirmar</span>'],
+   ['2h','E depois?','As peças ficam no estúdio para secar e ir ao forno. Em até 20 dias elas ficam prontas para você retirar.']],
+  inclui:['1 kg de argila','Ferramentas e avental','Peças prontas em até 20 dias'],
   levar:['Roupa que pode sujar','Unhas curtas ajudam','Cabelo preso'],
   acao:['Agendar experimental',()=>abrirAgendamento(null,'experimental')]},
  fixa1:{capa:'img/aulas/aula-bancada-1.jpg',tag:'Turma fixa · 1x por semana',nome:'Como funciona a turma',
@@ -1657,15 +1660,15 @@ const AULAS={
    ['Mês 2','Forma e acabamento','Peças maiores, alças, bordas e um acabamento caprichado.'],
    ['Mês 3','Cor','Pintura à mão, engobes e esmaltação das suas peças.'],
    ['Depois','A sua linguagem','Texturas como o craterado, peças grandes e projetos autorais.']],
-  inclui:['Aula de 2h por semana','Acompanhamento individual','Barro e queimas <span class="conf">a confirmar</span>'],
+  inclui:['Aula de 2h por semana','Esmaltação','Queima de biscoito das peças de aula','1 reposição por mês'],
   levar:['Roupa que pode sujar','Um caderninho de ideias','Referências do que quer fazer'],
   acao:['Escolher horário',()=>location.hash='#horarios']},
  fixa2:{capa:'img/processo/modelagem-bancada.jpg',tag:'Turma fixa · 2x por semana',nome:'Duas aulas por semana',
-  txt:'O mesmo acompanhamento da turma fixa, em dois horários na semana. Dá para seguir as peças entre uma etapa e outra sem esperar a semana seguinte, e a evolução é mais rápida. <span class="conf">existe essa opção? a confirmar</span>',
+  txt:'O mesmo acompanhamento da turma fixa, em dois horários na semana. Dá para seguir as peças entre uma etapa e outra sem esperar a semana seguinte, e a evolução é mais rápida. A mensalidade é de R$ 960 e já inclui 6 kg de queima.',
   roteiro:[['Aula A','Construir','Modelagem e montagem das peças novas.'],
    ['Aula B','Refinar','Acabamento, retoques e esmaltação das peças que já secaram.'],
    ['Toda semana','Ciclo contínuo','Sempre tem peça saindo do forno.']],
-  inclui:['Duas aulas de 2h por semana','Acompanhamento individual','Barro e queimas <span class="conf">a confirmar</span>'],
+  inclui:['Duas aulas de 2h por semana','Esmaltação','6 kg de queima'],
   levar:['Roupa que pode sujar','Projetos maiores em mente'],
   acao:['Escolher horários',()=>location.hash='#horarios']},
 };
@@ -2326,7 +2329,7 @@ function passo(n){
   if(n===1){
     c.innerHTML=`<h3 id="modal-titulo">Como você quer começar?</h3>
       <p class="sub">${t?`Turma de <b>${t.dia}, ${t.hora}</b> com Prof. ${t.prof}.`:'Escolha o tipo e a turma.'} <button class="ver-aula" data-aula="experimental" style="margin-left:.3rem">Como é a aula?</button></p>
-      <div class="opcoes">${opc('experimental','Aula experimental','Um encontro de 2h para conhecer o estúdio. R$ — (a confirmar)')}${opc('matricula','Matrícula na turma fixa','Vaga garantida toda semana neste horário. Mensalidade R$ — (a confirmar)')}</div>
+      <div class="opcoes">${opc('experimental','Aula experimental','Um encontro de 2h para conhecer o estúdio. R$ 170, com 1 kg de argila.')}${opc('matricula','Matrícula na turma fixa','Vaga garantida toda semana neste horário. Mensalidade de R$ 480.')}</div>
       ${t?'':`<label>Turma<select id="sel-turma">${livres.map(x=>`<option value="${x.id}">${x.dia} · ${x.hora} · Prof. ${x.prof.split(' ')[0]}</option>`).join('')}</select></label>`}
       <div class="nav-modal"><span></span><button class="btn terra" id="avancar" ${ag.tipo?'':'disabled'} onclick="${t?'':`ag.turmaId=document.getElementById('sel-turma').value;`}passo(2)">Continuar</button></div>`;
     c.querySelectorAll('.opcao').forEach(b=>b.onclick=()=>{ag.tipo=b.dataset.v;c.querySelectorAll('.opcao').forEach(o=>o.classList.toggle('sel',o===b));$('#avancar').disabled=false});
@@ -2347,8 +2350,8 @@ function passo(n){
   }
   if(n===3){
     c.innerHTML=`<h3 id="modal-titulo">Pagamento</h3>
-      <p class="sub">Escolha como prefere pagar. <span class="conf">valores e meios a confirmar</span></p>
-      <div class="resumo"><div><span>${nomeTipo[ag.tipo]}</span><b>${t.dia}, ${t.hora}</b></div><div><span>Data</span><b>${ag.data}</b></div><div><span>Com</span><b>${t.prof}</b></div><div><span>Valor</span><b>R$ — a confirmar</b></div></div>
+      <p class="sub">Escolha como prefere pagar. <span class="conf">meios de pagamento a confirmar</span></p>
+      <div class="resumo"><div><span>${nomeTipo[ag.tipo]}</span><b>${t.dia}, ${t.hora}</b></div><div><span>Data</span><b>${ag.data}</b></div><div><span>Com</span><b>${t.prof}</b></div><div><span>Valor</span><b>${ag.tipo==='experimental'?'R$ 170':'R$ 480 por mês'}</b></div></div>
       <div class="opcoes">${opc('estudio','Pagar no estúdio','Pix, cartão ou dinheiro no dia. Se tiver um imprevisto, é só avisar.',ag.pagamento)}${opc('pix','Pix agora','Vaga confirmada na hora.',ag.pagamento)}${opc('cartao','Cartão de crédito','Pagamento seguro pelo site.',ag.pagamento)}</div>
       <div id="detalhe-pag"></div>
       <div class="nav-modal"><button class="btn claro" onclick="passo(2)">Voltar</button><button class="btn terra" onclick="salvar();passo(4)">Confirmar agendamento</button></div>`;
