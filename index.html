@@ -31,14 +31,14 @@ button{font:inherit;color:inherit}
 .wrap{width:min(1240px,92vw);margin:0 auto}
 h1,h2,h3,.num-g,.preco,.codigo,.turma .hora{font-variant-numeric:lining-nums}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;color:var(--oliva);letter-spacing:-.01em}
-h2{font-size:clamp(2.5rem,5.6vw,4.6rem)}
+h2{font-size:clamp(2.2rem,4.6vw,3.8rem)}
 h2 em,h1 em{font-style:italic;color:var(--terracota);font-weight:400}
 .eyebrow{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--terracota);font-weight:500;display:flex;align-items:center;gap:.9rem;margin-bottom:1.2rem}
 .eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
 .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--cinza);max-width:36em}
-section{padding:clamp(5rem,10vw,8.5rem) 0;position:relative}
-.cab{display:grid;grid-template-columns:auto 1fr;gap:clamp(1rem,3vw,3rem);align-items:end;margin-bottom:clamp(2.5rem,5vw,4rem)}
-.cab .num-g{font-family:var(--serif);font-size:clamp(4rem,9vw,8rem);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--barro);font-weight:400}
+section{padding:clamp(3.5rem,7vw,6rem) 0;position:relative}
+.cab{display:grid;grid-template-columns:auto 1fr;gap:clamp(1rem,3vw,3rem);align-items:end;margin-bottom:clamp(1.8rem,3.5vw,2.8rem)}
+.cab .num-g{font-family:var(--serif);font-size:clamp(3.2rem,6.5vw,6rem);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--barro);font-weight:400}
 .cab-lado{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
 @media(max-width:700px){.cab{grid-template-columns:1fr}.cab .num-g{font-size:3.4rem}}
 /* grão */
@@ -102,7 +102,7 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .gaveta .rodape-g{margin-top:auto;display:flex;gap:.8rem;flex-wrap:wrap;font-size:.9rem}
 /* ===== HERO ===== */
 .hero{padding:0 0 0;margin-top:-78px}
-.hero-palco{position:relative;height:max(640px,100svh);padding:90px clamp(10px,1.4vw,18px) clamp(10px,1.4vw,18px)}
+.hero-palco{position:relative;height:max(600px,92svh);padding:90px clamp(10px,1.4vw,18px) clamp(10px,1.4vw,18px)}
 .hero-card{position:relative;height:100%;border-radius:clamp(18px,2.4vw,34px);overflow:hidden;background:#3a352b;isolation:isolate}
 .hero-slides{position:absolute;inset:0}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
@@ -183,7 +183,7 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .js .rv-img.vis img{transform:scale(1)}
 /* ===== ESTÚDIO ===== */
 .estudio-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
-.colagem{position:relative;height:clamp(460px,48vw,640px)}
+.colagem{position:relative;height:clamp(400px,40vw,540px)}
 .colagem .midia{position:absolute}
 .colagem .c1{left:0;top:0;width:64%;height:78%}
 .colagem .c2{right:0;top:12%;width:42%;height:46%}
@@ -216,7 +216,7 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .tec-item.ativo .seta{opacity:1;transform:none}
 @media(hover:hover){.tec-item:hover{color:var(--branco)}}
 .tec-palco{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:stretch}
-.tec-midia{aspect-ratio:4/5;border-radius:var(--raio);background:#3b372b}
+.tec-midia{aspect-ratio:4/4.4;border-radius:var(--raio);background:#3b372b}
 .tec-midia>*{transition:opacity .6s var(--ease-out),transform 1.2s var(--ease-out)}
 .tec-midia .sai{opacity:0;transform:scale(1.06)}
 .tec-info{display:flex;flex-direction:column;justify-content:center;gap:1rem}
@@ -247,15 +247,15 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .etapa span{font-size:.88rem;color:#c9c0b0;display:block}
 @media(max-width:900px){.etapas{grid-template-columns:1fr 1fr;gap:2rem 1rem}.etapas::before,.etapas::after{display:none}}
 /* ===== ANTES E DEPOIS ===== */
-.ad-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.ad-tabs{display:grid;gap:.7rem;margin:2rem 0}
+.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.ad-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.6rem 0 0}
 .ad-tab{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;text-align:left;padding:.9rem 1rem;border-radius:16px;border:1px solid var(--linha);background:rgba(255,255,255,.4);cursor:pointer;transition:background .3s,border-color .3s,transform .3s var(--ease-out)}
-.ad-tab img{width:54px;height:54px;border-radius:12px;object-fit:cover}
+.ad-tab img{width:44px;height:44px;border-radius:12px;object-fit:cover}
 .ad-tab b{display:block;font-weight:500}
 .ad-tab small{color:var(--cinza)}
 .ad-tab.ativo{background:var(--branco);border-color:var(--oliva);box-shadow:0 14px 30px -20px rgba(46,42,34,.5)}
 @media(hover:hover){.ad-tab:hover{transform:translateX(4px)}}
-.comparar{position:relative;aspect-ratio:4/5;border-radius:var(--raio);overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;background:var(--creme-2);box-shadow:0 40px 80px -40px rgba(46,42,34,.55)}
+.comparar{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;margin-left:auto;border-radius:var(--raio);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;background:var(--creme-2);box-shadow:0 40px 80px -40px rgba(46,42,34,.55)}
 .comparar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .comparar .antes{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
 .comparar .rotulo{position:absolute;top:1rem;z-index:3;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(46,42,34,.6);color:#fff;padding:.4em .9em;border-radius:99px;backdrop-filter:blur(6px)}
@@ -263,7 +263,10 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .comparar .divisor{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;z-index:2}
 .comparar .pega{position:absolute;top:50%;left:var(--x,50%);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;z-index:3;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3);color:var(--oliva);transition:transform .25s var(--ease-out)}
 .comparar.arrastando .pega{transform:scale(1.1)}
-.comparar input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;z-index:4}
+.comparar input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0}
+.comparar:has(input:focus-visible) .pega{outline:3px solid var(--terracota);outline-offset:3px}
+.comparar .dica-ad{position:absolute;left:50%;bottom:1rem;translate:-50% 0;z-index:3;font-size:.72rem;color:#fff;background:rgba(46,42,34,.6);padding:.4em .9em;border-radius:99px;backdrop-filter:blur(6px);pointer-events:none;transition:opacity .4s}
+.comparar.usou .dica-ad{opacity:0}
 .comparar .leg-ad{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:3;color:#fff;font-size:.85rem;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .ad-img-troca{transition:opacity .5s var(--ease-out)}
 @media(max-width:900px){.ad-grid{grid-template-columns:1fr}}
@@ -329,7 +332,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 /* ===== PROFESSORAS ===== */
 .profs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.5vw,2rem)}
 .prof{position:relative}
-.prof .vaga-foto{aspect-ratio:4/5;border-radius:var(--raio);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:
+.prof .vaga-foto{aspect-ratio:1/1;border-radius:var(--raio);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:
   radial-gradient(120% 80% at 20% 10%,#efe1cf 0%,transparent 60%),radial-gradient(90% 70% at 85% 90%,#cfa98a 0%,transparent 55%),linear-gradient(160deg,#e2cfba,#b98d6d)}
 .vaga-foto .mono{font-family:var(--serif);font-size:clamp(4rem,8vw,6.5rem);color:rgba(255,255,255,.85);font-style:italic;line-height:1;transition:transform .8s var(--ease-out)}
 .vaga-foto .etq{position:absolute;left:.8rem;right:.8rem;bottom:.8rem;font-size:.7rem;letter-spacing:.06em;background:rgba(46,42,34,.5);color:#fff;padding:.4rem .7rem;border-radius:10px;backdrop-filter:blur(4px)}
@@ -340,7 +343,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @media(max-width:520px){.profs{grid-template-columns:1fr}}
 /* ===== AULAS ===== */
 .planos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.plano{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:2.1rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);transform-style:preserve-3d}
+.plano{cursor:pointer;background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:1.8rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);transform-style:preserve-3d}
 @media(hover:hover){.plano:hover{box-shadow:0 30px 60px -36px rgba(46,42,34,.5)}}
 .plano h3{font-size:1.75rem}
 .plano .preco{font-family:var(--serif);font-size:2.4rem;color:var(--oliva);line-height:1}
@@ -358,6 +361,34 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .plano.destaque .btn::after{background:var(--tinta)}
 @media(hover:hover){.plano.destaque .btn:hover{color:#fff}}
 @media(max-width:900px){.planos{grid-template-columns:1fr}}
+.plano-acoes{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.ver-aula{background:none;border:0;border-bottom:1px solid currentColor;padding:.2em 0;cursor:pointer;font-size:.82rem;letter-spacing:.06em;color:var(--terracota)}
+.plano.destaque .ver-aula{color:#fff}
+@media(hover:hover){.ver-aula:hover .seta{transform:translateX(4px)}}
+/* explicação da aula */
+.aula-folha .rf-caixa{width:min(640px,100%);max-height:90vh;overflow:auto;padding:0}
+.af-capa{position:relative;height:200px;overflow:hidden;border-radius:26px 26px 0 0}
+.af-capa img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.af-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(30,26,20,.75))}
+.af-capa div{position:absolute;left:1.5rem;right:1.5rem;bottom:1.1rem;z-index:1;color:#fff}
+.af-capa small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#f0b48f}
+.af-capa h3{color:#fff;font-size:2.1rem}
+.af-corpo{padding:1.4rem 1.5rem 1.5rem}
+.af-corpo>p{color:var(--cinza)}
+.af-tit{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terracota);font-weight:500;margin:1.4rem 0 .8rem}
+.af-roteiro{list-style:none;position:relative;display:grid;gap:.9rem}
+.af-roteiro::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:1px;background:var(--areia)}
+.af-roteiro li{display:grid;grid-template-columns:44px 1fr;gap:.8rem;align-items:start;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .5s var(--ease-out)}
+.aula-folha.aberto .af-roteiro li{opacity:1;transform:none}
+.af-roteiro i{width:44px;height:44px;border-radius:50%;background:var(--branco);border:1px solid var(--areia);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.72rem;color:var(--terracota);font-weight:500;position:relative}
+.af-roteiro b{display:block;font-weight:500}
+.af-roteiro span{color:var(--cinza);font-size:.92rem}
+.af-duas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.af-box{background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:1rem 1.1rem;font-size:.92rem}
+.af-box ul{list-style:none;display:grid;gap:.35rem;color:var(--cinza)}
+.af-box li::before{content:"✦ ";color:var(--barro);font-size:.7rem}
+.af-acoes{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+@media(max-width:600px){.af-duas{grid-template-columns:1fr}.af-capa{border-radius:26px 26px 0 0;height:170px}}
 /* quadro de horários */
 .horarios-caixa{margin-top:clamp(3rem,6vw,5rem);background:var(--branco);border-radius:calc(var(--raio) + 6px);padding:clamp(1.2rem,3vw,2.4rem);border:1px solid var(--linha)}
 .quadro-topo{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
@@ -410,7 +441,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .cards-of{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .card-of{border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;background:#38332a;transition:transform .5s var(--ease-out)}
 @media(hover:hover){.card-of:hover{transform:translateY(-6px)}.card-of:hover .midia img{transform:scale(1.05)}}
-.card-of .midia{height:280px;border-radius:0}
+.card-of .midia{height:220px;border-radius:0}
 .card-of .midia img{object-position:center 25%;transition:transform 1s var(--ease-out)}
 .card-of .txt{padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
 .card-of h3{font-size:1.8rem}
@@ -445,7 +476,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oliva);b
 .contato-card .ic svg{width:20px;height:20px}
 .contato-card small{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza)}
 .contato-card b{font-weight:500;font-size:1rem;line-height:1.2}
-.mapa-bloco{position:relative;height:clamp(520px,70vh,720px);border-radius:calc(var(--raio) + 8px) calc(var(--raio) + 8px) 0 0;overflow:hidden;background:#e7ded2}
+.mapa-bloco{position:relative;height:clamp(480px,62vh,620px);border-radius:calc(var(--raio) + 8px) calc(var(--raio) + 8px) 0 0;overflow:hidden;background:#e7ded2}
 .mapa-bloco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.28) saturate(.85) contrast(.98)}
 .mapa-ativar{position:absolute;inset:0;z-index:2;background:transparent;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1.4rem}
 .mapa-ativar span{background:rgba(46,42,34,.75);color:#fff;font-size:.78rem;padding:.6em 1.2em;border-radius:99px;backdrop-filter:blur(6px)}
@@ -473,7 +504,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oliva);b
 .mapa-area{position:absolute;inset:0}
 /* rodapé */
 footer{background:var(--tinta);color:#bfb6a8;padding:clamp(3.5rem,7vw,5rem) 0 2rem;font-size:.92rem;overflow:hidden}
-.rodape-grande{font-family:var(--serif);font-size:clamp(4.5rem,17vw,15rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(217,199,179,.35);letter-spacing:.08em;text-align:center;margin-bottom:2.5rem;user-select:none}
+.rodape-grande{font-family:var(--serif);font-size:clamp(3.5rem,11vw,9rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(217,199,179,.35);letter-spacing:.08em;text-align:center;margin-bottom:2.5rem;user-select:none}
 .rodape-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:2rem}
 .rodape-grid h4{font-weight:500;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#f0b48f;margin-bottom:.8rem}
 .rodape-grid a{color:#e0d6c8;text-decoration:none;display:block;padding:.15rem 0}
@@ -736,16 +767,6 @@ footer .logo b{color:var(--areia)}
   <div class="corrida" aria-hidden="true"><div class="corrida-trilho" id="corrida"></div></div>
 </section>
 
-<!-- NÚMEROS -->
-<div class="numeros">
-  <div class="wrap">
-    <div class="numero rv"><b data-n="16">16</b><span>turmas por semana</span></div>
-    <div class="numero rv" style="--d:100ms"><b data-n="8">8</b><span>técnicas no caminho</span></div>
-    <div class="numero rv" style="--d:200ms"><b><span data-n="2">2</span>h</b><span>por aula</span></div>
-    <div class="numero rv" style="--d:300ms"><b><span data-n="100">100</span>%</b><span>feito à mão</span></div>
-  </div>
-</div>
-
 <!-- O ESTÚDIO -->
 <section id="estudio">
   <div class="wrap estudio-grid">
@@ -789,18 +810,6 @@ footer .logo b{color:var(--areia)}
       </div>
     </div>
 
-    <div class="processo">
-      <p class="eyebrow rv">Do barro à mesa</p>
-      <h3 class="rv">Como uma peça nasce no estúdio</h3>
-      <ol class="etapas" id="etapas">
-        <li class="etapa"><i>1</i><b>Preparar o barro</b><span>Amassar e tirar o ar para a peça não rachar.</span></li>
-        <li class="etapa"><i>2</i><b>Modelar</b><span>Beliscão, rolinhos ou placas: a forma nasce nas mãos.</span></li>
-        <li class="etapa"><i>3</i><b>Secar devagar</b><span>Alguns dias até o ponto de couro e depois seca total.</span></li>
-        <li class="etapa"><i>4</i><b>1ª queima</b><span>O biscoito: a peça fica firme e pronta para receber cor.</span></li>
-        <li class="etapa"><i>5</i><b>Pintar e esmaltar</b><span>Pigmentos, engobes e esmaltes, por banho ou pincel.</span></li>
-        <li class="etapa"><i>6</i><b>2ª queima</b><span>O esmalte vitrifica e a peça vai para casa.</span></li>
-      </ol>
-    </div>
   </div>
 </section>
 
@@ -810,7 +819,7 @@ footer .logo b{color:var(--areia)}
     <div>
       <p class="eyebrow rv">Antes e depois</p>
       <h2 class="rv" style="--d:80ms">Arraste e veja o barro <em>virar peça.</em></h2>
-      <p class="lead rv" style="--d:160ms">Etapas reais do estúdio, lado a lado. Nem sempre é a mesma peça nas duas fotos: é o caminho que cada uma percorre.</p>
+      <p class="lead rv" style="--d:160ms">Etapas reais do estúdio, lado a lado. Nem sempre é a mesma peça nas duas fotos.</p>
       <div class="ad-tabs" id="ad-tabs"></div>
     </div>
     <div class="comparar rv" id="comparar" style="--d:120ms">
@@ -819,6 +828,7 @@ footer .logo b{color:var(--areia)}
       <span class="rotulo r-antes" id="ad-r-antes">Antes</span>
       <span class="rotulo r-depois" id="ad-r-depois">Depois</span>
       <span class="divisor"></span>
+      <span class="dica-ad">Arraste para os lados</span>
       <span class="pega" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
       <input type="range" min="0" max="100" value="50" id="ad-range" aria-label="Comparar antes e depois">
     </div>
@@ -943,21 +953,21 @@ footer .logo b{color:var(--areia)}
         <h3>Aula experimental</h3>
         <div class="preco">R$ — <span class="conf">a confirmar</span></div>
         <ul><li>Um encontro de 2h numa turma com vaga</li><li>Material e queima inclusos <span class="conf">a confirmar</span></li><li>Ideal para sentir o barro pela primeira vez</li></ul>
-        <button class="btn claro" onclick="abrirAgendamento(null,'experimental')">Agendar experimental</button>
+        <div class="plano-acoes"><button class="btn claro" onclick="abrirAgendamento(null,'experimental')">Agendar</button><button class="ver-aula" data-aula="experimental">Como é a aula <span class="seta">→</span></button></div>
       </div>
       <div class="plano destaque rv tilt" style="--d:120ms">
         <span class="tag">Mais escolhido</span>
         <h3>Turma fixa · 1x por semana</h3>
         <div class="preco">R$ — <span class="conf">a confirmar</span></div>
         <ul><li>Mensalidade com vaga garantida no seu horário</li><li>Acompanhamento individual</li><li>Todos os níveis</li></ul>
-        <a class="btn" href="#horarios">Escolher horário</a>
+        <div class="plano-acoes"><a class="btn" href="#horarios">Escolher horário</a><button class="ver-aula" data-aula="fixa1">Como funciona <span class="seta">→</span></button></div>
       </div>
       <div class="plano rv tilt" style="--d:240ms">
         <span class="tag">Para evoluir</span>
         <h3>Turma fixa · 2x por semana</h3>
         <div class="preco">R$ — <span class="conf">a confirmar</span></div>
         <ul><li>Para quem quer avançar mais rápido</li><li>Dois horários fixos na semana</li><li>Existe essa opção? <span class="conf">a confirmar</span></li></ul>
-        <a class="btn claro" href="#horarios">Escolher horários</a>
+        <div class="plano-acoes"><a class="btn claro" href="#horarios">Escolher horários</a><button class="ver-aula" data-aula="fixa2">Como funciona <span class="seta">→</span></button></div>
       </div>
     </div>
 
@@ -1152,6 +1162,10 @@ footer .logo b{color:var(--areia)}
   </div>
 </div>
 
+<div class="rotas-folha aula-folha" id="aula-folha" role="dialog" aria-modal="true" aria-labelledby="af-titulo">
+  <div class="rf-caixa"><button class="rf-fechar" aria-label="Fechar" style="z-index:3;background:rgba(255,255,255,.85)">×</button><div id="af-conteudo"></div></div>
+</div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <div class="lb-midia" id="lb-midia"></div>
   <p class="lb-leg" id="lb-leg"></p>
@@ -1277,6 +1291,61 @@ if(FINO&&!REDUZ)$$('.tilt').forEach(c=>{
   addEventListener('keydown',e=>{if(e.key==='Escape'&&f.classList.contains('aberto'))fecha()});
 }
 
+/* ===== Como é a aula ===== */
+{
+const PECA_NASCE=[['Modelar','Beliscão, rolinhos ou placas'],['Secar','Alguns dias, devagar'],['1ª queima','A peça fica firme'],['Esmaltar','Cor e brilho'],['2ª queima','Pronta para casa']];
+const AULAS={
+ experimental:{pos:'center 12%',capa:'img/aulas/aula-terracota.jpg',tag:'Para conhecer · 2h',nome:'Aula experimental',
+  txt:'Um encontro para sentir o barro pela primeira vez, numa turma de verdade, com a professora do seu lado o tempo todo. Não precisa saber nada.',
+  roteiro:[['0 min','Boas-vindas','Um café, uma conversa rápida e um avental. Você conhece o ateliê e a turma.'],
+   ['15 min','O barro e as ferramentas','Como amassar, como molhar, o que cada ferramenta faz.'],
+   ['30 min','Mão na massa','Você modela a sua primeira peça, uma tigela ou um potinho, com beliscão ou placas.'],
+   ['1h30','Acabamento','Alisar com esponja, acertar a borda e assinar a peça.'],
+   ['2h','E depois?','A peça fica no estúdio para secar e ir ao forno. Você volta para buscar. <span class="conf">prazo a confirmar</span>']],
+  inclui:['Barro e ferramentas','Avental','Queima da peça <span class="conf">a confirmar</span>'],
+  levar:['Roupa que pode sujar','Unhas curtas ajudam','Cabelo preso'],
+  acao:['Agendar experimental',()=>abrirAgendamento(null,'experimental')]},
+ fixa1:{capa:'img/aulas/aula-bancada-1.jpg',tag:'Turma fixa · 1x por semana',nome:'Como funciona a turma',
+  txt:'Você tem um horário fixo toda semana. Em cada aula continua os seus projetos, no seu ritmo, e a professora acompanha de perto, ensinando a técnica que a peça pede.',
+  roteiro:[['Mês 1','Primeiros passos','Beliscão, rolinhos e placas. Peças pequenas para entender o barro.'],
+   ['Mês 2','Forma e acabamento','Peças maiores, alças, bordas e um acabamento caprichado.'],
+   ['Mês 3','Cor','Pintura à mão, engobes e esmaltação das suas peças.'],
+   ['Depois','A sua linguagem','Texturas como o craterado, peças grandes e projetos autorais.']],
+  inclui:['Aula de 2h por semana','Acompanhamento individual','Barro e queimas <span class="conf">a confirmar</span>'],
+  levar:['Roupa que pode sujar','Um caderninho de ideias','Referências do que quer fazer'],
+  acao:['Escolher horário',()=>location.hash='#horarios']},
+ fixa2:{capa:'img/processo/modelagem-bancada.jpg',tag:'Turma fixa · 2x por semana',nome:'Duas aulas por semana',
+  txt:'O mesmo acompanhamento da turma fixa, em dois horários na semana. Dá para seguir as peças entre uma etapa e outra sem esperar a semana seguinte, e a evolução é mais rápida. <span class="conf">existe essa opção? a confirmar</span>',
+  roteiro:[['Aula A','Construir','Modelagem e montagem das peças novas.'],
+   ['Aula B','Refinar','Acabamento, retoques e esmaltação das peças que já secaram.'],
+   ['Toda semana','Ciclo contínuo','Sempre tem peça saindo do forno.']],
+  inclui:['Duas aulas de 2h por semana','Acompanhamento individual','Barro e queimas <span class="conf">a confirmar</span>'],
+  levar:['Roupa que pode sujar','Projetos maiores em mente'],
+  acao:['Escolher horários',()=>location.hash='#horarios']},
+};
+const f=$('#aula-folha'),cont=$('#af-conteudo');let acao=null;
+function abreAula(k){const a=AULAS[k];acao=a.acao[1];
+  cont.innerHTML=`<div class="af-capa"><img src="${a.capa}" alt="" style="object-position:${a.pos||'center 35%'}"><div><small>${a.tag}</small><h3 id="af-titulo">${a.nome}</h3></div></div>
+  <div class="af-corpo"><p>${a.txt}</p>
+   <p class="af-tit">${k==='experimental'?'Como acontece':'O caminho'}</p>
+   <ol class="af-roteiro">${a.roteiro.map(([t,b,d],i)=>`<li style="transition-delay:${150+i*70}ms"><i>${t}</i><div><b>${b}</b><span>${d}</span></div></li>`).join('')}</ol>
+   <p class="af-tit">Como uma peça nasce</p>
+   <div class="chips">${PECA_NASCE.map(([b,d],i)=>`<span class="chip" title="${d}">${i+1}. ${b}</span>`).join('')}</div>
+   <div class="af-duas" style="margin-top:1.2rem"><div class="af-box"><p class="af-tit" style="margin-top:0">Está incluído</p><ul>${a.inclui.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="af-box"><p class="af-tit" style="margin-top:0">O que levar</p><ul>${a.levar.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+   <div class="af-acoes"><button class="btn terra" id="af-acao">${a.acao[0]} <span class="seta">→</span></button><button class="btn claro" id="af-duvida">Tirar dúvida no WhatsApp</button></div>
+  </div>`;
+  $('#af-acao').onclick=()=>{fecha();setTimeout(acao,150)};
+  $('#af-duvida').onclick=()=>zap(`Olá! Tenho uma dúvida sobre: ${a.nome} (${a.tag}).`);
+  f.querySelector('.rf-caixa').scrollTop=0;f.classList.add('aberto');document.body.style.overflow='hidden'}
+const fecha=()=>{f.classList.remove('aberto');document.body.style.overflow=''};
+window.abreAula=abreAula;
+f.addEventListener('click',e=>{if(e.target===f||e.target.closest('.rf-fechar'))fecha()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&f.classList.contains('aberto'))fecha()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aula]');if(b){e.preventDefault();abreAula(b.dataset.aula);return}
+  const card=e.target.closest('.plano');if(card&&!e.target.closest('a,button')){const v=card.querySelector('[data-aula]');if(v)abreAula(v.dataset.aula)}});
+}
+
 /* ===== Técnicas ===== */
 {
 const T=[
@@ -1310,14 +1379,6 @@ lista.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight
 mostra(0);
 }
 
-/* ===== Linha do processo enche ao rolar ===== */
-{
-  const ol=$('#etapas'),it=$$('#etapas .etapa');let pend=false;
-  const upd=()=>{pend=false;const r=ol.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight*.8-r.top)/(innerHeight*.55)));
-    ol.style.setProperty('--p',p);it.forEach((e,i)=>e.classList.toggle('on',p>=i/(it.length-1)-.001&&p>0))};
-  addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(upd)}},{passive:true});upd();
-}
-
 /* ===== Antes e depois ===== */
 {
 const P=[
@@ -1327,7 +1388,7 @@ const P=[
  {t:'Placas → peça',s:'Placas de barro abertas e a “Árvore do Amor” pronta',a:'img/processo/placas-de-barro.jpg',d:'img/pecas/prato-arvore-do-amor.jpg',ra:'Placas',rd:'Peça pronta'},
 ];
 const tabs=$('#ad-tabs'),cmp=$('#comparar'),A=$('#ad-antes'),D=$('#ad-depois'),rg=$('#ad-range');let at=0;
-tabs.innerHTML=P.map((p,i)=>`<button class="ad-tab rv" style="--d:${i*80}ms" data-i="${i}"><img src="${p.d.replace('.jpg','-800.jpg')}" alt=""><span><b>${p.t}</b><small>${p.s}</small></span></button>`).join('');
+tabs.innerHTML=P.map((p,i)=>`<button class="ad-tab rv" style="--d:${i*80}ms" data-i="${i}" title="${p.s}"><img src="${p.d.replace('.jpg','-800.jpg')}" alt=""><span><b>${p.t}</b></span></button>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.2});
 tabs.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const setX=v=>{cmp.style.setProperty('--x',v+'%');rg.value=v};
@@ -1335,9 +1396,22 @@ function usa(i,anima){at=i;const p=P[i];tabs.querySelectorAll('.ad-tab').forEach
   [A,D].forEach(im=>im.style.opacity=0);
   setTimeout(()=>{A.src=p.a;D.src=p.d;A.alt=p.ra;D.alt=p.rd;$('#ad-r-antes').textContent=p.ra;$('#ad-r-depois').textContent=p.rd;[A,D].forEach(im=>im.style.opacity=1);if(anima)vai()},anima?250:0)}
 tabs.addEventListener('click',e=>{const b=e.target.closest('.ad-tab');if(b)usa(+b.dataset.i,true)});
-rg.addEventListener('input',()=>setX(rg.value));
-rg.addEventListener('pointerdown',()=>cmp.classList.add('arrastando'));addEventListener('pointerup',()=>cmp.classList.remove('arrastando'));
-function vai(){if(REDUZ){setX(50);return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1600);const v=50+Math.sin(p*Math.PI*2)*28*(1-p);setX(v.toFixed(1));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+let anim=0,arr=null;
+const pare=()=>{cancelAnimationFrame(anim);anim=0;cmp.classList.add('usou')};
+rg.addEventListener('input',()=>{pare();setX(rg.value)});
+/* arraste com dedo ou mouse em qualquer ponto da foto */
+const xDe=e=>{const r=cmp.getBoundingClientRect();return Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))};
+cmp.addEventListener('pointerdown',e=>{if(e.button>0)return;pare();arr={id:e.pointerId,x0:e.clientX,y0:e.clientY,ok:e.pointerType==='mouse'};
+  if(arr.ok){cmp.setPointerCapture(e.pointerId);cmp.classList.add('arrastando');setX(xDe(e).toFixed(1));e.preventDefault()}});
+cmp.addEventListener('pointermove',e=>{if(!arr||e.pointerId!==arr.id)return;
+  if(!arr.ok){const dx=Math.abs(e.clientX-arr.x0),dy=Math.abs(e.clientY-arr.y0);if(dx<6&&dy<6)return;if(dy>dx){arr=null;return}arr.ok=true;cmp.classList.add('arrastando')}
+  setX(xDe(e).toFixed(1))});
+const solta=e=>{if(arr&&e.pointerId===arr.id){if(!arr.ok&&e.type==='pointerup')setX(xDe(e).toFixed(1));arr=null;cmp.classList.remove('arrastando')}};
+cmp.addEventListener('pointerup',solta);cmp.addEventListener('pointercancel',solta);
+/* no toque: deslizar na horizontal mexe o divisor; na vertical rola a página */
+cmp.addEventListener('touchmove',e=>{if(arr&&arr.ok)e.preventDefault()},{passive:false});
+cmp.addEventListener('click',()=>rg.focus({preventScroll:true}));
+function vai(){if(REDUZ){setX(50);return}cancelAnimationFrame(anim);const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1600);const v=50+Math.sin(p*Math.PI*2)*28*(1-p);setX(v.toFixed(1));anim=p<1?requestAnimationFrame(f):0};anim=requestAnimationFrame(f)}
 usa(0,false);setX(50);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(vai,500);o.disconnect()}},{threshold:.5}).observe(cmp);
 }
@@ -1568,7 +1642,7 @@ function passo(n){
   const c=$('#conteudo-modal'),t=turmaAtual();const livres=turmas().filter(x=>!cheia(x));
   if(n===1){
     c.innerHTML=`<h3 id="modal-titulo">Como você quer começar?</h3>
-      <p class="sub">${t?`Turma de <b>${t.dia}, ${t.hora}</b> com Prof. ${t.prof}.`:'Escolha o tipo e a turma.'}</p>
+      <p class="sub">${t?`Turma de <b>${t.dia}, ${t.hora}</b> com Prof. ${t.prof}.`:'Escolha o tipo e a turma.'} <button class="ver-aula" data-aula="experimental" style="margin-left:.3rem">Como é a aula?</button></p>
       <div class="opcoes">${opc('experimental','Aula experimental','Um encontro de 2h para conhecer o estúdio. R$ — (a confirmar)')}${opc('matricula','Matrícula na turma fixa','Vaga garantida toda semana neste horário. Mensalidade R$ — (a confirmar)')}</div>
       ${t?'':`<label>Turma<select id="sel-turma">${livres.map(x=>`<option value="${x.id}">${x.dia} · ${x.hora} · Prof. ${x.prof.split(' ')[0]}</option>`).join('')}</select></label>`}
       <div class="nav-modal"><span></span><button class="btn terra" id="avancar" ${ag.tipo?'':'disabled'} onclick="${t?'':`ag.turmaId=document.getElementById('sel-turma').value;`}passo(2)">Continuar</button></div>`;
@@ -1621,7 +1695,7 @@ function salvar(){
 {
 const FOTOS=[{"t": "pecas", "tipo": "foto", "src": "img/pecas/prato-arvore-do-amor.jpg", "mini": "img/pecas/prato-arvore-do-amor-800.jpg", "leg": "Prato “Árvore do Amor”", "post": "https://www.instagram.com/p/DgLjDLVR-1C/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/pintura-caneca.jpg", "mini": "img/processo/pintura-caneca-800.jpg", "leg": "Pintura à mão numa peça", "post": "https://www.instagram.com/p/DgIjVeXI5hW/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-bancada-1.jpg", "mini": "img/aulas/aula-bancada-1-800.jpg", "leg": "Concentração na bancada", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}, {"t": "encomendas", "tipo": "foto", "src": "img/encomendas/prato-personalizado-ilustracao.jpg", "mini": "img/encomendas/prato-personalizado-ilustracao-800.jpg", "leg": "Prato personalizado com ilustração", "post": "https://www.instagram.com/p/DgQHINBG7BQ/"}, {"t": "espaco", "tipo": "foto", "src": "img/espaco/atelie-prateleiras.jpg", "mini": "img/espaco/atelie-prateleiras-800.jpg", "leg": "O ateliê, com as prateleiras de peças", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-2.jpg", "mini": "img/eventos/ceramica-e-vinho-2-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "video", "src": "video/craterado.mp4", "mini": "video/craterado-capa-800.jpg", "leg": "A técnica craterado", "post": "https://www.instagram.com/p/DfdUcnshofl/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/modelagem-terracota.jpg", "mini": "img/processo/modelagem-terracota-800.jpg", "leg": "Modelagem em barro vermelho", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-conversa.jpg", "mini": "img/aulas/aula-conversa-800.jpg", "leg": "Aula no ateliê", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "encomendas", "tipo": "foto", "src": "img/encomendas/entrega-prato-personalizado.jpg", "mini": "img/encomendas/entrega-prato-personalizado-800.jpg", "leg": "Entrega de um prato personalizado", "post": "https://www.instagram.com/p/DgQHINBG7BQ/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-1.jpg", "mini": "img/eventos/ceramica-e-vinho-1-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "foto", "src": "img/pecas/um-mar-de-beleza.jpg", "mini": "img/pecas/um-mar-de-beleza-800.jpg", "leg": "“Um mar de beleza”: travessa em azul", "post": "https://www.instagram.com/p/DgdneA0NqeP/"}, {"t": "processo", "tipo": "video", "src": "video/feito-a-mao.mp4", "mini": "video/feito-a-mao-capa-800.jpg", "leg": "Feito à mão, sem pressa", "post": "https://www.instagram.com/p/DgivM7fNKIQ/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-acabamento.jpg", "mini": "img/aulas/aula-acabamento-800.jpg", "leg": "Acabamento de uma peça em aula", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "eventos", "tipo": "video", "src": "video/ceramica-e-vinho.mp4", "mini": "video/ceramica-e-vinho-capa-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "pecas", "tipo": "foto", "src": "img/pecas/prato-azul-pintado.jpg", "mini": "img/pecas/prato-azul-pintado-800.jpg", "leg": "Prato pintado em azul e branco", "post": "https://www.instagram.com/p/DgXnG54BEGk/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/peca-grande-modelagem.jpg", "mini": "img/processo/peca-grande-modelagem-800.jpg", "leg": "Ajustando uma peça grande", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-terracota.jpg", "mini": "img/aulas/aula-terracota-800.jpg", "leg": "Aula com barro vermelho", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-3.jpg", "mini": "img/eventos/ceramica-e-vinho-3-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/placas-de-barro.jpg", "mini": "img/processo/placas-de-barro-800.jpg", "leg": "Montagem com placas de barro", "post": "https://www.instagram.com/p/DgQky17owKr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-sorriso.jpg", "mini": "img/aulas/aula-sorriso-800.jpg", "leg": "Aula no Estúdio Areia", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "eventos", "tipo": "foto", "src": "img/eventos/ceramica-e-vinho-4.jpg", "mini": "img/eventos/ceramica-e-vinho-4-800.jpg", "leg": "Cerâmica & Vinho", "post": "https://www.instagram.com/p/Df5jwTdu2O6/"}, {"t": "processo", "tipo": "foto", "src": "img/processo/modelagem-bancada.jpg", "mini": "img/processo/modelagem-bancada-800.jpg", "leg": "Mão na massa na bancada", "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"}, {"t": "aulas", "tipo": "foto", "src": "img/aulas/aula-bancada-2.jpg", "mini": "img/aulas/aula-bancada-2-800.jpg", "leg": "Alisando a peça com esponja", "post": "https://www.instagram.com/p/DgXwQvrG-yN/"}];
 const TEMAS={todas:'Todas',pecas:'Peças',processo:'Processo',aulas:'Aulas',encomendas:'Encomendas',espaco:'O espaço',eventos:'Eventos'};
-let tema='todas',lista=FOTOS,atual=0,limite=12;
+let tema='todas',lista=FOTOS,atual=0,limite=8;
 const grade=$('#galeria-grade'),filtros=$('#gal-filtros'),lb=$('#lb'),lbM=$('#lb-midia'),lbL=$('#lb-leg'),mais=$('#gal-mais');
 function filtrosHTML(){filtros.innerHTML=Object.entries(TEMAS).map(([k,v])=>`<button class="chip ${k===tema?'ativo':''}" data-t="${k}">${v}</button>`).join('')}
 function grelha(){lista=tema==='todas'?FOTOS:FOTOS.filter(f=>f.t===tema);
@@ -1632,7 +1706,7 @@ function mostrar(i){atual=(i+lista.length)%lista.length;const f=lista[atual];
   lbL.innerHTML=`${f.leg} <a href="${f.post}" target="_blank" rel="noopener">ver no Instagram</a>`}
 function abrir(i){mostrar(i);lb.classList.add('aberto');document.body.style.overflow='hidden';lb.querySelector('.lb-fechar').focus()}
 function fechar(){lb.classList.remove('aberto');lbM.innerHTML='';document.body.style.overflow=''}
-filtros.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tema=b.dataset.t;limite=12;filtrosHTML();grelha()});
+filtros.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tema=b.dataset.t;limite=8;filtrosHTML();grelha()});
 mais.onclick=()=>{limite=Infinity;grelha()};
 grade.addEventListener('click',e=>{const it=e.target.closest('.gal-item');if(it)abrir(+it.dataset.i)});
 grade.addEventListener('keydown',e=>{const it=e.target.closest('.gal-item');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrir(+it.dataset.i)}});
