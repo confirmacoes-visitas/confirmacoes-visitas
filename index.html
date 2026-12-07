@@ -681,7 +681,7 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
 .trilho{display:flex;width:max-content;will-change:transform;animation:gira var(--dur,90s) linear infinite;backface-visibility:hidden}
 .fileira[data-dir="1"] .trilho{animation-direction:reverse}
 .fileira.arrasta .trilho,.carrossel.fora .trilho{animation-play-state:paused}
-@keyframes gira{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100% / 3),0,0)}}
+@keyframes gira{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .gal-card{position:relative;flex:none;height:clamp(180px,16vw,240px);aspect-ratio:4/5;margin:0 clamp(.3rem,.6vw,.5rem);border-radius:18px;overflow:hidden;background:var(--creme-2);color:#fff}
 .gal-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .gal-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem .8rem .7rem;font-size:.8rem;line-height:1.25;background:linear-gradient(transparent,rgba(46,42,34,.8));pointer-events:none}
@@ -1403,7 +1403,7 @@ footer .logo{display:inline-flex;flex-direction:column;align-items:flex-start;ga
       </div>
     </div>
   </div>
-  <div class="carrossel rv" id="carrossel" aria-label="Fotos e vídeos do estúdio">
+  <div class="carrossel" id="carrossel" aria-label="Fotos e vídeos do estúdio">
     <div class="fileira" data-dir="-1"><div class="desloca"><div class="trilho"></div></div></div>
     <div class="fileira" data-dir="1"><div class="desloca"><div class="trilho"></div></div></div>
   </div>
@@ -1552,8 +1552,8 @@ function zap(msg){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURICompon
 }
 
 /* ===== Pausa as animações das partes que estão fora da tela (deixa o resto fluido) ===== */
-{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('fora-tela',!e.isIntersecting)),{rootMargin:'80px 0px'});
- document.querySelectorAll('main>section,section,footer').forEach(el=>{if(el.id!=='galeria')io.observe(el)});
+{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('fora-tela',!e.isIntersecting)),{rootMargin:'300px 0px'});
+ const h=document.querySelector('.hero');if(h)io.observe(h);
  const m=document.getElementById('mapa-area');if(m)io.observe(m);}
 
 /* ===== Parallax do hero ===== */
@@ -2321,15 +2321,19 @@ const card=(f,vis)=>`<figure class="gal-card" ${vis?'role="button" tabindex="0"'
 /* 3 cópias: a rotação anda 1/3 e recomeça sem emenda */
 const VEL=innerWidth<=600?32:42; /* px por segundo */
 const F=filas.map((el,k)=>{const tr=el.querySelector('.trilho'),ds=el.querySelector('.desloca');
-  tr.innerHTML=metade[k].map(f=>card(f,1)).join('')+metade[k].map(f=>card(f,0)).join('')+metade[k].map(f=>card(f,0)).join('');
+  tr.innerHTML=metade[k].map(f=>card(f,1)).join('')+metade[k].map(f=>card(f,0)).join('');
   return {el,tr,ds,off:k?-0.5:0,L:0}});
-const medir=()=>F.forEach(f=>{const L=f.tr.scrollWidth/3;if(!L)return;
+const medir=()=>F.forEach(f=>{const L=f.tr.scrollWidth/2;if(!L)return;
   if(f.off===-0.5)f.off=-L/2;f.L=L;f.tr.style.setProperty('--dur',(L/VEL).toFixed(1)+'s');poe(f)});
 const norm=f=>{if(f.L){while(f.off>0)f.off-=f.L;while(f.off<=-f.L)f.off+=f.L}};
 const poe=(f,anim)=>{f.ds.style.transition=anim||'none';f.ds.style.transform=`translate3d(${f.off.toFixed(1)}px,0,0)`};
 let carregou=false;
-function carregar(){if(carregou)return;carregou=true;$$('#carrossel img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})}
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)carregar();car.classList.toggle('fora',!e.isIntersecting)}),{rootMargin:'600px 0px'}).observe(car);
+function carregar(){if(carregou)return;carregou=true;const ims=$$('#carrossel img[data-src]');let k=0;
+  /* aos poucos, para nao pesar: 4 fotos por vez, ja decodificadas antes de entrar na tela */
+  const lote=()=>{ims.slice(k,k+4).forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src');im.decode&&im.decode().catch(()=>{})});k+=4;if(k<ims.length)setTimeout(lote,120)};lote()}
+const ocioso=window.requestIdleCallback||(f=>setTimeout(f,1500));
+if(document.readyState==='complete')ocioso(carregar);else addEventListener('load',()=>setTimeout(()=>ocioso(carregar),2500));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)carregar();car.classList.toggle('fora',!e.isIntersecting)}),{rootMargin:'1200px 0px'}).observe(car);
 medir();addEventListener('resize',medir);
 F.forEach(f=>{const el=f.el;let arr=false,pid,x0,ultX,ultT,v=0,moveu=0;
   el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;
