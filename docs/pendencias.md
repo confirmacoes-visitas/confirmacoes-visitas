@@ -11,12 +11,12 @@ Tudo que aparece no site com o selo **"a confirmar"** depende destas respostas.
    - Ideia atual: oferecer Pix, cartão **e** "pagar no estúdio" (mais flexível se a pessoa tiver um imprevisto).
    - Se quiserem cobrar pelo site de verdade, precisa de uma conta num intermediador (ex.: Mercado Pago, Asaas ou Stripe).
 5. **Oficinas e workshops** — o que são, quando acontecem, preço e vagas? (Hoje só sabemos do "Cerâmica & Vinho" em condomínio e do Bazar de Natal.)
-6. **Alex Chagas** — é professor fixo? Pode aparecer no site (com foto e mini bio)?
+6. **Alex Chagas** — autorizado a aparecer no site (foto já colocada). Falta a mini bio.
 
 ## Outras coisas para conferir
 
 - **Dias de funcionamento:** o perfil do WhatsApp diz que fecha **quarta** e que **sexta** fecha às 16h30, mas o quadro de horários tem turmas na quarta e uma turma de sexta até 17h. Qual está certo?
-- **Fotos:** pedir as originais (peças, o espaço, aulas, as professoras). O protótipo usa espaços reservados.
+- **Fotos:** retratos da Flávia, da Nélia e do Alex já no site (todos autorizaram). Uma foto maior da Nélia ajudaria.
 - **Ano da inauguração:** 14 de abril de qual ano?
 - **Mini bio** da Flávia e da Nélia (formação, há quanto tempo trabalham com cerâmica).
 - **Política de cancelamento / remarcação** de aula.
