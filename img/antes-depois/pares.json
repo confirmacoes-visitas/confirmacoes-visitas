@@ -1,0 +1,58 @@
+[
+ {
+  "par": "1-prato-pintado",
+  "antes": "img/antes-depois/1-prato-pintado/antes.jpg",
+  "depois": "img/antes-depois/1-prato-pintado/depois.jpg",
+  "rotulo_antes": "Desenho no prato",
+  "rotulo_depois": "Prato pintado",
+  "obs": "Mesma peça: o desenho riscado e depois pintado",
+  "tamanho": [
+   720,
+   1280
+  ],
+  "post": "https://www.instagram.com/p/DexDv-Yo_uT/",
+  "perfil": "@alex_chagasceramica"
+ },
+ {
+  "par": "2-garrafa-no-torno",
+  "antes": "img/antes-depois/2-garrafa-no-torno/antes.jpg",
+  "depois": "img/antes-depois/2-garrafa-no-torno/depois.jpg",
+  "rotulo_antes": "Cilindro no torno",
+  "rotulo_depois": "Garrafa torneada",
+  "obs": "Mesma peça: do cilindro à garrafa, no torno",
+  "tamanho": [
+   720,
+   1280
+  ],
+  "post": "https://www.instagram.com/p/DbqZFWru5Qa/",
+  "perfil": "@alex_chagasceramica"
+ },
+ {
+  "par": "3-craterado",
+  "antes": "img/antes-depois/3-craterado/antes.jpg",
+  "depois": "img/antes-depois/3-craterado/depois.jpg",
+  "rotulo_antes": "Aplicando a textura",
+  "rotulo_depois": "Textura craterada pronta",
+  "obs": "Mesma peça: a técnica craterado sendo aplicada e o resultado",
+  "tamanho": [
+   720,
+   1280
+  ],
+  "post": "https://www.instagram.com/p/DfdUcnshofl/",
+  "perfil": "@estudioareia_ceramica"
+ },
+ {
+  "par": "4-caneca",
+  "antes": "img/antes-depois/4-caneca/antes.jpg",
+  "depois": "img/antes-depois/4-caneca/depois.jpg",
+  "rotulo_antes": "Caneca no torno",
+  "rotulo_depois": "Caneca pronta",
+  "obs": "Mesmo vídeo; provavelmente a mesma caneca (não dá pra garantir)",
+  "tamanho": [
+   720,
+   1280
+  ],
+  "post": "https://www.instagram.com/p/DZ2YyOSuzeB/",
+  "perfil": "@alex_chagasceramica"
+ }
+]
