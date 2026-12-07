@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do estúdio · Estúdio Areia</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#f4ede5;--creme-2:#ebe1d5;--areia:#d9c7b3;--barro:#b98d6d;--terracota:#c0532a;--oliva:#4b4636;--tinta:#2e2a22;--cinza:#7a7266}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300;background:var(--creme);color:var(--tinta);font-size:15px}
+.wrap{width:min(1200px,94vw);margin:0 auto}
+header{background:var(--oliva);color:var(--creme);padding:1rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header b{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:500;letter-spacing:.1em}
+header a{color:var(--creme);font-size:.85rem}
+.faixa{background:#fff3c9;color:#6b4a00;font-size:.85rem;text-align:center;padding:.5rem;border-bottom:1px dashed #d4a017}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:2rem;color:var(--oliva);margin:2rem 0 1rem}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.kpi{background:#fff;border:1px solid rgba(75,70,54,.12);border-radius:12px;padding:1.1rem 1.3rem}
+.kpi b{font-variant-numeric:lining-nums;display:block;font-family:"Cormorant Garamond",serif;font-size:2.2rem;font-weight:600;color:var(--oliva);line-height:1}
+.kpi span{color:var(--cinza);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.abas{display:flex;gap:.5rem;margin-top:2rem;flex-wrap:wrap}
+.aba{font:inherit;padding:.6em 1.3em;border-radius:99px;border:1px solid var(--areia);background:transparent;cursor:pointer}
+.aba.ativa{background:var(--oliva);color:var(--creme);border-color:var(--oliva)}
+.caixa{background:#fff;border:1px solid rgba(75,70,54,.12);border-radius:12px;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{text-align:left;font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);padding:.9rem 1rem;border-bottom:1px solid var(--areia);background:var(--creme-2)}
+td{padding:.8rem 1rem;border-bottom:1px solid var(--creme-2);vertical-align:middle}
+td small{color:var(--cinza);display:block}
+select,input{font:inherit;padding:.4em .6em;border:1px solid var(--areia);border-radius:8px;background:var(--creme)}
+input[type=number]{width:70px}
+.tag{display:inline-block;font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.25em .7em;border-radius:6px}
+.t-pendente{background:#fff3c9;color:#8a5a00}.t-pago{background:#e6efe0;color:#3e6b2c}.t-confirmado{background:#e1e9f3;color:#2c4f7a}
+.t-cancelado{background:#f3e1dc;color:#8a2e14}.t-espera{background:var(--creme-2);color:var(--oliva)}
+.vazio{padding:2.5rem;text-align:center;color:var(--cinza)}
+.btn{font:inherit;font-size:.82rem;padding:.5em 1em;border-radius:99px;border:1px solid var(--oliva);background:var(--oliva);color:var(--creme);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.claro{background:transparent;color:var(--oliva)}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.barra h2{margin:0}
+.lotacao{height:6px;border-radius:6px;background:var(--creme-2);width:120px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:.5rem}
+.lotacao i{display:block;height:100%;background:var(--barro)}
+.cheia .lotacao i{background:var(--terracota)}
+.nota{color:var(--cinza);font-size:.85rem;margin:1rem 0 3rem}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="faixa">Protótipo · os dados ficam salvos só neste navegador. Na versão final, este painel terá login e um banco de dados.</div>
+<header><div class="wrap"><b>AREIA · área do estúdio</b><a href="index.html">← ver o site</a></div></header>
+
+<main class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="abas">
+    <button class="aba ativa" data-aba="reservas">Agendamentos</button>
+    <button class="aba" data-aba="turmas">Turmas e vagas</button>
+  </div>
+  <section id="aba-reservas"></section>
+  <section id="aba-turmas" hidden></section>
+  <p class="nota">Dica: faça um agendamento de teste no site e ele aparece aqui. Mudar a capacidade ou a lotação de uma turma atualiza o quadro de horários do site na hora.</p>
+</main>
+
+<script>
+const TURMAS_PADRAO=[
+  ['ter-09','Terça','9h às 11h','Alex Chagas',0],['ter-11','Terça','11h às 13h','Alex Chagas',0],
+  ['ter-15','Terça','15h às 17h','Flávia Cordeiro',0],['ter-18','Terça','18h às 20h','Flávia Cordeiro',0],
+  ['qua-09','Quarta','9h às 11h','Nélia Mello',0],['qua-11','Quarta','11h30 às 13h30','Nélia Mello',0],
+  ['qua-14','Quarta','14h30 às 16h30','Flávia Cordeiro',1],['qui-09','Quinta','9h às 11h','Flávia Cordeiro',0],
+  ['qui-11','Quinta','11h30 às 13h30','Flávia Cordeiro',0],['qui-15','Quinta','15h às 17h','Nélia Mello',0],
+  ['qui-18','Quinta','18h às 20h','Nélia Mello',1],['sex-09','Sexta','9h às 11h','Nélia Mello',1],
+  ['sex-11','Sexta','11h30 às 13h30','Nélia Mello',1],['sex-15','Sexta','15h às 17h','Flávia Cordeiro',1],
+  ['sab-09','Sábado','9h às 11h','Flávia Cordeiro e/ou Nélia Mello',1],['sab-11','Sábado','11h30 às 13h30','Flávia Cordeiro e/ou Nélia Mello',1],
+].map(([id,dia,hora,prof,c])=>({id,dia,hora,prof,capacidade:6,ocupadas:c?6:4}));  // capacidade 6 = valor provisório
+
+const ler=(k,p)=>{try{return JSON.parse(localStorage.getItem(k))||p}catch(e){return p}};
+let turmas=ler('areia_turmas',null);
+if(!Array.isArray(turmas)||!turmas.length||turmas[0].capacidade===undefined)turmas=TURMAS_PADRAO;
+let reservas=ler('areia_reservas',[]);
+const gravar=()=>{localStorage.setItem('areia_turmas',JSON.stringify(turmas));localStorage.setItem('areia_reservas',JSON.stringify(reservas));render()};
+
+const STATUS={pendente:'Pagar no estúdio',pago:'Pago',confirmado:'Compareceu',cancelado:'Cancelado',espera:'Lista de espera'};
+const TIPO={experimental:'Experimental',matricula:'Matrícula',espera:'Espera'};
+const PAG={estudio:'No estúdio',pix:'Pix',cartao:'Cartão','-':'—'};
+
+function kpis(){
+  const vagas=turmas.reduce((s,t)=>s+Math.max(0,t.capacidade-t.ocupadas),0);
+  const k=[[reservas.filter(r=>r.status!=='cancelado'&&r.status!=='espera').length,'agendamentos ativos'],
+    [reservas.filter(r=>r.status==='pendente').length,'a receber no estúdio'],
+    [reservas.filter(r=>r.status==='espera').length,'na lista de espera'],
+    [vagas,'vagas livres na semana']];
+  document.getElementById('kpis').innerHTML=k.map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
+}
+function abaReservas(){
+  const el=document.getElementById('aba-reservas');
+  el.innerHTML=`<div class="barra"><h2>Agendamentos</h2>${reservas.length?'<button class="btn claro" onclick="if(confirm(\'Apagar todos os agendamentos de teste?\')){reservas=[];gravar()}">Limpar testes</button>':''}</div>
+  <div class="caixa">${!reservas.length?'<div class="vazio">Nenhum agendamento ainda. Faça um teste pelo <a href="index.html#horarios">quadro de horários</a> do site.</div>':`
+  <table><thead><tr><th>Código</th><th>Aluno</th><th>Tipo</th><th>Turma</th><th>Data</th><th>Pagamento</th><th>Situação</th><th></th></tr></thead><tbody>
+  ${reservas.map((r,i)=>`<tr>
+    <td><b>${r.codigo}</b><small>${new Date(r.criado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></td>
+    <td>${r.nome}<small>${r.tel}${r.email?' · '+r.email:''}</small><small>${r.nivel||''}</small></td>
+    <td>${TIPO[r.tipo]}</td>
+    <td>${r.turma}<small>${r.prof}</small></td>
+    <td>${r.data||'—'}</td>
+    <td>${PAG[r.pagamento]}</td>
+    <td><select onchange="reservas[${i}].status=this.value;gravar()">${Object.entries(STATUS).map(([v,l])=>`<option value="${v}" ${r.status===v?'selected':''}>${l}</option>`).join('')}</select></td>
+    <td><a class="btn claro" target="_blank" href="https://wa.me/55${(r.tel||'').replace(/\D/g,'')}?text=${encodeURIComponent('Olá, '+r.nome.split(' ')[0]+'! Aqui é do Estúdio Areia, sobre o seu agendamento '+r.codigo+'.')}">WhatsApp</a></td>
+  </tr>`).join('')}</tbody></table>`}</div>`;
+}
+function abaTurmas(){
+  const el=document.getElementById('aba-turmas');
+  el.innerHTML=`<div class="barra"><h2>Turmas e vagas</h2><button class="btn claro" onclick="if(confirm('Voltar ao quadro original?')){turmas=TURMAS_PADRAO;gravar()}">Restaurar quadro</button></div>
+  <div class="caixa"><table><thead><tr><th>Dia</th><th>Horário</th><th>Professor(a)</th><th>Capacidade</th><th>Ocupadas</th><th>Lotação</th></tr></thead><tbody>
+  ${turmas.map((t,i)=>{const p=Math.min(100,Math.round(t.ocupadas/t.capacidade*100));const c=t.ocupadas>=t.capacidade;return `<tr class="${c?'cheia':''}">
+    <td>${t.dia}</td><td><b>${t.hora}</b></td><td>${t.prof}</td>
+    <td><input type="number" min="1" value="${t.capacidade}" onchange="turmas[${i}].capacidade=Math.max(1,+this.value);gravar()"></td>
+    <td><input type="number" min="0" value="${t.ocupadas}" onchange="turmas[${i}].ocupadas=Math.max(0,+this.value);gravar()"></td>
+    <td>${c?'<span class="tag t-cancelado">Sem vaga</span>':`<span class="tag t-pago">${t.capacidade-t.ocupadas} livre(s)</span>`}<span class="lotacao"><i style="width:${p}%"></i></span></td>
+  </tr>`}).join('')}</tbody></table></div>`;
+}
+function render(){kpis();abaReservas();abaTurmas()}
+document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('ativa',x===b));
+  document.getElementById('aba-reservas').hidden=b.dataset.aba!=='reservas';
+  document.getElementById('aba-turmas').hidden=b.dataset.aba!=='turmas';
+});
+render();
+</script>
+</body>
+</html>

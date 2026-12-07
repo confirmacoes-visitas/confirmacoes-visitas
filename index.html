@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio Areia · Cerâmica autoral · Barra da Tijuca</title>
+<meta name="description" content="Estúdio de cerâmica autoral na Barra da Tijuca. Aulas para todos os níveis, oficinas, workshops e encomendas. Flávia Cordeiro e Nélia Mello.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#f4ede5; --creme-2:#ebe1d5; --areia:#d9c7b3; --barro:#b98d6d;
+  --terracota:#c0532a; --oliva:#4b4636; --tinta:#2e2a22; --cinza:#7a7266;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --raio:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--tinta);background:var(--creme);line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+h1,h2,h3,.turma .hora,.preco,.codigo{font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;color:var(--oliva)}
+h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:.4em}
+.sobre-titulo{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terracota);font-weight:500;margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
+.sobre-titulo::before{content:"";width:32px;height:1px;background:currentColor}
+section{padding:clamp(4rem,9vw,7rem) 0}
+.lead{font-size:1.15rem;color:var(--cinza);max-width:38em}
+
+/* selo provisório */
+.conf{display:inline-flex;align-items:center;gap:.35em;font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#8a5a00;background:#fff3c9;border:1px dashed #d4a017;border-radius:99px;padding:.15em .7em;vertical-align:middle;white-space:nowrap}
+.conf::before{content:"⚑"}
+.faixa-prototipo{background:#fff3c9;color:#6b4a00;font-size:.85rem;text-align:center;padding:.5rem 1rem;border-bottom:1px dashed #d4a017}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--sans);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:1em 1.8em;border-radius:99px;border:1px solid var(--oliva);background:var(--oliva);color:var(--creme);cursor:pointer;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--tinta);transform:translateY(-1px)}
+.btn.claro{background:transparent;color:var(--oliva)}
+.btn.claro:hover{background:var(--oliva);color:var(--creme)}
+.btn.terra{background:var(--terracota);border-color:var(--terracota)}
+.btn.terra:hover{background:#a4431f}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* aviso bazar */
+.aviso{background:var(--oliva);color:var(--creme);font-size:.9rem}
+.aviso .wrap{display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.7rem 0;text-align:center}
+.aviso strong{font-family:var(--serif);font-size:1.15rem;font-weight:500;letter-spacing:.03em}
+
+/* topo */
+header{position:sticky;top:0;z-index:40;background:rgba(244,237,229,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(75,70,54,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo small{font-size:.55rem;letter-spacing:.35em;color:var(--cinza)}
+.logo b{font-family:var(--serif);font-weight:500;font-size:1.9rem;letter-spacing:.12em;color:var(--barro)}
+.logo i{font-style:normal;font-size:.5rem;letter-spacing:.3em;color:var(--cinza)}
+nav ul{display:flex;gap:2rem;list-style:none;align-items:center}
+nav a{text-decoration:none;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+nav a:hover{color:var(--terracota)}
+.menu-btn{display:none;background:none;border:0;font-size:1.6rem;color:var(--oliva);cursor:pointer}
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:76px;left:0;right:0;background:var(--creme);flex-direction:column;padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--areia)}
+  nav ul.aberto{display:flex}
+  .menu-btn{display:block}
+}
+
+/* foto provisória */
+.foto{position:relative;border-radius:var(--raio);overflow:hidden;background:
+  radial-gradient(120% 80% at 20% 10%,#e8d9c7 0%,transparent 60%),
+  radial-gradient(90% 70% at 85% 90%,#c9a688 0%,transparent 55%),
+  linear-gradient(160deg,#dcc8b2,#b98d6d);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.9)}
+.foto svg{width:38%;max-width:150px;opacity:.55}
+.foto .etq{position:absolute;left:.8rem;bottom:.8rem;right:.8rem;font-size:.72rem;letter-spacing:.06em;background:rgba(46,42,34,.55);color:#fff;padding:.35rem .6rem;border-radius:8px;backdrop-filter:blur(4px)}
+.foto .etq em{font-style:normal;opacity:.75;display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* hero */
+.hero{padding-top:clamp(2.5rem,6vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.hero h1{font-size:clamp(3rem,7vw,5.6rem);font-weight:400;margin-bottom:.35em}
+.hero h1 em{color:var(--barro)}
+.hero .acoes{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.hero .arco{aspect-ratio:4/5;border-radius:999px 999px var(--raio) var(--raio)}
+.hero .info{display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;font-size:.9rem;color:var(--cinza)}
+.hero .info b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:500;color:var(--oliva)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .arco{max-height:420px;aspect-ratio:auto;height:60vw}}
+
+/* estúdio */
+.estudio{background:var(--creme-2)}
+.estudio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.mosaico .foto:first-child{grid-row:span 2;min-height:420px}
+.mosaico .foto{min-height:200px}
+.pilares{display:grid;gap:1.2rem;margin-top:2rem}
+.pilar{display:flex;gap:1rem}
+.pilar span{font-family:var(--serif);font-size:1.8rem;color:var(--terracota);line-height:1}
+.pilar h3{font-size:1.4rem;margin-bottom:.15rem}
+.pilar p{color:var(--cinza);font-size:.97rem}
+@media(max-width:820px){.estudio .wrap{grid-template-columns:1fr}.mosaico .foto:first-child{min-height:300px}}
+
+/* professoras */
+.profs{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.prof .foto{aspect-ratio:3/4;border-radius:999px 999px var(--raio) var(--raio)}
+.prof h3{font-size:1.7rem;margin-top:1.2rem}
+.prof p{color:var(--cinza);font-size:.95rem}
+@media(max-width:820px){.profs{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.profs{grid-template-columns:1fr}.prof .foto{aspect-ratio:auto;height:280px}}
+
+/* aulas */
+.aulas-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:end;margin-bottom:3rem}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:4rem}
+.plano{background:#fff;border:1px solid rgba(75,70,54,.12);border-radius:var(--raio);padding:2rem;display:flex;flex-direction:column;gap:.6rem}
+.plano h3{font-size:1.6rem}
+.plano .preco{font-family:var(--serif);font-size:2rem;color:var(--oliva)}
+.plano ul{list-style:none;color:var(--cinza);font-size:.95rem;flex:1}
+.plano li{padding:.3rem 0;border-bottom:1px solid var(--creme-2)}
+.plano li::before{content:"— ";color:var(--barro)}
+.plano.destaque{background:var(--oliva);color:var(--creme)}
+.plano.destaque h3,.plano.destaque .preco{color:var(--creme)}
+.plano.destaque ul{color:#d8cfc0}
+.plano.destaque li{border-color:rgba(255,255,255,.12)}
+@media(max-width:900px){.aulas-intro,.planos{grid-template-columns:1fr}}
+
+/* quadro de horários */
+.quadro-topo{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.quadro-topo h3{font-size:2.2rem}
+.filtros{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{font-family:var(--sans);font-size:.8rem;padding:.5em 1.1em;border-radius:99px;border:1px solid var(--areia);background:transparent;cursor:pointer;color:var(--tinta)}
+.chip.ativo{background:var(--oliva);border-color:var(--oliva);color:var(--creme)}
+.legenda{display:flex;gap:1.5rem;font-size:.85rem;color:var(--cinza);margin-bottom:1.2rem;flex-wrap:wrap}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.4rem;vertical-align:middle}
+.quadro{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem}
+.dia h4{font-family:var(--sans);font-weight:500;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;background:var(--oliva);color:var(--creme);text-align:center;padding:.65rem;border-radius:8px;margin-bottom:.8rem}
+.dia .lista{display:grid;gap:.8rem}
+.turma{background:#fff;border:1px solid rgba(75,70,54,.12);border-radius:10px;padding:1rem .9rem;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;font:inherit;color:inherit;width:100%}
+.turma:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(46,42,34,.45);border-color:var(--barro)}
+.turma .hora{font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--tinta);line-height:1.1}
+.turma .quem{font-size:.8rem;color:var(--cinza);margin:.25rem 0 .6rem}
+.status{display:inline-block;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.3em .8em;border-radius:6px}
+.status.vaga{background:#e6efe0;color:#3e6b2c}
+.status.sem{background:var(--terracota);color:#fff}
+.turma.cheia{background:#faf6f1}
+.turma.cheia .hora{color:var(--cinza)}
+.quadro .vazio{font-size:.85rem;color:var(--cinza);text-align:center;padding:1rem}
+@media(max-width:900px){.quadro{grid-template-columns:1fr}.dia .lista{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+
+/* galeria */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:1rem;margin-top:2.5rem}
+.galeria .foto:nth-child(1){grid-column:span 2;grid-row:span 2}
+.galeria .foto:nth-child(4){grid-row:span 2}
+@media(max-width:820px){.galeria{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.galeria .foto:nth-child(4){grid-row:auto}}
+
+/* oficinas */
+.oficinas{background:var(--oliva);color:var(--creme)}
+.oficinas h2,.oficinas h3{color:var(--creme)}
+.oficinas .lead{color:#d8cfc0}
+.oficinas .sobre-titulo{color:#e3a47f}
+.cards-of{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem}
+.card-of{border:1px solid rgba(255,255,255,.18);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column}
+.card-of .foto{height:200px;border-radius:0}
+.card-of div.txt{padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-of h3{font-size:1.6rem}
+.card-of p{color:#d8cfc0;font-size:.95rem;flex:1}
+.card-of .data{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#e3a47f}
+.oficinas .btn.claro{color:var(--creme);border-color:rgba(255,255,255,.5)}
+.oficinas .btn.claro:hover{background:var(--creme);color:var(--oliva)}
+@media(max-width:900px){.cards-of{grid-template-columns:1fr}}
+
+/* encomendas */
+.encomendas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+.tipos{display:grid;gap:1.4rem;margin:2rem 0}
+.tipo{display:flex;gap:1.2rem;align-items:center}
+.tipo .ic{width:64px;height:64px;flex:none;border-radius:50%;background:var(--creme-2);display:flex;align-items:center;justify-content:center;color:var(--oliva)}
+.tipo h3{font-family:var(--sans);font-size:.85rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta)}
+.tipo p{color:var(--cinza);font-size:.95rem}
+form.caixa{background:#fff;border-radius:var(--raio);padding:clamp(1.5rem,4vw,2.5rem);border:1px solid rgba(75,70,54,.12);display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);font-weight:400}
+input,select,textarea{font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;color:var(--tinta);padding:.8em 1em;border:1px solid var(--areia);border-radius:10px;background:var(--creme);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--barro);outline-offset:1px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:820px){.encomendas .wrap{grid-template-columns:1fr}.duas{grid-template-columns:1fr}}
+
+/* visite */
+.visite{background:var(--creme-2)}
+.visite .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:start}
+.horarios-func{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.98rem}
+.horarios-func td{padding:.55rem 0;border-bottom:1px solid var(--areia)}
+.horarios-func td:last-child{text-align:right}
+.horarios-func tr.fechado td{color:var(--cinza)}
+.mapa{border-radius:var(--raio);overflow:hidden;min-height:420px;border:1px solid var(--areia)}
+.mapa iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.25) saturate(.8)}
+.contatos{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+@media(max-width:820px){.visite .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--tinta);color:#bfb6a8;padding:3rem 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
+footer .logo b{color:var(--areia)}
+footer a{color:#e0d6c8}
+
+/* whatsapp flutuante */
+.zap{position:fixed;right:1.2rem;bottom:1.2rem;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.zap svg{width:30px;height:30px;fill:#fff}
+
+/* modal de agendamento */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(46,42,34,.55);display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(3px)}
+.modal.aberto{display:flex}
+.painel-modal{background:var(--creme);border-radius:18px;width:min(620px,100%);max-height:92vh;overflow:auto;padding:clamp(1.4rem,4vw,2.4rem);position:relative}
+.fechar{position:absolute;top:1rem;right:1rem;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--cinza)}
+.passos{display:flex;gap:.4rem;margin-bottom:1.5rem}
+.passos i{flex:1;height:3px;border-radius:3px;background:var(--areia)}
+.passos i.feito{background:var(--terracota)}
+.painel-modal h3{font-size:2rem;margin-bottom:.3rem}
+.painel-modal .sub{color:var(--cinza);margin-bottom:1.5rem;font-size:.95rem}
+.opcoes{display:grid;gap:.8rem;margin-bottom:1.5rem}
+.opcao{display:flex;gap:1rem;align-items:flex-start;text-align:left;padding:1.1rem 1.2rem;border:1px solid var(--areia);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit;width:100%}
+.opcao:hover{border-color:var(--barro)}
+.opcao.sel{border-color:var(--oliva);box-shadow:0 0 0 2px var(--oliva) inset}
+.opcao b{display:block;font-weight:500;font-size:1.02rem}
+.opcao small{color:var(--cinza);font-size:.88rem}
+.opcao .bola{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--barro);flex:none;margin-top:.2rem}
+.opcao.sel .bola{background:var(--oliva);border-color:var(--oliva);box-shadow:0 0 0 3px #fff inset}
+.resumo{background:#fff;border-radius:12px;padding:1rem 1.2rem;font-size:.92rem;margin-bottom:1.2rem;border:1px solid var(--areia)}
+.resumo div{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0}
+.resumo span{color:var(--cinza)}
+.nav-modal{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem}
+.pix{display:flex;gap:1.2rem;align-items:center;background:#fff;border-radius:12px;padding:1rem;border:1px dashed var(--barro);margin-bottom:1rem}
+.pix .qr{width:110px;height:110px;flex:none;background:
+  repeating-linear-gradient(90deg,var(--tinta) 0 6px,transparent 6px 12px),
+  repeating-linear-gradient(0deg,var(--tinta) 0 6px,#fff 6px 12px);opacity:.8;border-radius:6px}
+.pix small{color:var(--cinza)}
+.ok{text-align:center}
+.ok .selo{width:72px;height:72px;border-radius:50%;background:var(--oliva);color:var(--creme);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem}
+.codigo{font-family:var(--serif);font-size:1.8rem;letter-spacing:.1em;color:var(--terracota)}
+.nota{font-size:.82rem;color:var(--cinza);margin-top:.8rem}
+</style>
+</head>
+<body>
+
+<div class="faixa-prototipo">Protótipo para aprovação · itens marcados com <span class="conf">a confirmar</span> ainda serão verificados com o estúdio</div>
+
+<div class="aviso" id="aviso-bazar">
+  <div class="wrap">
+    <strong>Bazar de Natal</strong>
+    <span>10, 11 e 12 de dezembro · 10h às 20h · Clube Marina Barra Clube, Estrada da Barra da Tijuca 777</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Estúdio Areia, início">
+      <small>ESTÚDIO</small><b>AREIA</b><i>CERÂMICA AUTORAL</i>
+    </a>
+    <nav>
+      <button class="menu-btn" aria-label="Abrir menu" onclick="document.querySelector('nav ul').classList.toggle('aberto')">☰</button>
+      <ul onclick="if(event.target.tagName==='A')this.classList.remove('aberto')">
+        <li><a href="#estudio">O estúdio</a></li>
+        <li><a href="#aulas">Aulas</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#oficinas">Oficinas</a></li>
+        <li><a href="#encomendas">Encomendas</a></li>
+        <li><a href="#visite">Visite</a></li>
+        <li><a class="btn terra" style="padding:.75em 1.3em;color:#fff" href="#horarios">Agendar aula</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="sobre-titulo">Estúdio de cerâmica · Barra da Tijuca</p>
+      <h1>Feito à mão,<br><em>sem pressa.</em></h1>
+      <p class="lead">Curso de cerâmica com abordagem autoral, técnica e sensível. Formação para todos os níveis, com orientação especializada: um espaço dedicado à criação de peças únicas e ao refinamento do fazer manual.</p>
+      <div class="acoes">
+        <a class="btn terra" href="#horarios">Ver turmas com vaga</a>
+        <button class="btn claro" onclick="abrirAgendamento()">Aula experimental</button>
+      </div>
+      <div class="info">
+        <div><b>16</b>turmas por semana</div>
+        <div><b>2h</b>por aula</div>
+        <div><b>Todos</b>os níveis</div>
+      </div>
+    </div>
+    <div class="foto arco" data-foto="Mãos no torno, peça sendo modelada"></div>
+  </div>
+</section>
+
+<!-- O ESTÚDIO -->
+<section class="estudio" id="estudio">
+  <div class="wrap">
+    <div class="mosaico">
+      <div class="foto" data-foto="O ateliê no Midtown Nova Ipanema"></div>
+      <div class="foto" data-foto="Peças secando na prateleira"></div>
+      <div class="foto" data-foto="Alunos em aula"></div>
+    </div>
+    <div>
+      <p class="sobre-titulo">O estúdio</p>
+      <h2>Um espaço para experimentar, criar e se conectar.</h2>
+      <p class="lead">O Estúdio Areia nasceu de um sonho da Flávia Cordeiro e da Nélia Mello. Inaugurado em 14 de abril <span class="conf">ano a confirmar</span>, ele fica no Shopping Midtown Nova Ipanema, na Barra da Tijuca.</p>
+      <div class="pilares">
+        <div class="pilar"><span>i.</span><div><h3>Autoral</h3><p>Cada aluno desenvolve a própria linguagem, com técnicas como o craterado, que cria texturas de pequenas depressões e relevos.</p></div></div>
+        <div class="pilar"><span>ii.</span><div><h3>Acompanhamento de perto</h3><p>Turmas pequenas e atenção ao processo de cada aluno, do primeiro contato com o barro ao refinamento da técnica.</p></div></div>
+        <div class="pilar"><span>iii.</span><div><h3>Sem pressa</h3><p>Cada peça tem seu tempo e cada detalhe tem seu cuidado. Criar também é aproveitar o processo.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSORAS -->
+<section id="professoras">
+  <div class="wrap">
+    <p class="sobre-titulo">Quem ensina</p>
+    <h2>As mãos por trás do Areia</h2>
+    <div class="profs">
+      <div class="prof">
+        <div class="foto" data-foto="Retrato · Flávia Cordeiro"></div>
+        <h3>Flávia Cordeiro</h3>
+        <p>Fundadora e professora. <span class="conf">mini bio a confirmar</span></p>
+      </div>
+      <div class="prof">
+        <div class="foto" data-foto="Retrato · Nélia Mello"></div>
+        <h3>Nélia Mello</h3>
+        <p>Fundadora e professora. <span class="conf">mini bio a confirmar</span></p>
+      </div>
+      <div class="prof">
+        <div class="foto" data-foto="Retrato · Alex Chagas"></div>
+        <h3>Alex Chagas</h3>
+        <p>Professor das turmas de terça de manhã. <span class="conf">confirmar se entra no site</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AULAS -->
+<section id="aulas" style="padding-bottom:2rem">
+  <div class="wrap">
+    <div class="aulas-intro">
+      <div>
+        <p class="sobre-titulo">Aulas</p>
+        <h2>Do primeiro contato com o barro à peça autoral.</h2>
+      </div>
+      <p class="lead">Turmas fixas de 2 horas, de terça a sábado, com vagas limitadas. Para quem nunca fez cerâmica e para quem quer aprofundar a técnica.</p>
+    </div>
+    <div class="planos">
+      <div class="plano">
+        <h3>Aula experimental</h3>
+        <div class="preco">R$ — <span class="conf">a confirmar</span></div>
+        <ul><li>Um encontro de 2h numa turma com vaga</li><li>Material e queima inclusos <span class="conf">a confirmar</span></li><li>Ideal para conhecer o estúdio</li></ul>
+        <button class="btn claro" onclick="abrirAgendamento(null,'experimental')">Agendar experimental</button>
+      </div>
+      <div class="plano destaque">
+        <h3>Turma fixa · 1x por semana</h3>
+        <div class="preco">R$ — <span class="conf">a confirmar</span></div>
+        <ul><li>Mensalidade com vaga garantida no seu horário</li><li>Acompanhamento individual</li><li>Todos os níveis</li></ul>
+        <a class="btn terra" href="#horarios">Escolher horário</a>
+      </div>
+      <div class="plano">
+        <h3>Turma fixa · 2x por semana</h3>
+        <div class="preco">R$ — <span class="conf">a confirmar</span></div>
+        <ul><li>Para quem quer evoluir mais rápido</li><li>Dois horários fixos na semana</li><li>Existe essa opção? <span class="conf">a confirmar</span></li></ul>
+        <a class="btn claro" href="#horarios">Escolher horários</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIOS -->
+<section id="horarios" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="quadro-topo">
+      <div>
+        <p class="sobre-titulo">Quadro de horários</p>
+        <h3>Escolha sua turma</h3>
+      </div>
+      <div class="filtros" id="filtros"></div>
+    </div>
+    <div class="legenda">
+      <span><i style="background:#7fae67"></i>Com vaga: clique para agendar</span>
+      <span><i style="background:var(--terracota)"></i>Sem vaga: entre na lista de espera</span>
+      <span class="conf">vagas atualizadas em 26/out</span>
+    </div>
+    <div class="quadro" id="quadro"></div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" style="padding-top:2rem">
+  <div class="wrap">
+    <p class="sobre-titulo">Feito aqui</p>
+    <h2>Peças, processos e texturas</h2>
+    <div class="galeria">
+      <div class="foto" data-foto="Técnica craterado"></div>
+      <div class="foto" data-foto="Prato “Árvore do Amor”"></div>
+      <div class="foto" data-foto="“Um mar de beleza”: peça azul"></div>
+      <div class="foto" data-foto="Porta-lápis para festa infantil"></div>
+      <div class="foto" data-foto="Mão na massa"></div>
+      <div class="foto" data-foto="Esmaltação"></div>
+    </div>
+    <p style="margin-top:1.5rem"><a class="btn claro" href="https://www.instagram.com/estudioareia_ceramica/" target="_blank" rel="noopener">Ver mais no Instagram</a></p>
+  </div>
+</section>
+
+<!-- OFICINAS -->
+<section class="oficinas" id="oficinas">
+  <div class="wrap">
+    <p class="sobre-titulo">Oficinas · Workshops · Eventos</p>
+    <h2>Cerâmica para um dia especial</h2>
+    <p class="lead">Experiências pontuais para quem quer colocar a mão no barro sem compromisso, levar a cerâmica para o seu condomínio ou empresa, ou conhecer nossas peças de perto. <span class="conf">formatos e preços a confirmar</span></p>
+    <div class="cards-of">
+      <div class="card-of">
+        <div class="foto" data-foto="Cerâmica & Vinho"></div>
+        <div class="txt">
+          <span class="data">Sob consulta · condomínios e grupos</span>
+          <h3>Cerâmica &amp; Vinho</h3>
+          <p>Uma dinâmica para experimentar a modelagem em boa companhia. Já fizemos no Condomínio Mandala. Levamos o estúdio até você.</p>
+          <a class="btn claro" href="#" onclick="return zap('Olá! Tenho interesse em uma dinâmica de Cerâmica & Vinho para um grupo.')">Quero levar</a>
+        </div>
+      </div>
+      <div class="card-of">
+        <div class="foto" data-foto="Workshop no estúdio"></div>
+        <div class="txt">
+          <span class="data">Próximas datas <span class="conf">a confirmar</span></span>
+          <h3>Oficinas e workshops</h3>
+          <p>Encontros temáticos de um dia para aprender uma técnica específica. Datas, vagas e valores serão publicados aqui.</p>
+          <a class="btn claro" href="#" onclick="return zap('Olá! Quero saber das próximas oficinas e workshops do Estúdio Areia.')">Avise-me</a>
+        </div>
+      </div>
+      <div class="card-of">
+        <div class="foto" data-foto="Bazar de Natal"></div>
+        <div class="txt">
+          <span class="data">10, 11 e 12 de dezembro · 10h às 20h</span>
+          <h3>Bazar de Natal</h3>
+          <p>Cerâmica artesanal para presentear. No Clube Marina Barra Clube, Estrada da Barra da Tijuca 777.</p>
+          <a class="btn claro" href="https://www.google.com/maps/search/?api=1&query=Marina+Barra+Clube+Estrada+da+Barra+da+Tijuca+777" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENCOMENDAS -->
+<section class="encomendas" id="encomendas">
+  <div class="wrap">
+    <div>
+      <p class="sobre-titulo">Encomendas</p>
+      <h2>Do seu jeito, para o que você precisa.</h2>
+      <div class="tipos">
+        <div class="tipo"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 9h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></div><div><h3>Personalizadas ou não</h3><p>Peças únicas para presentear ou para a sua casa.</p></div></div>
+        <div class="tipo"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></div><div><h3>Corporativas ou não</h3><p>Ideais para empresas, eventos, lembranças e muito mais.</p></div></div>
+        <div class="tipo"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/><path d="M12 17s-2.5-1.5-2.5-3a1.25 1.25 0 0 1 2.5-.5 1.25 1.25 0 0 1 2.5.5c0 1.5-2.5 3-2.5 3z"/></svg></div><div><h3>Feitas com carinho</h3><p>Cada detalhe pensado especialmente para você.</p></div></div>
+      </div>
+      <p class="lead" style="font-size:1rem">Já fizemos pratos personalizados, peças para consultórios e porta-lápis para festa infantil. Conte sua ideia que a gente responde pelo WhatsApp.</p>
+    </div>
+    <form class="caixa" id="form-encomenda">
+      <h3 style="font-size:1.8rem">Pedir orçamento</h3>
+      <div class="duas">
+        <label>Seu nome<input name="nome" required></label>
+        <label>WhatsApp<input name="tel" type="tel" placeholder="(21) 9…" required></label>
+      </div>
+      <div class="duas">
+        <label>Tipo
+          <select name="tipo"><option>Presente personalizado</option><option>Corporativo / empresa</option><option>Festa / lembrancinha</option><option>Peça para casa</option><option>Outro</option></select>
+        </label>
+        <label>Quantidade aprox.<input name="qtd" type="number" min="1" value="1"></label>
+      </div>
+      <label>Para quando?<input name="quando" type="date"></label>
+      <label>Conte sua ideia<textarea name="ideia" rows="4" placeholder="Cores, tamanho, nomes, referências…"></textarea></label>
+      <button class="btn terra" type="submit">Enviar pelo WhatsApp</button>
+      <p class="nota" style="margin:0">Abre o WhatsApp do estúdio com sua mensagem pronta.</p>
+    </form>
+  </div>
+</section>
+
+<!-- VISITE -->
+<section class="visite" id="visite">
+  <div class="wrap">
+    <div>
+      <p class="sobre-titulo">Visite</p>
+      <h2>Venha conhecer o estúdio</h2>
+      <p>Av. das Américas, 5001, sala 303<br>Shopping Midtown Nova Ipanema<br>Barra da Tijuca, Rio de Janeiro, RJ · 22640-100</p>
+      <table class="horarios-func">
+        <tr class="fechado"><td>Segunda</td><td>Fechado</td></tr>
+        <tr><td>Terça</td><td>9h às 20h</td></tr>
+        <tr><td>Quarta</td><td>Turmas das 9h às 16h30 <span class="conf">a confirmar</span></td></tr>
+        <tr><td>Quinta</td><td>9h às 20h</td></tr>
+        <tr><td>Sexta</td><td>9h às 17h <span class="conf">a confirmar</span></td></tr>
+        <tr><td>Sábado</td><td>9h às 13h30</td></tr>
+        <tr class="fechado"><td>Domingo</td><td>Fechado</td></tr>
+      </table>
+      <div class="contatos">
+        <a class="btn" href="#" onclick="return zap('Olá! Vim pelo site do Estúdio Areia.')">WhatsApp</a>
+        <a class="btn claro" href="https://www.instagram.com/estudioareia_ceramica/" target="_blank" rel="noopener">@estudioareia_ceramica</a>
+      </div>
+    </div>
+    <div class="mapa">
+      <iframe title="Mapa do Estúdio Areia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Midtown+Nova+Ipanema,+Av.+das+Am%C3%A9ricas,+5001,+Barra+da+Tijuca,+Rio+de+Janeiro&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#topo"><small>ESTÚDIO</small><b>AREIA</b><i>FLAVIA CORDEIRO · NÉLIA MELLO</i></a>
+    <div>Av. das Américas 5001, sala 303 · Barra da Tijuca, RJ<br>(21) 99824-9841 · <a href="https://www.instagram.com/estudioareia_ceramica/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><a href="painel.html">Área do estúdio</a></div>
+  </div>
+</footer>
+
+<a class="zap" href="#" onclick="return zap('Olá! Vim pelo site do Estúdio Areia.')" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<!-- MODAL DE AGENDAMENTO -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" onclick="if(event.target===this)fecharModal()">
+  <div class="painel-modal">
+    <button class="fechar" onclick="fecharModal()" aria-label="Fechar">×</button>
+    <div class="passos" id="passos"></div>
+    <div id="conteudo-modal"></div>
+  </div>
+</div>
+
+<script>
+/* ===== Dados (quadro de horários do Instagram, 26/out) ===== */
+const WHATSAPP = '5521998249841';
+const DIAS = ['Terça','Quarta','Quinta','Sexta','Sábado'];
+const DIA_JS = {Terça:2,Quarta:3,Quinta:4,Sexta:5,Sábado:6};
+const TURMAS_PADRAO = [
+  {id:'ter-09',dia:'Terça', hora:'9h às 11h',      prof:'Alex Chagas',  cheia:false},
+  {id:'ter-11',dia:'Terça', hora:'11h às 13h',     prof:'Alex Chagas',  cheia:false},
+  {id:'ter-15',dia:'Terça', hora:'15h às 17h',     prof:'Flávia Cordeiro', cheia:false},
+  {id:'ter-18',dia:'Terça', hora:'18h às 20h',     prof:'Flávia Cordeiro', cheia:false},
+  {id:'qua-09',dia:'Quarta',hora:'9h às 11h',      prof:'Nélia Mello',  cheia:false},
+  {id:'qua-11',dia:'Quarta',hora:'11h30 às 13h30', prof:'Nélia Mello',  cheia:false},
+  {id:'qua-14',dia:'Quarta',hora:'14h30 às 16h30', prof:'Flávia Cordeiro', cheia:true},
+  {id:'qui-09',dia:'Quinta',hora:'9h às 11h',      prof:'Flávia Cordeiro', cheia:false},
+  {id:'qui-11',dia:'Quinta',hora:'11h30 às 13h30', prof:'Flávia Cordeiro', cheia:false},
+  {id:'qui-15',dia:'Quinta',hora:'15h às 17h',     prof:'Nélia Mello',  cheia:false},
+  {id:'qui-18',dia:'Quinta',hora:'18h às 20h',     prof:'Nélia Mello',  cheia:true},
+  {id:'sex-09',dia:'Sexta', hora:'9h às 11h',      prof:'Nélia Mello',  cheia:true},
+  {id:'sex-11',dia:'Sexta', hora:'11h30 às 13h30', prof:'Nélia Mello',  cheia:true},
+  {id:'sex-15',dia:'Sexta', hora:'15h às 17h',     prof:'Flávia Cordeiro', cheia:true},
+  {id:'sab-09',dia:'Sábado',hora:'9h às 11h',      prof:'Flávia Cordeiro e/ou Nélia Mello', cheia:true},
+  {id:'sab-11',dia:'Sábado',hora:'11h30 às 13h30', prof:'Flávia Cordeiro e/ou Nélia Mello', cheia:true},
+];
+/* O painel do estúdio (painel.html) grava alterações no navegador; o site lê de lá. */
+function turmas(){
+  try{const s=JSON.parse(localStorage.getItem('areia_turmas'));if(Array.isArray(s)&&s.length)return s}catch(e){}
+  return TURMAS_PADRAO;
+}
+function cheia(t){return t.capacidade? (t.ocupadas||0)>=t.capacidade : !!t.cheia}
+
+/* Aviso do Bazar some depois do evento */
+if(new Date()>new Date('2026-12-12T20:00:00-03:00'))document.getElementById('aviso-bazar').remove();
+
+/* ===== Fotos provisórias ===== */
+const VASO='<svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M38 8h24M40 8c0 10-4 14-12 22-10 10-14 22-12 40 2 20 14 38 34 42 20-4 32-22 34-42 2-18-2-30-12-40-8-8-12-12-12-22"/><path d="M22 62c18 6 38 6 56 0"/></svg>';
+document.querySelectorAll('[data-foto]').forEach(el=>{
+  el.classList.add('foto');
+  el.innerHTML=VASO+'<span class="etq"><em>foto provisória</em>'+el.dataset.foto+'</span>';
+});
+
+/* ===== Quadro de horários ===== */
+let filtroProf='Todos';
+function montarFiltros(){
+  const profs=['Todos','Flávia Cordeiro','Nélia Mello','Alex Chagas'];
+  document.getElementById('filtros').innerHTML=profs.map(p=>
+    `<button class="chip ${p===filtroProf?'ativo':''}" onclick="filtroProf='${p}';montarFiltros();montarQuadro()">${p==='Todos'?'Todos':'Prof. '+p.split(' ')[0]}</button>`).join('');
+}
+function montarQuadro(){
+  const ts=turmas();
+  document.getElementById('quadro').innerHTML=DIAS.map(dia=>{
+    const lista=ts.filter(t=>t.dia===dia && (filtroProf==='Todos'||t.prof.includes(filtroProf)));
+    return `<div class="dia"><h4>${dia}</h4><div class="lista">${
+      lista.length? lista.map(t=>{const c=cheia(t);return `
+        <button class="turma ${c?'cheia':''}" onclick="abrirAgendamento('${t.id}')">
+          <div class="hora">${t.hora}</div>
+          <div class="quem">Prof. ${t.prof}</div>
+          <span class="status ${c?'sem':'vaga'}">${c?'Sem vaga':(t.capacidade?(t.capacidade-(t.ocupadas||0))+' vaga(s)':'Com vaga')}</span>
+        </button>`}).join('') : '<div class="vazio">—</div>'
+    }</div></div>`;
+  }).join('');
+}
+montarFiltros();montarQuadro();
+
+/* ===== WhatsApp ===== */
+function zap(msg){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');return false}
+document.getElementById('form-encomenda').addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  zap(`Olá! Gostaria de um orçamento de encomenda.\n\nNome: ${f.get('nome')}\nWhatsApp: ${f.get('tel')}\nTipo: ${f.get('tipo')}\nQuantidade: ${f.get('qtd')}\nPara quando: ${f.get('quando')||'a combinar'}\nIdeia: ${f.get('ideia')||'-'}`);
+});
+
+/* ===== Agendamento ===== */
+let ag={};
+const PASSOS=4;
+function abrirAgendamento(turmaId,tipo){
+  ag={turmaId:turmaId||null,tipo:tipo||null,pagamento:'estudio'};
+  const t=turmaId&&turmas().find(x=>x.id===turmaId);
+  if(t&&cheia(t))ag.tipo='espera';
+  document.getElementById('modal').classList.add('aberto');
+  document.body.style.overflow='hidden';
+  passo(ag.tipo==='espera'?2:1);
+}
+function fecharModal(){document.getElementById('modal').classList.remove('aberto');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharModal()});
+
+function proximasDatas(dia,n=4){
+  const alvo=DIA_JS[dia],out=[],d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+1);
+  while(out.length<n){if(d.getDay()===alvo)out.push(new Date(d));d.setDate(d.getDate()+1)}
+  return out;
+}
+const fmtData=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+const turmaAtual=()=>turmas().find(x=>x.id===ag.turmaId);
+const nomeTipo={experimental:'Aula experimental',matricula:'Matrícula na turma fixa',espera:'Lista de espera'};
+
+function passo(n){
+  ag.passo=n;
+  document.getElementById('passos').innerHTML=Array.from({length:PASSOS},(_,i)=>`<i class="${i<n?'feito':''}"></i>`).join('');
+  const c=document.getElementById('conteudo-modal'), t=turmaAtual();
+  const livres=turmas().filter(x=>!cheia(x));
+
+  if(n===1){
+    c.innerHTML=`
+      <h3 id="modal-titulo">Como você quer começar?</h3>
+      <p class="sub">${t?`Turma de <b>${t.dia}, ${t.hora}</b> com Prof. ${t.prof}.`:'Escolha o tipo e a turma.'}</p>
+      <div class="opcoes">
+        ${opc('experimental','Aula experimental','Um encontro de 2h para conhecer o estúdio. R$ — (a confirmar)')}
+        ${opc('matricula','Matrícula na turma fixa','Vaga garantida toda semana neste horário. Mensalidade R$ — (a confirmar)')}
+      </div>
+      ${t?'':`<label>Turma
+        <select id="sel-turma">${livres.map(x=>`<option value="${x.id}">${x.dia} · ${x.hora} · Prof. ${x.prof.split(' ')[0]}</option>`).join('')}</select></label>`}
+      <div class="nav-modal"><span></span><button class="btn terra" id="avancar" ${ag.tipo?'':'disabled'} onclick="${t?'':`ag.turmaId=document.getElementById('sel-turma').value;`}passo(2)">Continuar</button></div>`;
+    c.querySelectorAll('.opcao').forEach(b=>b.onclick=()=>{ag.tipo=b.dataset.v;c.querySelectorAll('.opcao').forEach(o=>o.classList.toggle('sel',o===b));document.getElementById('avancar').disabled=false});
+  }
+
+  if(n===2){
+    const espera=ag.tipo==='espera';
+    c.innerHTML=`
+      <h3 id="modal-titulo">${espera?'Entrar na lista de espera':'Seus dados'}</h3>
+      <p class="sub">${espera?`A turma de <b>${t.dia}, ${t.hora}</b> está cheia. Deixe seu contato que o estúdio avisa assim que abrir uma vaga.`:`${nomeTipo[ag.tipo]} · ${t.dia}, ${t.hora}`}</p>
+      <form id="form-dados" style="display:grid;gap:1rem">
+        <label>Nome completo<input name="nome" required value="${ag.nome||''}"></label>
+        <div class="duas">
+          <label>WhatsApp<input name="tel" type="tel" required placeholder="(21) 9…" value="${ag.tel||''}"></label>
+          <label>E-mail<input name="email" type="email" value="${ag.email||''}"></label>
+        </div>
+        ${ag.tipo==='experimental'?`<label>Data da aula<select name="data">${proximasDatas(t.dia).map(d=>`<option>${fmtData(d)}</option>`).join('')}</select></label>`:''}
+        ${ag.tipo==='matricula'?`<label>Quero começar em<select name="data">${proximasDatas(t.dia).map(d=>`<option>${fmtData(d)}</option>`).join('')}</select></label>`:''}
+        <label>Experiência com cerâmica<select name="nivel"><option>Nunca fiz</option><option>Já fiz algumas aulas</option><option>Pratico há algum tempo</option></select></label>
+        <div class="nav-modal">
+          <button type="button" class="btn claro" onclick="${espera?'fecharModal()':'passo(1)'}">${espera?'Cancelar':'Voltar'}</button>
+          <button class="btn terra" type="submit">${espera?'Entrar na lista':'Continuar'}</button>
+        </div>
+      </form>`;
+    document.getElementById('form-dados').onsubmit=e=>{
+      e.preventDefault();Object.assign(ag,Object.fromEntries(new FormData(e.target)));
+      if(espera){ag.pagamento='-';salvar();passo(4)}else passo(3);
+    };
+  }
+
+  if(n===3){
+    c.innerHTML=`
+      <h3 id="modal-titulo">Pagamento</h3>
+      <p class="sub">Escolha como prefere pagar. <span class="conf">valores e meios a confirmar</span></p>
+      <div class="resumo">
+        <div><span>${nomeTipo[ag.tipo]}</span><b>${t.dia}, ${t.hora}</b></div>
+        <div><span>Data</span><b>${ag.data}</b></div>
+        <div><span>Com</span><b>${t.prof}</b></div>
+        <div><span>Valor</span><b>R$ — a confirmar</b></div>
+      </div>
+      <div class="opcoes">
+        ${opc('estudio','Pagar no estúdio','Pix, cartão ou dinheiro no dia. Se tiver um imprevisto, é só avisar.',ag.pagamento)}
+        ${opc('pix','Pix agora','Vaga confirmada na hora.',ag.pagamento)}
+        ${opc('cartao','Cartão de crédito','Pagamento seguro pelo site.',ag.pagamento)}
+      </div>
+      <div id="detalhe-pag"></div>
+      <div class="nav-modal"><button class="btn claro" onclick="passo(2)">Voltar</button><button class="btn terra" onclick="salvar();passo(4)">Confirmar agendamento</button></div>`;
+    const det=()=>{document.getElementById('detalhe-pag').innerHTML=
+      ag.pagamento==='pix'?`<div class="pix"><div class="qr"></div><div><b>QR Code Pix</b><br><small>Na versão final, o QR Code é gerado automaticamente e a vaga é confirmada assim que o pagamento cai. (Simulação)</small></div></div>`:
+      ag.pagamento==='cartao'?`<p class="nota">Na versão final você é levado ao checkout seguro (ex.: Mercado Pago) para pagar com cartão. (Simulação)</p>`:''};
+    c.querySelectorAll('.opcao').forEach(b=>b.onclick=()=>{ag.pagamento=b.dataset.v;c.querySelectorAll('.opcao').forEach(o=>o.classList.toggle('sel',o===b));det()});
+    det();
+  }
+
+  if(n===4){
+    const espera=ag.tipo==='espera';
+    const pagTxt={estudio:'Pagar no estúdio',pix:'Pix',cartao:'Cartão','-':'-'}[ag.pagamento];
+    const msg=`Olá! Acabei de ${espera?'entrar na lista de espera':'agendar'} pelo site.\n\nCódigo: ${ag.codigo}\n${nomeTipo[ag.tipo]}: ${t.dia}, ${t.hora} (Prof. ${t.prof})\n${ag.data?'Data: '+ag.data+'\n':''}Nome: ${ag.nome}\nPagamento: ${pagTxt}`;
+    c.innerHTML=`<div class="ok">
+      <div class="selo">✓</div>
+      <h3 id="modal-titulo">${espera?'Você está na lista!':'Agendamento recebido!'}</h3>
+      <p class="sub">${espera?'Avisaremos pelo WhatsApp quando abrir uma vaga.':`${nomeTipo[ag.tipo]} · ${ag.data}`}</p>
+      <div class="codigo">${ag.codigo}</div>
+      <p class="nota">Guarde este código. Para agilizar, envie a confirmação para o estúdio:</p>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem">
+        <button class="btn terra" onclick='zap(${JSON.stringify(msg)})'>Enviar pelo WhatsApp</button>
+        <button class="btn claro" onclick="fecharModal()">Fechar</button>
+      </div>
+      <p class="nota">Protótipo: o pedido fica salvo apenas neste navegador e aparece na <a href="painel.html">área do estúdio</a>.</p>
+    </div>`;
+  }
+}
+function opc(v,titulo,desc,atual){
+  return `<button type="button" class="opcao ${(atual||ag.tipo)===v?'sel':''}" data-v="${v}"><span class="bola"></span><span><b>${titulo}</b><small>${desc}</small></span></button>`;
+}
+function salvar(){
+  const t=turmaAtual();
+  ag.codigo='AREIA-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const lista=JSON.parse(localStorage.getItem('areia_reservas')||'[]');
+  lista.unshift({codigo:ag.codigo,criado:new Date().toISOString(),tipo:ag.tipo,turmaId:t.id,turma:`${t.dia}, ${t.hora}`,prof:t.prof,
+    data:ag.data||'',nome:ag.nome,tel:ag.tel,email:ag.email||'',nivel:ag.nivel,pagamento:ag.pagamento,
+    status:ag.tipo==='espera'?'espera':(ag.pagamento==='estudio'?'pendente':'pago')});
+  localStorage.setItem('areia_reservas',JSON.stringify(lista));
+}
+</script>
+</body>
+</html>
