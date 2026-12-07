@@ -20,4 +20,4 @@ No GitHub Pages: *Settings → Pages → Deploy from branch → main / (root)*.
 ## Personalizar
 
 - Cores e fontes: `assets/style.css` (variáveis no topo: azul-marinho `#1a2632` e fonte Poppins, as mesmas do site da Avanço).
-- Logo: o cabeçalho usa um logotipo em texto. Para usar o logo oficial, troque o bloco `.wordmark` em `index.html` e `gerar.html` por `<img src="assets/logo.svg" alt="Avanço Realizações">` (de preferência a versão branca do logo, já que o fundo é escuro).
+- Logo: `assets/logo-branco.png` (versão branca, para o fundo azul-marinho). Para trocar, substitua esse arquivo.

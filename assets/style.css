@@ -38,7 +38,7 @@ body {
   text-align: center;
 }
 .brand { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
-.brand img { height: 44px; width: auto; display: block; }
+.brand .logo { height: 52px; width: auto; display: block; }
 .wordmark { line-height: 1; }
 .wordmark .w1 { font-weight: 600; font-size: 24px; letter-spacing: .32em; margin-right: -.32em; display: block; }
 .wordmark .w2 { font-weight: 300; font-size: 10.5px; letter-spacing: .52em; margin-right: -.52em; display: block; margin-top: 6px; color: #c9d1d8; }
