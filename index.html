@@ -256,7 +256,7 @@ nav.menu a.ativo::after{transform:scaleX(1)}
 .tec-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:var(--branco);cursor:pointer;font-size:1.1rem;transition:background .25s}
 @media(hover:hover){.tec-nav button:hover{background:rgba(255,255,255,.12)}}
 @media(max-width:1000px){.explorar{grid-template-columns:1fr}.tec-lista{display:flex;overflow-x:auto;gap:.5rem;border:0;scrollbar-width:none;padding-bottom:.4rem;scroll-snap-type:x mandatory}.tec-lista::-webkit-scrollbar{display:none}.tec-item{grid-template-columns:auto auto;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:.55rem 1rem;white-space:nowrap;scroll-snap-align:start}.tec-item b{font-size:1.05rem;font-family:var(--sans);font-weight:400}.tec-item .seta,.tec-item::before{display:none}.tec-item.ativo{background:var(--creme);color:var(--oliva);border-color:var(--creme)}}
-@media(max-width:700px){.tec-palco{grid-template-columns:1fr}.tec-midia{min-height:0;aspect-ratio:4/5}}
+@media(max-width:700px){.tec-palco{grid-template-columns:1fr}.tec-midia{min-height:0;aspect-ratio:auto;height:min(118vw,560px)}}
 /* processo / linha do tempo */
 .processo{margin-top:clamp(4rem,8vw,6.5rem)}
 .processo h3{font-size:clamp(1.9rem,3.4vw,2.8rem);margin-bottom:2rem}
