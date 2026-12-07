@@ -1,0 +1,242 @@
+[
+ {
+  "arquivo": "img/pecas/prato-arvore-do-amor.jpg",
+  "mini": "img/pecas/prato-arvore-do-amor-800.jpg",
+  "tipo": "foto",
+  "tema": "pecas",
+  "legenda": "Prato “Árvore do Amor”",
+  "largura": 1600,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgLjDLVR-1C/"
+ },
+ {
+  "arquivo": "video/craterado.mp4",
+  "capa": "video/craterado-capa.jpg",
+  "tipo": "video",
+  "tema": "pecas",
+  "legenda": "A técnica craterado",
+  "largura": 720,
+  "altura": 1280,
+  "post": "https://www.instagram.com/p/DfdUcnshofl/"
+ },
+ {
+  "arquivo": "img/aulas/aula-bancada-1.jpg",
+  "mini": "img/aulas/aula-bancada-1-800.jpg",
+  "tipo": "foto",
+  "tema": "aulas",
+  "legenda": "Concentração na bancada",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgXwQvrG-yN/"
+ },
+ {
+  "arquivo": "img/pecas/um-mar-de-beleza.jpg",
+  "mini": "img/pecas/um-mar-de-beleza-800.jpg",
+  "tipo": "foto",
+  "tema": "pecas",
+  "legenda": "“Um mar de beleza”: travessa em azul",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgdneA0NqeP/"
+ },
+ {
+  "arquivo": "img/processo/pintura-caneca.jpg",
+  "mini": "img/processo/pintura-caneca-800.jpg",
+  "tipo": "foto",
+  "tema": "processo",
+  "legenda": "Pintura à mão numa peça",
+  "largura": 1251,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgIjVeXI5hW/"
+ },
+ {
+  "arquivo": "img/eventos/ceramica-e-vinho-2.jpg",
+  "mini": "img/eventos/ceramica-e-vinho-2-800.jpg",
+  "tipo": "foto",
+  "tema": "eventos",
+  "legenda": "Cerâmica & Vinho",
+  "largura": 720,
+  "altura": 1280,
+  "post": "https://www.instagram.com/p/Df5jwTdu2O6/"
+ },
+ {
+  "arquivo": "img/encomendas/prato-personalizado-ilustracao.jpg",
+  "mini": "img/encomendas/prato-personalizado-ilustracao-800.jpg",
+  "tipo": "foto",
+  "tema": "encomendas",
+  "legenda": "Prato personalizado com ilustração",
+  "largura": 1600,
+  "altura": 1599,
+  "post": "https://www.instagram.com/p/DgQHINBG7BQ/"
+ },
+ {
+  "arquivo": "img/processo/modelagem-terracota.jpg",
+  "mini": "img/processo/modelagem-terracota-800.jpg",
+  "tipo": "foto",
+  "tema": "processo",
+  "legenda": "Modelagem em barro vermelho",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgQky17owKr/"
+ },
+ {
+  "arquivo": "img/espaco/atelie-prateleiras.jpg",
+  "mini": "img/espaco/atelie-prateleiras-800.jpg",
+  "tipo": "foto",
+  "tema": "espaco",
+  "legenda": "O ateliê, com as prateleiras de peças",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgXwQvrG-yN/"
+ },
+ {
+  "arquivo": "img/pecas/prato-azul-pintado.jpg",
+  "mini": "img/pecas/prato-azul-pintado-800.jpg",
+  "tipo": "foto",
+  "tema": "pecas",
+  "legenda": "Prato pintado em azul e branco",
+  "largura": 1296,
+  "altura": 1504,
+  "post": "https://www.instagram.com/p/DgXnG54BEGk/"
+ },
+ {
+  "arquivo": "video/feito-a-mao.mp4",
+  "capa": "video/feito-a-mao-capa.jpg",
+  "tipo": "video",
+  "tema": "processo",
+  "legenda": "Feito à mão, sem pressa",
+  "largura": 720,
+  "altura": 1280,
+  "post": "https://www.instagram.com/p/DgivM7fNKIQ/"
+ },
+ {
+  "arquivo": "img/aulas/aula-conversa.jpg",
+  "mini": "img/aulas/aula-conversa-800.jpg",
+  "tipo": "foto",
+  "tema": "aulas",
+  "legenda": "Aula no ateliê",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgQky17owKr/"
+ },
+ {
+  "arquivo": "img/processo/peca-grande-modelagem.jpg",
+  "mini": "img/processo/peca-grande-modelagem-800.jpg",
+  "tipo": "foto",
+  "tema": "processo",
+  "legenda": "Ajustando uma peça grande",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"
+ },
+ {
+  "arquivo": "img/encomendas/entrega-prato-personalizado.jpg",
+  "mini": "img/encomendas/entrega-prato-personalizado-800.jpg",
+  "tipo": "foto",
+  "tema": "encomendas",
+  "legenda": "Entrega de um prato personalizado",
+  "largura": 1326,
+  "altura": 1326,
+  "post": "https://www.instagram.com/p/DgQHINBG7BQ/"
+ },
+ {
+  "arquivo": "img/eventos/ceramica-e-vinho-1.jpg",
+  "mini": "img/eventos/ceramica-e-vinho-1-800.jpg",
+  "tipo": "foto",
+  "tema": "eventos",
+  "legenda": "Cerâmica & Vinho",
+  "largura": 720,
+  "altura": 1280,
+  "post": "https://www.instagram.com/p/Df5jwTdu2O6/"
+ },
+ {
+  "arquivo": "img/processo/placas-de-barro.jpg",
+  "mini": "img/processo/placas-de-barro-800.jpg",
+  "tipo": "foto",
+  "tema": "processo",
+  "legenda": "Montagem com placas de barro",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgQky17owKr/"
+ },
+ {
+  "arquivo": "img/aulas/aula-acabamento.jpg",
+  "mini": "img/aulas/aula-acabamento-800.jpg",
+  "tipo": "foto",
+  "tema": "aulas",
+  "legenda": "Acabamento de uma peça em aula",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgQky17owKr/"
+ },
+ {
+  "arquivo": "video/ceramica-e-vinho.mp4",
+  "capa": "video/ceramica-e-vinho-capa.jpg",
+  "tipo": "video",
+  "tema": "eventos",
+  "legenda": "Cerâmica & Vinho",
+  "largura": 720,
+  "altura": 1280,
+  "post": "https://www.instagram.com/p/Df5jwTdu2O6/"
+ },
+ {
+  "arquivo": "img/aulas/aula-terracota.jpg",
+  "mini": "img/aulas/aula-terracota-800.jpg",
+  "tipo": "foto",
+  "tema": "aulas",
+  "legenda": "Aula com barro vermelho",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgQky17owKr/"
+ },
+ {
+  "arquivo": "img/processo/modelagem-bancada.jpg",
+  "mini": "img/processo/modelagem-bancada-800.jpg",
+  "tipo": "foto",
+  "tema": "processo",
+  "legenda": "Mão na massa na bancada",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"
+ },
+ {
+  "arquivo": "img/eventos/ceramica-e-vinho-3.jpg",
+  "mini": "img/eventos/ceramica-e-vinho-3-800.jpg",
+  "tipo": "foto",
+  "tema": "eventos",
+  "legenda": "Cerâmica & Vinho",
+  "largura": 720,
+  "altura": 1280,
+  "post": "https://www.instagram.com/p/Df5jwTdu2O6/"
+ },
+ {
+  "arquivo": "img/aulas/aula-sorriso.jpg",
+  "mini": "img/aulas/aula-sorriso-800.jpg",
+  "tipo": "foto",
+  "tema": "aulas",
+  "legenda": "Aula no Estúdio Areia",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgfsmW6Gwnr/"
+ },
+ {
+  "arquivo": "img/aulas/aula-bancada-2.jpg",
+  "mini": "img/aulas/aula-bancada-2-800.jpg",
+  "tipo": "foto",
+  "tema": "aulas",
+  "legenda": "Alisando a peça com esponja",
+  "largura": 1200,
+  "altura": 1600,
+  "post": "https://www.instagram.com/p/DgXwQvrG-yN/"
+ },
+ {
+  "arquivo": "img/eventos/ceramica-e-vinho-4.jpg",
+  "mini": "img/eventos/ceramica-e-vinho-4-800.jpg",
+  "tipo": "foto",
+  "tema": "eventos",
+  "legenda": "Cerâmica & Vinho",
+  "largura": 720,
+  "altura": 1280,
+  "post": "https://www.instagram.com/p/Df5jwTdu2O6/"
+ }
+]
