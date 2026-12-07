@@ -192,7 +192,7 @@
       fillCorretores();
 
       const base = location.href.replace(/coordenador\.html.*$/, "").replace(/[?#].*$/, "");
-      link = base + "?v=" + A.encode(v);
+      link = window.PREVIEW ? "cliente.html#v=" + A.encode(v) : base + "?v=" + A.encode(v);
 
       const quando = A.relativeDay(v.d);
       const hora = A.fmtTime(v.h);
@@ -215,6 +215,7 @@
       $("send").href = "https://wa.me/" + A.waNumber(v.w) + "?text=" + encodeURIComponent(msg);
       $("send").textContent = `Enviar para ${A.firstName(v.c)} no WhatsApp`;
       $("preview").href = link;
+      if (window.PREVIEW) $("preview").target = "_self";
       $("result").classList.remove("hidden");
       $("result").scrollIntoView({ behavior: "smooth", block: "start" });
     });

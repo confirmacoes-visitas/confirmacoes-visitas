@@ -94,12 +94,15 @@
 
   function marcaHTML(m) {
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    if (m.logo) return `<img class="imob-logo" src="${esc(m.logo)}" alt="${esc(m.nome)}">`;
+    if (m.logo) return `<img class="imob-logo" src="${esc(m.logo)}" alt="${esc(m.nome + (m.sub ? " " + m.sub : ""))}" style="height:${Number(m.alturaLogo) || 48}px">`;
     return `<span class="imob"><span class="imob-n">${esc(m.nome)}</span>${m.sub ? `<span class="imob-s">${esc(m.sub)}</span>` : ""}</span>`;
   }
 
   function aplicarMarca(m) {
-    document.documentElement.style.setProperty("--brand", m.cor || "#1a2632");
+    const r = document.documentElement.style;
+    r.setProperty("--brand", m.cor || "#1a2632");
+    r.setProperty("--brand-bg", m.fundo || m.cor || "#1a2632");
+    r.setProperty("--brand-btn", m.botao || m.cor || "#1a2632");
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", m.cor || "#1a2632");
   }

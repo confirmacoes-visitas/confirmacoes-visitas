@@ -21,12 +21,19 @@ window.CONFIG = {
   ],
 
   // Imobiliárias parceiras: nome e cores aparecem no topo da página do cliente.
-  // Para usar o logo de verdade, coloque o arquivo em assets/ e preencha "logo" (ex.: "assets/lopes.png").
+  // cor = botões; fundo = topo (cor ou degradê); logo = arquivo em assets/logos (branco/transparente); alturaLogo em px.
   IMOBILIARIAS: [
-    { id: "lopes", nome: "Lopes", sub: "Prime", cor: "#eb194b" },
-    { id: "sawala", nome: "Sawala", sub: "Imóveis", cor: "#c8101a" },
-    { id: "somma", nome: "Somma", sub: "Rio", cor: "#0a6fd6" },
-    { id: "patrimovel", nome: "Patrimóvel", sub: "Imobiliária", cor: "#141414" }
+    { id: "lopes", nome: "Lopes", sub: "Prime", cor: "#e61746", fundo: "#e61746",
+      logo: "assets/logos/lopes.png", alturaLogo: 46 },
+    { id: "sawala", nome: "Sawala", sub: "Imobiliária", cor: "#d90d15",
+      fundo: "radial-gradient(120% 140% at 50% 0%, #2b2b28 0%, #1b1b19 60%, #121211 100%)",
+      logo: "assets/logos/sawala.png", alturaLogo: 74 },
+    { id: "somma", nome: "Somma", sub: "Rio", cor: "#0a84e0",
+      fundo: "linear-gradient(135deg, #0280f3 0%, #0aa8c8 55%, #12cf8d 100%)",
+      botao: "linear-gradient(135deg, #0280f3 0%, #12cf8d 100%)",
+      logo: "assets/logos/somma.png", alturaLogo: 82 },
+    { id: "patrimovel", nome: "Patrimóvel", sub: "Imobiliária", cor: "#d6362b", fundo: "#d6362b",
+      logo: "assets/logos/patrimovel.png", alturaLogo: 36 }
   ],
 
   // Visual usado para corretor autônomo (o nome digitado vira a "marca").
