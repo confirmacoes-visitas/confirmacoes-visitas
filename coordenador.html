@@ -59,9 +59,10 @@
         <label class="field" for="emp">Empreendimento</label>
         <select id="emp" required></select>
 
-        <div id="box-un" class="hidden">
+        <div id="box-un">
           <label class="field" for="un">Unidade <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
-          <select id="un"></select>
+          <select id="un" class="hidden"></select>
+          <input type="text" id="unt" placeholder="Ex.: Apto 1201, Bloco 2">
         </div>
 
         <label class="field" for="l">Local da visita</label>
@@ -156,9 +157,13 @@
       const e = C.EMPREENDIMENTOS.find((x) => x.id === $("emp").value);
       $("l").value = e ? e.endereco : "";
       const un = (e && e.unidades) || [];
-      $("box-un").classList.toggle("hidden", !un.length);
+      $("un").classList.toggle("hidden", !un.length);
+      $("unt").classList.toggle("hidden", !!un.length);
+      $("unt").value = "";
       $("un").innerHTML = '<option value="">—</option>' + un.map((u) => `<option>${esc(u)}</option>`).join("");
     });
+
+    const un0 = () => $("un").classList.contains("hidden") ? $("unt").value : $("un").value;
 
     // Data padrão: amanhã
     const t = new Date(); t.setDate(t.getDate() + 1);
@@ -173,7 +178,7 @@
         i: A.novoId(),
         n: $("n").value.trim(),
         e: e.nome,
-        u: $("un").value || undefined,
+        u: (un0() || "").trim() || undefined,
         d: $("d").value,
         h: $("h").value,
         l: local || undefined,
