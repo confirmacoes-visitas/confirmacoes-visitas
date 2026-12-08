@@ -15,7 +15,7 @@ window.CONFIG = {
       maps: "Rua Wellington Jones Paiva, 135, Vargem Pequena, Rio de Janeiro" },
     { id: "terrah", nome: "Terrah Américas Clube", endereco: "Rua Dom Bosco — Recreio dos Bandeirantes, Rio de Janeiro" },
     { id: "santahelena", nome: "Collection Santa Helena", endereco: "Avenida Luther King, 166 (Cond. Santa Helena) — Barra da Tijuca, Rio de Janeiro", unidades: ["Casa 1", "Casa 2"] },
-    { id: "santahelena2", nome: "Collection Santa Helena 2", endereco: "Avenida Luther King, 99 — Barra da Tijuca, Rio de Janeiro" },
+    { id: "santahelena2", nome: "Collection Santa Helena 2", endereco: "Avenida Luther King, 99 — Barra da Tijuca, Rio de Janeiro", unidades: ["Casa 1", "Casa 2", "Casa 3"] },
     { id: "alameda", nome: "Collection Alameda", endereco: "Rua José Leal da Silva, 135 (Cond. Alameda dos Eucaliptos) — Barra da Tijuca, Rio de Janeiro",
       unidades: ["Casa 1", "Casa 2", "Casa 3", "Casa 4", "Casa 5"] }
   ],
