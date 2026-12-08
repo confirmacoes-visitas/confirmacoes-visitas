@@ -3,7 +3,7 @@
 window.CONFIG = {
   // URL do Apps Script da planilha (Implantar → Nova implantação → App da Web).
   // Enquanto estiver vazia, o site funciona normalmente, mas não grava na planilha.
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyd_G5x5K2nDmE_PH4VRodNXwcR2Jqtmxb-Z09hH2xS-2Yot1heD8wsmS-SWROTXIqzMg/exec",
 
   // Empreendimentos da Avanço Realizações (fonte: avancorealizacoes.com.br)
   EMPREENDIMENTOS: [
