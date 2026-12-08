@@ -78,6 +78,11 @@
       </div>
     </section>
 
+    <!-- Carregando (link curto) -->
+    <section id="step-loading" class="card status hidden">
+      <p class="lead" style="margin:8px 0">Carregando sua visita…</p>
+    </section>
+
     <!-- Link inválido -->
     <section id="step-invalid" class="card status fade-in hidden">
       <h1>Link inválido</h1>
@@ -105,11 +110,23 @@
     };
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    // Dados da visita vêm no link: ?v=<base64url>
+    // Dados da visita: ?id=<código curto> (busca na planilha) ou ?v=<dados no próprio link>
     const params = new URLSearchParams(location.search);
-    const raw = params.get("v") || (location.hash.startsWith("#v=") ? location.hash.slice(3) : "");
-    const v = A.decodeVisita(raw);
+    const idLink = params.get("id");
+    const rawLink = params.get("v") || (location.hash.startsWith("#v=") ? location.hash.slice(3) : "");
+    if (idLink && !rawLink) {
+      $("step-loading").classList.remove("hidden");
+      A.chamarPlanilha({ acao: "buscar", id: idLink }).then((r) => {
+        $("step-loading").classList.add("hidden");
+        const vv = r && r.ok ? A.decodeVisita(r.codigo) : null;
+        if (vv) vv.i = idLink;
+        iniciar(vv, idLink);
+      });
+    } else {
+      iniciar(A.decodeVisita(rawLink), rawLink);
+    }
 
+    function iniciar(v, raw) {
     // Marca da imobiliária do corretor
     const mk = A.marca(v || {});
     A.aplicarMarca(mk);
@@ -233,6 +250,7 @@
     function safeGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
     function safeSet(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {} }
     function safeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    }
   })();
   </script>
 </body>

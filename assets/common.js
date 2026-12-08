@@ -120,11 +120,23 @@
     }).then(() => true, () => false);
   }
 
+  // Chamadas que precisam de resposta da planilha (link curto ?id=)
+  function chamarPlanilha(dados, ms) {
+    const url = (global.CONFIG || {}).SCRIPT_URL;
+    if (!url) return Promise.resolve(null);
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), ms || 15000) : 0;
+    const req = dados.acao === "buscar"
+      ? fetch(url + "?id=" + encodeURIComponent(dados.id), { signal: ctrl && ctrl.signal })
+      : fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados), signal: ctrl && ctrl.signal });
+    return req.then((r) => r.json()).then((j) => { clearTimeout(timer); return j; }, () => { clearTimeout(timer); return null; });
+  }
+
   function novoId() {
     const a = "abcdefghjkmnpqrstuvwxyz23456789";
     let s = "";
     const r = (global.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(8)) : Array.from({ length: 8 }, () => Math.random() * 256);
-    for (let i = 0; i < 8; i++) s += a[Math.floor(r[i]) % a.length];
+    for (let i = 0; i < 6; i++) s += a[Math.floor(r[i]) % a.length];
     return s;
   }
 
@@ -176,5 +188,5 @@
   }
 
   global.Avanco = { encode, decode, onlyDigits, waNumber, relativeDay, longDate, shortDate, fmtTime, firstName,
-    marca, marcaHTML, aplicarMarca, enviarPlanilha, novoId, mapsUrl, encodeVisita, decodeVisita };
+    marca, marcaHTML, aplicarMarca, enviarPlanilha, novoId, mapsUrl, encodeVisita, decodeVisita, chamarPlanilha };
 })(window);

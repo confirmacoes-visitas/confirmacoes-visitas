@@ -15,7 +15,7 @@ const ABA = "Visitas";
 const COLUNAS = [
   "ID", "Criado em", "Coordenador", "Data da visita", "Hora", "Empreendimento", "Unidade", "Local",
   "Imobiliária", "Corretor", "WhatsApp corretor", "Cliente", "WhatsApp cliente",
-  "Status", "Motivo", "Sugestão de novo horário", "Comentário do cliente", "Respondido em", "Link"
+  "Status", "Motivo", "Sugestão de novo horário", "Comentário do cliente", "Respondido em", "Link", "Código"
 ];
 const COL = Object.fromEntries(COLUNAS.map((c, i) => [c, i + 1]));
 
@@ -26,8 +26,11 @@ function configurar() {
   sh.getRange(1, 1, 1, COLUNAS.length).setValues([COLUNAS])
     .setFontWeight("bold").setBackground("#1a2632").setFontColor("#ffffff");
   sh.setFrozenRows(1);
+  sh.getRange(2, COL["ID"], sh.getMaxRows() - 1, 1).setNumberFormat("@");
+  ["WhatsApp corretor", "WhatsApp cliente"].forEach((c) => sh.getRange(2, COL[c], sh.getMaxRows() - 1, 1).setNumberFormat("@"));
   sh.setColumnWidths(1, COLUNAS.length, 140);
   sh.setColumnWidth(COL["Link"], 260);
+  sh.hideColumns(COL["Código"]);
 
   // Cores do status
   const faixa = sh.getRange(2, COL["Status"], sh.getMaxRows() - 1, 1);
@@ -44,8 +47,18 @@ function configurar() {
   if (padrao && padrao.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(padrao);
 }
 
-function doGet() {
-  return ContentService.createTextOutput("ok");
+// Link curto (?id=): a página do cliente busca aqui os dados da visita.
+function doGet(e) {
+  const id = e && e.parameter && e.parameter.id;
+  if (!id) return json({ ok: true });
+  const sh = SpreadsheetApp.getActive().getSheetByName(ABA);
+  const r = sh ? acharLinha(sh, id) : 0;
+  if (!r) return json({ ok: false, erro: "não encontrada" });
+  return json({ ok: true, codigo: String(sh.getRange(r, COL["Código"]).getValue()) });
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
@@ -64,7 +77,7 @@ function doPost(e) {
           "Data da visita": dataBR(d.data), "Hora": d.hora, "Empreendimento": d.empreendimento,
           "Unidade": d.unidade, "Local": d.local, "Imobiliária": d.imobiliaria, "Corretor": d.corretor,
           "WhatsApp corretor": d.whatsCorretor, "Cliente": d.cliente, "WhatsApp cliente": d.whatsCliente,
-          "Status": "Pendente", "Link": d.link
+          "Status": "Pendente", "Link": d.link, "Código": d.codigo
         }));
       }
     } else if (d.acao === "responder") {
@@ -83,9 +96,9 @@ function doPost(e) {
         d.status, d.motivo || "", d.novoHorario || "", d.comentario || "", agora
       ]]);
     }
-    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    return json({ ok: true, id: d.id });
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, erro: String(err) })).setMimeType(ContentService.MimeType.JSON);
+    return json({ ok: false, erro: String(err) });
   } finally {
     lock.releaseLock();
   }

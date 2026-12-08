@@ -164,8 +164,9 @@
     const t = new Date(); t.setDate(t.getDate() + 1);
     $("d").value = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
 
-    $("gen").addEventListener("submit", (ev) => {
+    $("gen").addEventListener("submit", async (ev) => {
       ev.preventDefault();
+      const btn = $("gen").querySelector('button[type="submit"]');
       const e = C.EMPREENDIMENTOS.find((x) => x.id === $("emp").value) || {};
       const local = $("l").value.trim();
       const v = {
@@ -176,15 +177,14 @@
         d: $("d").value,
         h: $("h").value,
         l: local || undefined,
-        m: local === e.endereco && e.maps ? e.maps : undefined,
         c: $("c").value.trim(),
         w: A.onlyDigits($("w").value),
         b: $("imob").value,
         bn: $("imob").value === "autonomo" ? $("bn").value.trim() : undefined
       };
       const mk = A.marca(v);
-      // O link leva só o código do empreendimento; nome e endereço vêm da configuração.
-      const curto = Object.assign({}, v, { e: e.id, l: local === e.endereco ? "" : local, m: "" });
+      // Código compacto da visita: só o código do empreendimento; nome e endereço vêm da configuração.
+      const codigo = A.encodeVisita(Object.assign({}, v, { e: e.id, l: local === e.endereco ? "" : local }));
 
       // Salva corretor e coordenador para as próximas vezes
       pref.coord = $("coord").value.trim();
@@ -194,7 +194,21 @@
       fillCorretores();
 
       const base = location.href.replace(/coordenador\.html.*$/, "").replace(/[?#].*$/, "");
-      link = window.PREVIEW ? "cliente.html#v=" + A.encodeVisita(curto) : base + "?v=" + A.encodeVisita(curto);
+      const linkLongo = window.PREVIEW ? "cliente.html#v=" + codigo : base + "?v=" + codigo;
+
+      // Registra a visita na planilha como "Pendente" e pega o link curto (?id=)
+      let registrada = false;
+      if (C.SCRIPT_URL) {
+        btn.disabled = true; btn.textContent = "Registrando na planilha…";
+        const r = await A.chamarPlanilha({
+          acao: "criar", id: v.i, codigo, coordenador: pref.coord, imobiliaria: mk.nome,
+          corretor: v.c, whatsCorretor: v.w, cliente: v.n, whatsCliente: A.onlyDigits($("tel").value),
+          empreendimento: v.e, unidade: v.u || "", local: v.l || "", data: v.d, hora: v.h, link: base + "?id=" + v.i
+        });
+        btn.disabled = false; btn.textContent = "Gerar link e registrar visita";
+        registrada = !!(r && r.ok);
+      }
+      link = registrada ? base + "?id=" + v.i : linkLongo;
 
       const quando = A.relativeDay(v.d);
       const hora = A.fmtTime(v.h);
@@ -203,16 +217,11 @@
             `Passando para confirmar nossa visita ${quando === "hoje" || quando === "amanhã" ? quando : "na " + quando} (${A.shortDate(v.d)}) às ${hora} no *${empTxt}*.\n\n` +
             `Pode confirmar por aqui, é só um toque:\n${link}`;
 
-      // Registra a visita na planilha como "Pendente"
-      A.enviarPlanilha({
-        acao: "criar", id: v.i, coordenador: pref.coord, imobiliaria: mk.nome,
-        corretor: v.c, whatsCorretor: v.w, cliente: v.n, whatsCliente: A.onlyDigits($("tel").value),
-        empreendimento: v.e, unidade: v.u || "", local: v.l || "", data: v.d, hora: v.h, link
-      });
-
-      $("res-info").textContent = C.SCRIPT_URL
+      $("res-info").textContent = registrada
         ? `Visita registrada na planilha como “Pendente”. Mande para ${A.firstName(v.c)} encaminhar ao cliente.`
-        : `Atenção: a planilha ainda não está conectada, então esta visita não foi registrada. Mande para ${A.firstName(v.c)} encaminhar ao cliente.`;
+        : C.SCRIPT_URL
+          ? `Atenção: não consegui falar com a planilha agora, então gerei o link completo (mais longo) e a visita não foi registrada. Tente de novo em instantes.`
+          : `Atenção: a planilha ainda não está conectada, então esta visita não foi registrada e o link sai mais longo. Mande para ${A.firstName(v.c)} encaminhar ao cliente.`;
       $("msg").textContent = msg;
       $("send").href = "https://wa.me/" + A.waNumber(v.w) + "?text=" + encodeURIComponent(msg);
       $("send").textContent = `Enviar para ${A.firstName(v.c)} no WhatsApp`;
