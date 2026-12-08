@@ -132,6 +132,49 @@
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   }
 
+  // ---- Link compacto da visita ----
+  // Formato: base64url("2|id|cliente|empreendimentoId|unidade|AAAAMMDD|HHMM|corretor|whats|imob|nomeAutonomo|localPersonalizado")
+  const CAMPOS = ["i", "n", "e", "u", "d", "h", "c", "w", "b", "bn", "l"];
+  function encodeVisita(v) {
+    const val = (k) => {
+      let x = String(v[k] == null ? "" : v[k]).replace(/\|/g, "/");
+      if (k === "d") x = x.replace(/-/g, "");
+      if (k === "h") x = x.replace(":", "");
+      return x;
+    };
+    const str = "2|" + CAMPOS.map(val).join("|").replace(/\|+$/, "");
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach((b) => (bin += String.fromCharCode(b)));
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  // Lê o link (formato novo ou antigo) e completa nome/endereço do empreendimento pela configuração.
+  function decodeVisita(raw) {
+    if (!raw) return null;
+    let v = null;
+    try {
+      let b64 = raw.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const txt = new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+      if (txt.startsWith("2|")) {
+        const p = txt.split("|").slice(1);
+        v = {};
+        CAMPOS.forEach((k, idx) => { if (p[idx]) v[k] = p[idx]; });
+        if (v.d && /^\d{8}$/.test(v.d)) v.d = `${v.d.slice(0, 4)}-${v.d.slice(4, 6)}-${v.d.slice(6)}`;
+        if (v.h && /^\d{4}$/.test(v.h)) v.h = `${v.h.slice(0, 2)}:${v.h.slice(2)}`;
+      } else {
+        v = JSON.parse(txt);
+      }
+    } catch (e) { return null; }
+    const emp = ((global.CONFIG || {}).EMPREENDIMENTOS || []).find((x) => x.id === v.e);
+    if (emp) {
+      v.e = emp.nome;
+      if (!v.l) { v.l = emp.endereco; if (emp.maps) v.m = emp.maps; }
+    }
+    return v;
+  }
+
   global.Avanco = { encode, decode, onlyDigits, waNumber, relativeDay, longDate, shortDate, fmtTime, firstName,
-    marca, marcaHTML, aplicarMarca, enviarPlanilha, novoId, mapsUrl };
+    marca, marcaHTML, aplicarMarca, enviarPlanilha, novoId, mapsUrl, encodeVisita, decodeVisita };
 })(window);

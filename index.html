@@ -108,7 +108,7 @@
     // Dados da visita vêm no link: ?v=<base64url>
     const params = new URLSearchParams(location.search);
     const raw = params.get("v") || (location.hash.startsWith("#v=") ? location.hash.slice(3) : "");
-    const v = A.decode(raw);
+    const v = A.decodeVisita(raw);
 
     // Marca da imobiliária do corretor
     const mk = A.marca(v || {});

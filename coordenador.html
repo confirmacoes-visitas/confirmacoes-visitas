@@ -183,6 +183,8 @@
         bn: $("imob").value === "autonomo" ? $("bn").value.trim() : undefined
       };
       const mk = A.marca(v);
+      // O link leva só o código do empreendimento; nome e endereço vêm da configuração.
+      const curto = Object.assign({}, v, { e: e.id, l: local === e.endereco ? "" : local, m: "" });
 
       // Salva corretor e coordenador para as próximas vezes
       pref.coord = $("coord").value.trim();
@@ -192,7 +194,7 @@
       fillCorretores();
 
       const base = location.href.replace(/coordenador\.html.*$/, "").replace(/[?#].*$/, "");
-      link = window.PREVIEW ? "cliente.html#v=" + A.encode(v) : base + "?v=" + A.encode(v);
+      link = window.PREVIEW ? "cliente.html#v=" + A.encodeVisita(curto) : base + "?v=" + A.encodeVisita(curto);
 
       const quando = A.relativeDay(v.d);
       const hora = A.fmtTime(v.h);
