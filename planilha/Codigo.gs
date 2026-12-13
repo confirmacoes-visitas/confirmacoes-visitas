@@ -251,6 +251,13 @@ function salvarCorretor(d) {
     const nomes = sh.getRange(2, cN, n, 1).getValues();
     for (let i = 0; i < n; i++) {
       if (String(nomes[i][0]).trim().toLowerCase() === nome.toLowerCase()) {
+        // Gerente em branco não apaga o que já estava salvo
+        const antes = sh.getRange(i + 2, 1, 1, valores.length).getValues()[0];
+        const cab = cabecalho(sh);
+        ["Gerente", "WhatsApp gerente"].forEach((c) => {
+          const k = cab.indexOf(c);
+          if (k >= 0 && !valores[k]) valores[k] = antes[k];
+        });
         sh.getRange(i + 2, 1, 1, valores.length).setValues([valores]);
         return;
       }
