@@ -14,24 +14,26 @@
 const ABA = "Visitas";
 // Colunas que o coordenador vê. ID e Código ficam no fim, escondidas: o sistema usa para achar a visita.
 const COLUNAS = [
-  "Data da visita", "Hora", "Empreendimento", "Unidade", "Imobiliária", "Corretor", "Cliente",
+  "Data da visita", "Hora", "Empreendimento", "Unidade", "Imobiliária", "Corretor", "Gerente", "Cliente",
   "Status", "Motivo", "Coordenador", "ID", "Código"
 ];
 const COL = Object.fromEntries(COLUNAS.map((c, i) => [c, i + 1]));
 const LARGURAS = {
   "Data da visita": 110, "Hora": 70, "Empreendimento": 200, "Unidade": 90, "Imobiliária": 130,
-  "Corretor": 140, "Cliente": 170, "Status": 115, "Motivo": 320, "Coordenador": 130, "ID": 80, "Código": 80
+  "Corretor": 140, "Gerente": 140, "Cliente": 170, "Status": 115, "Motivo": 320, "Coordenador": 130, "ID": 80, "Código": 80
 };
 const STATUS = ["Pendente", "Confirmado", "Negado"];
 
 // Aba com os corretores já usados: o site completa o WhatsApp sozinho em qualquer aparelho.
 // Pode corrigir um número ou apagar uma linha direto na planilha.
 const ABA_CORRETORES = "Corretores";
-const COLUNAS_C = ["Corretor", "WhatsApp", "Imobiliária", "Código imobiliária", "Nome autônomo"];
+const COLUNAS_C = ["Corretor", "WhatsApp", "Imobiliária", "Gerente", "WhatsApp gerente", "Código imobiliária", "Nome autônomo"];
+const OCULTAS_C = ["Código imobiliária", "Nome autônomo"];
 
 function configurar() {
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName(ABA);
+  if (sh) garantirColunas(sh, COLUNAS);
   // Se a aba estiver no modelo antigo, recria do zero (apaga as linhas de teste).
   if (sh && sh.getRange(1, 1, 1, COLUNAS.length).getValues()[0].join("|") !== COLUNAS.join("|")) {
     if (sh.getFilter()) sh.getFilter().remove();
@@ -95,7 +97,7 @@ function doGet(e) {
   const sh = SpreadsheetApp.getActive().getSheetByName(ABA);
   const r = sh ? acharLinha(sh, id) : 0;
   if (!r) return json({ ok: false, erro: "não encontrada" });
-  return json({ ok: true, codigo: String(sh.getRange(r, COL["Código"]).getValue()) });
+  return json({ ok: true, codigo: String(sh.getRange(r, colunas(sh)["Código"]).getValue()) });
 }
 
 function json(obj) {
@@ -109,13 +111,14 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents || "{}");
     const sh = SpreadsheetApp.getActive().getSheetByName(ABA);
     if (!sh) throw new Error("Rode a função configurar primeiro.");
+    garantirColunas(sh, COLUNAS); // planilha antiga: acrescenta colunas novas sem apagar nada
 
     if (d.acao === "criar") {
       if (!acharLinha(sh, d.id)) {
-        sh.appendRow(linha({
+        sh.appendRow(linha(sh, {
           "Data da visita": dataBR(d.data), "Hora": d.hora, "Empreendimento": d.empreendimento,
           "Unidade": d.unidade, "Imobiliária": d.imobiliaria, "Corretor": d.corretor,
-          "Cliente": d.cliente, "Status": "Pendente", "Coordenador": d.coordenador,
+          "Gerente": d.gerente, "Cliente": d.cliente, "Status": "Pendente", "Coordenador": d.coordenador,
           "ID": d.id, "Código": d.codigo
         }));
       }
@@ -125,7 +128,7 @@ function doPost(e) {
       if (!r) {
         // Visita criada sem planilha conectada: registra a partir dos dados do link
         const v = d.visita || {};
-        sh.appendRow(linha({
+        sh.appendRow(linha(sh, {
           "Data da visita": dataBR(v.d), "Hora": v.h, "Empreendimento": v.e, "Unidade": v.u,
           "Imobiliária": v.bn || v.b, "Corretor": v.c, "Cliente": v.n, "ID": d.id || ""
         }));
@@ -137,7 +140,9 @@ function doPost(e) {
         d.novoHorario ? "Sugere: " + d.novoHorario : "",
         d.comentario ? "Obs.: " + d.comentario : ""
       ].filter(Boolean).join(" · ");
-      sh.getRange(r, COL["Status"], 1, 2).setValues([[confirmou ? "Confirmado" : "Negado", motivo]]);
+      const cs = colunas(sh);
+      sh.getRange(r, cs["Status"]).setValue(confirmou ? "Confirmado" : "Negado");
+      sh.getRange(r, cs["Motivo"]).setValue(motivo);
     }
     return json({ ok: true, id: d.id });
   } catch (err) {
@@ -147,13 +152,47 @@ function doPost(e) {
   }
 }
 
-function linha(obj) {
-  return COLUNAS.map((c) => (obj[c] === undefined || obj[c] === null ? "" : obj[c]));
+// Monta a linha na ordem das colunas que a aba tem de verdade
+function linha(sh, obj) {
+  return cabecalho(sh).map((c) => (obj[c] === undefined || obj[c] === null ? "" : obj[c]));
+}
+
+function cabecalho(sh) {
+  const n = sh.getLastColumn();
+  return n ? sh.getRange(1, 1, 1, n).getValues()[0].map((x) => String(x).trim()) : [];
+}
+
+// Nome da coluna → número da coluna, lido do cabeçalho
+function colunas(sh) {
+  const m = {};
+  cabecalho(sh).forEach((c, i) => { if (c && !m[c]) m[c] = i + 1; });
+  return m;
+}
+
+// Acrescenta as colunas que faltam (ex.: "Gerente"), no lugar certo, sem apagar nada
+function garantirColunas(sh, desejadas) {
+  if (sh.getLastRow() === 0) return;
+  let atual = cabecalho(sh);
+  desejadas.forEach((nome, i) => {
+    if (atual.indexOf(nome) >= 0) return;
+    let depois = 0;
+    for (let j = i - 1; j >= 0; j--) {
+      const k = atual.indexOf(desejadas[j]);
+      if (k >= 0) { depois = k + 1; break; }
+    }
+    if (!depois) return;
+    sh.insertColumnAfter(depois);
+    sh.getRange(1, depois + 1).setValue(nome);
+    sh.getRange(2, depois + 1, Math.max(sh.getMaxRows() - 1, 1), 1).setNumberFormat("@");
+    sh.setColumnWidth(depois + 1, 140);
+    atual = cabecalho(sh);
+  });
 }
 
 function acharLinha(sh, id) {
-  if (!id || sh.getLastRow() < 2) return 0;
-  const ids = sh.getRange(2, COL["ID"], sh.getLastRow() - 1, 1).getValues();
+  const c = colunas(sh)["ID"];
+  if (!id || !c || sh.getLastRow() < 2) return 0;
+  const ids = sh.getRange(2, c, sh.getLastRow() - 1, 1).getValues();
   for (let i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === String(id)) return i + 2;
   return 0;
 }
@@ -168,7 +207,7 @@ function dataBR(iso) {
 function abaCorretores() {
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName(ABA_CORRETORES);
-  if (sh) return sh;
+  if (sh) { garantirColunas(sh, COLUNAS_C); return sh; }
   sh = ss.insertSheet(ABA_CORRETORES);
   const extras = sh.getMaxColumns() - COLUNAS_C.length;
   if (extras > 0) sh.deleteColumns(COLUNAS_C.length + 1, extras);
@@ -178,30 +217,41 @@ function abaCorretores() {
     .setFontWeight("bold").setBackground("#1a2632").setFontColor("#ffffff").setHorizontalAlignment("center");
   sh.setRowHeight(1, 36);
   sh.setFrozenRows(1);
-  [180, 150, 160, 120, 160].forEach((w, i) => sh.setColumnWidth(i + 1, w));
-  sh.hideColumns(4, 2);
+  COLUNAS_C.forEach((c, i) => sh.setColumnWidth(i + 1, c === "Corretor" ? 180 : 150));
+  OCULTAS_C.forEach((c) => sh.hideColumns(COLUNAS_C.indexOf(c) + 1));
   return sh;
 }
 
 function listarCorretores() {
   const sh = SpreadsheetApp.getActive().getSheetByName(ABA_CORRETORES);
   if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, COLUNAS_C.length).getValues()
-    .filter((r) => String(r[0]).trim())
-    .map((r) => ({ c: String(r[0]).trim(), w: String(r[1]).replace(/\D/g, ""), b: String(r[3]), bn: String(r[4]) || undefined }));
+  const cab = cabecalho(sh);
+  const val = (r, nome) => { const i = cab.indexOf(nome); return i >= 0 ? String(r[i]).trim() : ""; };
+  return sh.getRange(2, 1, sh.getLastRow() - 1, cab.length).getValues()
+    .filter((r) => val(r, "Corretor"))
+    .map((r) => ({
+      c: val(r, "Corretor"), w: val(r, "WhatsApp").replace(/\D/g, ""),
+      b: val(r, "Código imobiliária"), bn: val(r, "Nome autônomo") || undefined,
+      g: val(r, "Gerente"), gw: val(r, "WhatsApp gerente").replace(/\D/g, "")
+    }));
 }
 
 function salvarCorretor(d) {
   const nome = String(d.corretor || "").trim();
   if (!nome) return;
   const sh = abaCorretores();
-  const valores = [nome, String(d.whatsCorretor || ""), String(d.imobiliaria || ""), String(d.imobId || ""), String(d.nomeAutonomo || "")];
+  const valores = linha(sh, {
+    "Corretor": nome, "WhatsApp": String(d.whatsCorretor || ""), "Imobiliária": String(d.imobiliaria || ""),
+    "Gerente": String(d.gerente || ""), "WhatsApp gerente": String(d.whatsGerente || ""),
+    "Código imobiliária": String(d.imobId || ""), "Nome autônomo": String(d.nomeAutonomo || "")
+  });
+  const cN = colunas(sh)["Corretor"] || 1;
   const n = sh.getLastRow() - 1;
   if (n > 0) {
-    const nomes = sh.getRange(2, 1, n, 1).getValues();
+    const nomes = sh.getRange(2, cN, n, 1).getValues();
     for (let i = 0; i < n; i++) {
       if (String(nomes[i][0]).trim().toLowerCase() === nome.toLowerCase()) {
-        sh.getRange(i + 2, 1, 1, COLUNAS_C.length).setValues([valores]);
+        sh.getRange(i + 2, 1, 1, valores.length).setValues([valores]);
         return;
       }
     }

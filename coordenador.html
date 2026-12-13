@@ -47,6 +47,17 @@
 
         <div class="grid2">
           <div>
+            <label class="field" for="g">Gerente <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
+            <input type="text" id="g" placeholder="Ex.: Carla Lima">
+          </div>
+          <div>
+            <label class="field" for="gw">WhatsApp do gerente <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
+            <input type="tel" id="gw" placeholder="(21) 97777-7777" inputmode="tel">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
             <label class="field" for="n">Cliente</label>
             <input type="text" id="n" placeholder="Ex.: Mariana Souza" required>
           </div>
@@ -159,6 +170,8 @@
       const k = pref.corretores.find((x) => x.c.toLowerCase() === $("c").value.trim().toLowerCase());
       if (!k) return;
       $("w").value = k.w;
+      if (k.g) $("g").value = k.g;
+      if (k.gw) $("gw").value = k.gw;
       if (!$("imob").value) { $("imob").value = k.b; $("imob").dispatchEvent(new Event("change")); }
       if (k.bn) $("bn").value = k.bn;
     });
@@ -203,7 +216,8 @@
 
       // Salva corretor e coordenador para as próximas vezes
       pref.coord = $("coord").value.trim();
-      pref.corretores = [{ c: v.c, w: v.w, b: v.b, bn: v.bn }]
+      const ger = $("g").value.trim(), gerW = A.onlyDigits($("gw").value);
+      pref.corretores = [{ c: v.c, w: v.w, b: v.b, bn: v.bn, g: ger, gw: gerW }]
         .concat(pref.corretores.filter((x) => x.c.toLowerCase() !== v.c.toLowerCase())).slice(0, 80);
       try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch (err) {}
       fillCorretores();
@@ -217,7 +231,7 @@
         btn.disabled = true; btn.textContent = "Registrando na planilha…";
         const r = await A.chamarPlanilha({
           acao: "criar", id: v.i, codigo, coordenador: pref.coord, imobiliaria: mk.nome,
-          corretor: v.c, whatsCorretor: v.w, imobId: v.b, nomeAutonomo: v.bn || "", cliente: v.n, whatsCliente: A.onlyDigits($("tel").value),
+          corretor: v.c, whatsCorretor: v.w, imobId: v.b, nomeAutonomo: v.bn || "", gerente: ger, whatsGerente: gerW, cliente: v.n, whatsCliente: A.onlyDigits($("tel").value),
           empreendimento: v.e, unidade: v.u || "", local: v.l || "", data: v.d, hora: v.h, link: base + "?id=" + v.i
         });
         btn.disabled = false; btn.textContent = "Gerar link e registrar visita";
