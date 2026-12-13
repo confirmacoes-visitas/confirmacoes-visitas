@@ -128,6 +128,8 @@
     const timer = ctrl ? setTimeout(() => ctrl.abort(), ms || 15000) : 0;
     const req = dados.acao === "buscar"
       ? fetch(url + "?id=" + encodeURIComponent(dados.id), { signal: ctrl && ctrl.signal })
+      : dados.acao === "corretores"
+      ? fetch(url + "?corretores=1", { signal: ctrl && ctrl.signal })
       : fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados), signal: ctrl && ctrl.signal });
     return req.then((r) => r.json()).then((j) => { clearTimeout(timer); return j; }, () => { clearTimeout(timer); return null; });
   }

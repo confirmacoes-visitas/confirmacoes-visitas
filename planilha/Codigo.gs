@@ -24,6 +24,11 @@ const LARGURAS = {
 };
 const STATUS = ["Pendente", "Confirmado", "Negado"];
 
+// Aba com os corretores já usados: o site completa o WhatsApp sozinho em qualquer aparelho.
+// Pode corrigir um número ou apagar uma linha direto na planilha.
+const ABA_CORRETORES = "Corretores";
+const COLUNAS_C = ["Corretor", "WhatsApp", "Imobiliária", "Código imobiliária", "Nome autônomo"];
+
 function configurar() {
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName(ABA);
@@ -84,6 +89,7 @@ function configurar() {
 
 // Link curto (?id=): a página do cliente busca aqui os dados da visita.
 function doGet(e) {
+  if (e && e.parameter && e.parameter.corretores) return json({ ok: true, corretores: listarCorretores() });
   const id = e && e.parameter && e.parameter.id;
   if (!id) return json({ ok: true });
   const sh = SpreadsheetApp.getActive().getSheetByName(ABA);
@@ -113,6 +119,7 @@ function doPost(e) {
           "ID": d.id, "Código": d.codigo
         }));
       }
+      try { salvarCorretor(d); } catch (errC) {} // nunca atrapalha o registro da visita
     } else if (d.acao === "responder") {
       let r = acharLinha(sh, d.id);
       if (!r) {
@@ -155,4 +162,49 @@ function dataBR(iso) {
   if (!iso) return "";
   const p = String(iso).split("-");
   return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+}
+
+// ---- Corretores ----
+function abaCorretores() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(ABA_CORRETORES);
+  if (sh) return sh;
+  sh = ss.insertSheet(ABA_CORRETORES);
+  const extras = sh.getMaxColumns() - COLUNAS_C.length;
+  if (extras > 0) sh.deleteColumns(COLUNAS_C.length + 1, extras);
+  sh.getRange(1, 1, sh.getMaxRows(), COLUNAS_C.length).setFontFamily("Arial").setFontSize(11)
+    .setVerticalAlignment("middle").setNumberFormat("@");
+  sh.getRange(1, 1, 1, COLUNAS_C.length).setValues([COLUNAS_C])
+    .setFontWeight("bold").setBackground("#1a2632").setFontColor("#ffffff").setHorizontalAlignment("center");
+  sh.setRowHeight(1, 36);
+  sh.setFrozenRows(1);
+  [180, 150, 160, 120, 160].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  sh.hideColumns(4, 2);
+  return sh;
+}
+
+function listarCorretores() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(ABA_CORRETORES);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, COLUNAS_C.length).getValues()
+    .filter((r) => String(r[0]).trim())
+    .map((r) => ({ c: String(r[0]).trim(), w: String(r[1]).replace(/\D/g, ""), b: String(r[3]), bn: String(r[4]) || undefined }));
+}
+
+function salvarCorretor(d) {
+  const nome = String(d.corretor || "").trim();
+  if (!nome) return;
+  const sh = abaCorretores();
+  const valores = [nome, String(d.whatsCorretor || ""), String(d.imobiliaria || ""), String(d.imobId || ""), String(d.nomeAutonomo || "")];
+  const n = sh.getLastRow() - 1;
+  if (n > 0) {
+    const nomes = sh.getRange(2, 1, n, 1).getValues();
+    for (let i = 0; i < n; i++) {
+      if (String(nomes[i][0]).trim().toLowerCase() === nome.toLowerCase()) {
+        sh.getRange(i + 2, 1, 1, COLUNAS_C.length).setValues([valores]);
+        return;
+      }
+    }
+  }
+  sh.appendRow(valores);
 }

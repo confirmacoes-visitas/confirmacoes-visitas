@@ -125,6 +125,16 @@
     pref.corretores = pref.corretores || [];
     if (pref.coord) $("coord").value = pref.coord;
 
+    // Corretores guardados na planilha (aba "Corretores"): valem em qualquer aparelho.
+    // Se a planilha não responder, segue com os corretores salvos neste aparelho.
+    A.chamarPlanilha({ acao: "corretores" }, 10000).then((r) => {
+      if (!r || !r.ok || !Array.isArray(r.corretores)) return;
+      const daPlanilha = r.corretores.filter((x) => x && x.c);
+      const nomes = new Set(daPlanilha.map((x) => x.c.toLowerCase()));
+      pref.corretores = daPlanilha.concat(pref.corretores.filter((x) => !nomes.has(x.c.toLowerCase())));
+      fillCorretores();
+    });
+
     // Listas
     $("imob").innerHTML = '<option value="" disabled selected>Escolha…</option>' +
       C.IMOBILIARIAS.map((i) => `<option value="${esc(i.id)}">${esc(i.nome)}${i.sub && i.sub !== "Imobiliária" ? " " + esc(i.sub) : ""}</option>`).join("") +
@@ -207,7 +217,7 @@
         btn.disabled = true; btn.textContent = "Registrando na planilha…";
         const r = await A.chamarPlanilha({
           acao: "criar", id: v.i, codigo, coordenador: pref.coord, imobiliaria: mk.nome,
-          corretor: v.c, whatsCorretor: v.w, cliente: v.n, whatsCliente: A.onlyDigits($("tel").value),
+          corretor: v.c, whatsCorretor: v.w, imobId: v.b, nomeAutonomo: v.bn || "", cliente: v.n, whatsCliente: A.onlyDigits($("tel").value),
           empreendimento: v.e, unidade: v.u || "", local: v.l || "", data: v.d, hora: v.h, link: base + "?id=" + v.i
         });
         btn.disabled = false; btn.textContent = "Gerar link e registrar visita";
